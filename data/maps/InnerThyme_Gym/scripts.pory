@@ -1,0 +1,337 @@
+const HYPEMAN_ID = 4
+
+const FLAG_SHEARS = FLAG_TEMP_1
+const VAR_SHEARS = VAR_TEMP_0
+
+//FLAG_THYME_GYM_TREE
+
+mapscripts InnerThyme_Gym_MapScripts
+{
+	MAP_SCRIPT_ON_LOAD: ThymeGym_OnLoadTrees
+	MAP_SCRIPT_ON_FRAME_TABLE
+	[
+		VAR_INNERTHYME_STATE, 0xA2: ThymeGym_ChampInTheMaking
+	]
+}
+
+script ThymeGym_ChampInTheMaking
+{
+	//move hypeman to player
+	delay(16)
+	
+	setvar(VAR_LAST_TALKED, HYPEMAN_ID)
+	call(Common_NPCNotice)
+	
+	delay(16)
+	
+	applymovement(HYPEMAN_ID, ThymeGym_HypeMan_Approach)
+	waitmovement(0)
+	
+	//dialogue
+	msgbox(format("Oh, oh hello! Are you here to challenge the Gym Leader too?\p"
+		"I'm still working up the courage… but, I think I'll cheer you on first!\p"
+		"Here, let me give you some tips!"))
+	//move up to shear box
+	applymovement(HYPEMAN_ID, ThymeGym_HypeMan_ToBox)
+	waitmovement(0)
+	
+	//dialogue
+	msgbox(format("The trainers here specialize in Grass-type Pokémon.\p"
+		"They've got quite a few weaknesses, like Bug and Flying type attacks,"
+		"but they're pretty diverse too!\p"
+		"Take care not to underestimate what they can do, especially the Gym Leader!"))
+	//move hypeman back
+	applymovement(HYPEMAN_ID, Common_Movement_WalkInPlaceRight)
+	waitmovement(0)
+	
+	msgbox(format("It's said that the Leader can control the forest itself…\p"
+		"But if you use the shears in this box, you should have no problem with that."))
+	
+	//hypeman moves back to original spot
+	applymovement(HYPEMAN_ID, ThymeGym_HypeMan_Return)
+	waitmovement(0)
+	
+	msgbox(format("I'll be watching you battle from here!\nDo your best in there!")
+		,MSGBOX_AUTOCLOSE)
+	
+	setvar(VAR_INNERTHYME_STATE, 0xAF)
+}
+movement ThymeGym_HypeMan_Approach
+{
+	walk_right
+	walk_down
+}
+movement ThymeGym_HypeMan_ToBox
+{
+	walk_up
+	face_down
+}
+movement ThymeGym_HypeMan_Return
+{
+	walk_left
+	face_down
+}
+
+script ThymeGym_OnLoadTrees
+{
+	if (flag(FLAG_BADGE01_GET))
+	{
+		setflag(FLAG_TEMP_10)
+		//setflag(FLAG_TEMP_11)
+		setflag(FLAG_TEMP_12)
+		setflag(FLAG_TEMP_13)
+		setflag(FLAG_TEMP_14)
+		setflag(FLAG_TEMP_15)
+		setflag(FLAG_TEMP_16)
+		setflag(FLAG_TEMP_17)
+		setflag(FLAG_TEMP_18)
+		setflag(FLAG_TEMP_19)
+		setflag(FLAG_TEMP_1A)
+		setflag(FLAG_TEMP_1B)
+	}
+//	call(Common_EventScript_SetupRivalGfxId)
+}
+
+script ThymeGym_Sign
+{
+	msgbox("{COLOR GREEN}Greetings, Challenger. {EMOJI_MISCHIEVOUS}\p"
+		"{COLOR GREEN}We just missed each other.\n"
+		"Come meet me in the garden! {EMOJI_HAPPY}{COLOR DARK_GRAY}",MSGBOX_SIGN)
+}
+
+script ThymeGym_Shears_1 //One use
+{
+	lock
+	if (flag(FLAG_THYME_GYM_TREE))
+	{
+		msgbox(format("{COLOR LIGHT_BLUE}{SHADOW WHITE}I don't need the shears in this room anymore.")
+			,MSGBOX_AUTOCLOSE)
+	}
+	elif (!flag(FLAG_SHEARS))
+	{
+		msgbox(ThymeGym_ShearsPrompt
+			,MSGBOX_YESNO)
+		if(var(VAR_RESULT) == 1)
+		{
+			setflag(FLAG_SHEARS)
+			setvar(VAR_SHEARS, 1)
+			playse(SE_CLICK)
+			msgbox(ThymeGym_ShearsGet)
+			waitse
+			msgbox(format("There's a tag attached…\p"
+				"{COLOR GREEN}These shears are good for cutting ONE tree inside the gym.\p"
+				"You won't be able to take them outside. Sorry!")
+				,MSGBOX_AUTOCLOSE)
+		}
+		release
+		end
+	}
+	else
+	{
+		msgbox(ThymeGym_AlreadyHaveShears
+			,MSGBOX_AUTOCLOSE)
+	}
+}
+script ThymeGym_Shears_2 //Three uses
+{
+	lock
+	if (!flag(FLAG_SHEARS))
+	{
+		msgbox(ThymeGym_ShearsPrompt
+			,MSGBOX_YESNO)
+		if(var(VAR_RESULT) == 1)
+		{
+			setflag(FLAG_SHEARS)
+			setvar(VAR_SHEARS, 3)
+			playse(SE_CLICK)
+			msgbox(ThymeGym_ShearsGet)
+			waitse
+			msgbox(format("There's a tag attached…\p"
+				"{COLOR GREEN}These shears can cut THREE trees before breaking.")
+				,MSGBOX_AUTOCLOSE)
+		}
+		release
+		end
+	}
+	else
+	{
+		msgbox(ThymeGym_AlreadyHaveShears
+			,MSGBOX_AUTOCLOSE)
+	}
+}
+text ThymeGym_ShearsPrompt
+{
+	format("There's a pair of shears in this box. Take them?")
+}
+text ThymeGym_AlreadyHaveShears
+{
+	format("There's a note on the box.\p"
+		"{COLOR GREEN}If you need another pair of shears, please leave and return.")
+}
+text ThymeGym_ShearsGet
+{
+	"You picked up the Magic Shears!"
+}
+
+script ThymeGym_CutTree
+{
+	lock
+	if (var(VAR_SHEARS) > 0)
+	{
+		msgbox(format("This tree looks like it can be cut with shears!\p"
+			"Cut this one down?")
+			,MSGBOX_YESNO)
+		if (var(VAR_RESULT) == 1)
+		{
+			playse(SE_M_CUT)
+			applymovement(VAR_LAST_TALKED, ThymeGym_Tree_CutAnim)
+			waitmovement(0)
+			removeobject(VAR_LAST_TALKED)
+			waitse
+			
+			subvar(VAR_SHEARS, 1)
+			if (var(VAR_SHEARS) == 0)
+			{
+				delay(16)
+				playse(SE_ICE_CRACK)
+				waitse
+				delay(16)
+				msgbox("The Magic Shears broke!"
+					,MSGBOX_AUTOCLOSE)
+			}
+		}
+		release
+		end
+	}
+	else
+	{
+		msgbox(format("A firm but flimsy tree. You could cut it with some Shears.")
+			,MSGBOX_AUTOCLOSE)
+	}
+}
+movement ThymeGym_Tree_CutAnim
+{
+	cut_tree
+}
+
+script ThymeGym_HypeMan
+{
+	msgbox(format("I didn't expect to see someone my age come here on the tour,"
+		"much less someone else challenging the League.\p"
+		"If you stick with it, I think we'll be seeing a lot of each other in the future.\p"
+		"But you've gotta get your first badge here first!")
+		,MSGBOX_NPC)
+}
+
+script ThymeGym_HexManiac_Rin
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_RIN, 0,
+			format("It's not like I was waiting for a trainer to come back here!!"),
+			format("D-Dummy!"))
+	msgbox(format("Could it be… you came this way just to battle me…?")
+		, MSGBOX_NPC)
+	end
+}
+script ThymeGym_AromaLady_Holly
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_HOLLY, 0,
+			format("It has been a while since our gym has had guests!"),
+			format("My goodness!"))
+	MSGBOX(format("Our leader has been inviting lots of visitors lately. It's lively!")
+		, MSGBOX_NPC)
+	END
+}
+script ThymeGym_HexManiac_Brenna
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_BRENNA, 0,
+			format("An outsider…? What are you doing in here?!"),
+			format("Oh I see. You're here to battle."))
+	MSGBOX(format("We take care of the forest Pokémon here, so you better not make a fuss.")
+		, MSGBOX_NPC)
+	END
+}
+script ThymeGym_Psychic_Grace
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_GRACE, 0,
+			format("I sense something strange… is it coming from you?"),
+			format("I can feel you have a strange destiny."))
+	MSGBOX(format("Suspicious people in our forest, you say?\p"
+		"Well, you're one to talk, aren't you?")
+		, MSGBOX_NPC)
+	END
+}
+script ThymeGym_AromaLady_Tara
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_TARA, 0,
+			format("Ah… no need to rush. Why don't we have a battle?"),
+			format("Ah… don't you have something else to do?"))
+	MSGBOX(format("While the gym leader spends a lot of time tending to the garden,\p"
+		"Nobody really knows what they do when they're gone.")
+		, MSGBOX_NPC)
+	END
+}
+script ThymeGym_AromaLady_Meia
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_MEIA, 0,
+			format("Are you here to fight Teryn?"),
+			format("Well, just go easy on them, okay?"))
+	MSGBOX(format("He may be the leader here, but he's really quite sensitive.")
+		, MSGBOX_NPC)
+	END
+}
+script ThymeGym_NinjaBoy_Lloyd
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_LLOYD, 0,
+			format("Hehe, you let your guard down at the last second!"),
+			format("N-Nice guard."))
+	MSGBOX(format("Our leader's so cool… so mysterious…")
+		, MSGBOX_NPC)
+	END
+}
+
+script ThymeGym_Leader_Teryn
+{
+	
+	closemessage
+	trainerbattle(TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, TRAINER_TERYN_1, 0,
+		format("Hey, you made it! Hello again!\p"
+			"Say… don't I know you? Haha… just a joke! …I'm sorry.\p"
+			"I suppose I should introduce myself properly…\p"
+			"{SPEAKER NAME_LEADER_1}My name is Teryn, and I'm the Gym Leader of Thyme Village!\p"
+			"Sorry about that little errand I ran you on. It was kind of a test…\land a way to vouch for you.\p"
+			"You might've noticed, we're not so keen on outsiders, but I could see you three were different…\p"
+			"Oh, and you might be wondering, what are those seeds you collected…?\p"
+			"Of course, of course, I can tell you that.\p"
+			"…If you can beat me!"),
+		format("Well, well, I knew you seemed\ndifferent…\p"
+			"But to defeat me just like that?\nSure showed me!"),
+		ThymeGym_Leader_Defeat)
+	
+	msgbox("get out", MSGBOX_NPC) //Technically can't see this until way later
+}
+script ThymeGym_Leader_Defeat
+{
+	lock
+	
+	msgbox(format("{PLAYER} received the\nSANDALWOOD BADGE from Teryn."))
+	waitmessage
+	
+	call(Common_EventScript_PlayGymBadgeFanfare)
+	
+	msgbox(format("{SPEAKER NAME_LEADER_1}Congratulations! I knew you could do it!\p"
+		"Why did we need to battle, you ask?\nOh… we didn't.\p"
+		"I just wanted to see it myself… This new wind blowing into Sekien.\p"
+		"Now, about those seeds! Could you follow me outside?"))
+	
+	setflag(FLAG_BADGE01_GET)
+	clearflag(FLAG_THYME_GYM_LEADER)
+	clearflag(FLAG_THYME_GYM_TREVENANT)
+	setvar(VAR_0x8008, 1)
+	setvar(VAR_INNERTHYME_STATE, 0xB0)
+	call(Common_EventScript_SetGymTrainers)
+	
+	warp(MAP_INNER_THYME, 4, 0, 0)
+	
+	release
+	end
+}

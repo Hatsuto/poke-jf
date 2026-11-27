@@ -1766,3 +1766,15 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Route02_Entrance/scripts.inc"
 
 	.include "data/maps/ThymeForest/scripts.inc"
+
+	.include "data/maps/ThymeForest_Back/scripts.inc"
+
+	.include "data/maps/InnerThyme/scripts.inc"
+
+	.include "data/maps/InnerThyme_RestHouse/scripts.inc"
+
+	.include "data/maps/InnerThyme_House1/scripts.inc"
+
+	.include "data/maps/InnerThyme_House2/scripts.inc"
+
+	.include "data/maps/InnerThyme_Gym/scripts.inc"

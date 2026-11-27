@@ -1,0 +1,42 @@
+mapscripts InnerThyme_House2_MapScripts{}
+
+script InnerThyme_OldMan
+{
+	if (flag(FLAG_BADGE01_GET))
+	{
+		msgbox(format("That Leader of ours is a young'un, but he's respectful as they come.\p"
+			"Lets outsiders in too often, but he cares for nature as much as any elder.")
+			,MSGBOX_NPC)
+	}
+	elif (var(VAR_INNERTHYME_STATE) >= 0xA0 || var(VAR_INNERTHYME_STATE) < 0xC0)
+	{
+		msgbox(format("Young ones like you are always messing about the forest.\p"
+			"Trampling over {COLOR BLUE}grass that ain't grown tall yet,"
+			"bumping into trees,\p"
+			"{COLOR DARK_GRAY}Wouldn't be surprised if one of you"
+			"knocked something loose!")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("The children of these woods know how to respect nature.\p"
+			"Us elders make sure of that!")
+			,MSGBOX_NPC)
+	}
+}
+
+script InnerThyme_OldLady
+{
+	if (flag(FLAG_BADGE01_GET))
+	{
+		msgbox(format("Our daughter isn't like to show it, but she enjoys meeting outsiders.\p"
+			"Some day, she might take on the Sekien League just like you.")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("If you've come this far, you must be here to see our Leader.\p"
+			"There's no problem with that, as long as you're not here for trouble.")
+			,MSGBOX_NPC)
+	}
+}

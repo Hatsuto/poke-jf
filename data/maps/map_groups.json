@@ -99,7 +99,13 @@
     "ThymeVillage_GiftShop"
   ],
   "gMapGroup_InnerThyme": [
-    "ThymeForest"
+    "ThymeForest",
+    "ThymeForest_Back",
+    "InnerThyme",
+    "InnerThyme_RestHouse",
+    "InnerThyme_House1",
+    "InnerThyme_House2",
+    "InnerThyme_Gym"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",

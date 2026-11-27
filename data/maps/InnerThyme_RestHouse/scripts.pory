@@ -1,0 +1,104 @@
+const LOCALID_NURSE = 2
+
+mapscripts InnerThyme_RestHouse_MapScripts
+{
+	MAP_SCRIPT_ON_TRANSITION: InnerThyme_RestHouse_OnTransition
+}
+
+script InnerThyme_RestHouse_OnTransition
+{
+	setrespawn(HEAL_LOCATION_INNER_THYME)
+	end
+}
+
+script InnerThyme_Nurse
+{
+	lock
+		msgbox(format("Hello, and welcome to our humble home.\p"
+			"Your Pokémon must be tired. Why don't you rest a while?")
+			,MSGBOX_YESNO)
+		if (var(VAR_RESULT) == 1)
+		{
+			msgbox(format("Of course. Take all the time you need!"))
+			closemessage
+			
+			// Fade to black, heal pokemon
+			fadescreen(FADE_TO_BLACK)
+			playse(SE_M_ABSORB_2)
+			waitse
+			special(HealPlayerParty)
+			fadescreen(FADE_FROM_BLACK)
+			
+			msgbox(format("Your Pokémon look like they enjoyed the flowers. Stay safe out there.")
+				,MSGBOX_AUTOCLOSE)
+		}
+		else
+		{
+			msgbox(format("It's good to stop and smell the flowers,"
+				"but I understand you must be busy.")
+				,MSGBOX_AUTOCLOSE)
+		}
+}
+
+script InnerThyme_Mart
+{
+	lock
+	faceplayer
+	msgbox(gText_HowMayIServeYou)
+	waitmessage
+	if (!flag(FLAG_BADGE01_GET))
+	{
+		pokemart(InnerThyme_Mart_Pokemart)
+	}
+	else
+	{
+		pokemart(InnerThyme_Mart_Expanded)
+	}
+	msgbox(gText_PleaseComeAgain)
+	release
+	end
+}
+raw `
+InnerThyme_Mart_Pokemart:
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_NONE
+	release
+	end
+
+InnerThyme_Mart_Expanded:
+	.2byte ITEM_TM_BULLET_SEED
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_POTION
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_NONE
+	release
+	end
+`
+
+script InnerThyme_RestHouse_Man
+{
+	msgbox(format("Even though Thyme is officially part of the Sekien League,\p"
+		"We don't have regular facilities like at a Pokémon center.\p"
+		"It's better that the town outside gets all the attention, anyway.")
+		,MSGBOX_NPC)
+}
+
+script InnerThyme_RestHouse_AromaLady
+{
+	msgbox(format("Are you here to look at the flowers, too?\p"
+		"The sight is relaxing… and the smell is therapeutic, for Pokémon especially.")
+		,MSGBOX_NPC)
+}
+
+script InnerThyme_RestHouse_Picknicker
+{
+	msgbox(format("Please don't compare this to the gift shop we have out front.\p"
+		"We supply it that way to keep the regular tourists happy.")
+		,MSGBOX_NPC)
+}

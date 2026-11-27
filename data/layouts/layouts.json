@@ -9404,6 +9404,46 @@
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/ThymeForest/border.bin",
       "blockdata_filepath": "data/layouts/ThymeForest/map.bin"
+    },
+    {
+      "id": "LAYOUT_THYME_FOREST_BACK",
+      "name": "ThymeForest_Back_Layout",
+      "width": 64,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/ThymeForest_Back/border.bin",
+      "blockdata_filepath": "data/layouts/ThymeForest_Back/map.bin"
+    },
+    {
+      "id": "LAYOUT_INNER_THYME",
+      "name": "InnerThyme_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/InnerThyme/border.bin",
+      "blockdata_filepath": "data/layouts/InnerThyme/map.bin"
+    },
+    {
+      "id": "LAYOUT_INNER_THYME_REST_HOUSE",
+      "name": "InnerThyme_RestHouse_Layout",
+      "width": 15,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrettyPetalFlowerShop",
+      "border_filepath": "data/layouts/InnerThyme_RestHouse/border.bin",
+      "blockdata_filepath": "data/layouts/InnerThyme_RestHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_INNER_THYME_GYM",
+      "name": "InnerThyme_Gym_Layout",
+      "width": 40,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FortreeGym",
+      "border_filepath": "data/layouts/InnerThyme_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/InnerThyme_Gym/map.bin"
     }
   ]
 }

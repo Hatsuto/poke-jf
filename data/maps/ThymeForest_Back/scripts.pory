@@ -1,0 +1,824 @@
+const GRUNT_A_ID = 23
+const GRUNT_B_ID = 24
+const GRUNT_C_ID = 25
+
+const LIAM_A_ID = 17
+const LIAM_B_ID = 26
+const LIAM_C_ID = 28
+
+const OLIVE_A_ID = 18
+const OLIVE_B_ID = 27
+const OLIVE_C_ID = 29
+
+const WINGULL_ID = 19
+const MAPLE_ID = 20
+
+const DeepThymeTree_X = 62
+const DeepThymeTree_Y = 5
+
+const TreeA_X = 8
+const TreeB_X = 31
+const TreeC_X = 56
+
+const Tree1_Y = 18
+const Tree2_Y = 11 //A
+const Tree3_Y = 17
+const Tree4_Y = 8 //B
+const Tree5_Y = 9
+const Tree6_Y = 7
+const Tree7_Y = 22 //C
+
+//Meant to be added to the progress var
+const Encounter_A = 1 //01
+const Encounter_B = 4 //01 00
+const Encounter_C = 16 //01 00 00
+const Seed_A = 2 //10
+const Seed_B = 8 //10 00
+const Seed_C = 32 //10 00 00
+
+//Seed count
+const Seed_1 = 0xA1
+const Seed_2 = 0xA2
+
+// Local flags and Vars
+const PLAYER_X = VAR_TEMP_0
+const PLAYER_Y = VAR_TEMP_1
+const VAR_TREE_PICK = VAR_TEMP_2
+const VAR_GRUNT_ID = VAR_TEMP_3
+const PLAYER_FACE = VAR_TEMP_4
+const VAR_SPOT_PICK = VAR_TEMP_5
+const VAR_LIAM_ID = VAR_TEMP_6
+const VAR_OLIVE_ID = VAR_TEMP_7
+const VAR_RIVAL_ID = VAR_TEMP_8
+const VAR_RIVAL_MOVE = VAR_TEMP_9
+
+const FLAG_SEED_GET = FLAG_TEMP_1
+const FLAG_OLIVE = FLAG_TEMP_2
+const FLAG_MAPLE_TALK = FLAG_TEMP_3
+
+// Global flags and vars:
+//	FLAG_THYME_FOREST_TRIAL (end of the trial)
+//	FLAG_THYME_GRUNT
+//	VAR_INNERTHYME_STATE
+//		Ax: trial started, with x seeds found
+//	VAR_THYME_GYM_TRIAL
+//	Also: temp flags 1A through 1F due to Special use
+const GROUP_A_ENCOUNTER = FLAG_TEMP_1A
+const GROUP_B_ENCOUNTER = FLAG_TEMP_1C
+const GROUP_C_ENCOUNTER = FLAG_TEMP_1E
+const GROUP_A_SEED = FLAG_TEMP_1B
+const GROUP_B_SEED = FLAG_TEMP_1D
+const GROUP_C_SEED = FLAG_TEMP_1F
+
+mapscripts ThymeForest_Back_MapScripts
+{
+	MAP_SCRIPT_ON_LOAD: ThymeForest_Back_TreeBlock
+}
+
+script ThymeForest_Back_TreeBlock
+{ //For the thyme being, this is always true. Won't "unlock" until very lategame
+	setmetatile(DeepThymeTree_X, DeepThymeTree_Y, 0x1E, 0x1)
+	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y, 0x1F, 0x1)
+	setmetatile(DeepThymeTree_X, DeepThymeTree_Y + 1, 0x26, 0x1)
+	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y + 1, 0x27, 0x1)
+}
+
+//*************
+// Regular NPCs
+//*************
+script ThymeForest_Lady
+{
+	if (!flag(FLAG_THYME_FOREST_TRIAL))
+	{
+		msgbox(format("Are you looking for something?\p"
+			"Seeds? Oh, I understand.\p"
+			"Maybe you already know, but you might find some in large, pointed trees, like the ones to our right.\p"
+			"Good luck with your trial!")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("Have you met our Leader yet?\nBecause I know they've met you.\p"
+			"They're always watching the forest, even when you don't think so.")
+			,MSGBOX_NPC)
+	}
+}
+
+//*************
+// Trainers
+//*************
+
+//lileep lv10
+script ThymeForest_NinjaBoy_Taneguchi
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEFOREST_TANEGUCHI, 0,
+			format("Intruder! What are you doing in our forest?"),
+			format("Just wait 'til the Leader hears about this…"))
+	msgbox(format("I'm keeping watch over the Pokémon. Don't cause any trouble!")
+		, MSGBOX_NPC)
+	end
+}
+
+//AI: setup; foongus 8, phantump 8
+script ThymeForest_HexManiac_Ginger
+{
+	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEFOREST_GINGER, 0,
+			format("Looking for something…?"),
+			format("It wasn't me, was it?"))
+	msgbox(format("The forest is yet deeper than this.\p"
+		"But you… I don't think you should go there yet.")
+		, MSGBOX_NPC)
+	end
+}
+
+//*************
+// Tour NPCs
+//*************
+script ThymeForest_Birdman
+{
+	trainerbattle(TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_THYMEFOREST_SWIFT, 0,
+			format("{SPEAKER NAME_MAN}Hey, trainer, could you give me a hand?"),
+			format("Thanks, I owe you one!"),
+			ThymeForest_Birdman_Chatter)
+	msgbox(format("{SPEAKER NAME_BIRDMAN}We'll head back toward the group soon enough, don't you worry.")	
+		, MSGBOX_NPC)
+	end
+}
+script(local) ThymeForest_Birdman_Chatter
+{
+	msgbox(format("{SPEAKER NAME_BIRDMAN}Wingull and I thought we heard something out here…\p"
+		"But next we knew it, we'd gotten separated from the tour group.\p"
+		"Wingull must've seen something then, 'cuz he started panicking…\p"
+		"But there's nothing like a good battle to calm down, so thanks!\p"
+		"You're that kid from the tour group, right? Get separated from your Mom…?\p"
+		"Well, you look like you can handle yourself, but have this anyway."))
+	closemessage
+	giveitem(ITEM_REVIVE,1)
+	msgbox(format("{SPEAKER NAME_BIRDMAN}Things like that aren't much use when you only have Pokémon, haha!")
+		,MSGBOX_AUTOCLOSE)
+}
+
+script ThymeForest_Wingull
+{
+	lock
+	playmoncry(SPECIES_WINGULL, 0)
+	if(!defeated(TRAINER_THYMEFOREST_SWIFT))
+	{
+		applymovement(WINGULL_ID, ThymeForest_GullHop_1)
+		playse(SE_BIKE_HOP)
+		waitmovement(0)
+		applymovement(WINGULL_ID, ThymeForest_GullHop_2)
+		playse(SE_BIKE_HOP)
+		waitmovement(0)
+		release
+		end
+	}
+	else
+	{
+		faceplayer
+		applymovement(WINGULL_ID, Common_Movement_QuestionMark)
+		waitmovement(0)
+		release
+		end
+	}
+}
+movement ThymeForest_GullHop_1
+{
+	disable_jump_landing_ground_effect
+	jump_in_place_down
+}
+movement ThymeForest_GullHop_2
+{
+	disable_jump_landing_ground_effect
+	jump_in_place_up
+	face_player
+}
+
+script ThymeForest_Beauty
+{
+	setspeaker(SP_NAME_LADY)
+	if (!flag(FLAG_MAPLE_TALK))
+	{
+		lock
+		faceplayer
+		setflag(FLAG_MAPLE_TALK)
+		msgbox(format("Oh, it's you! From the raffle, right?\p"
+			"What are you doing all the way out here…?\p"
+			"Hm? Me? Well, I just thought those trees were a bit strange,\lso I came to investigate…\p"
+			"I-I mean, to like, take a walk, you know?\p"
+			"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} walking in this mushroom-filled forest…\p"
+			"But you know, some Grass Pokémon can control the forestry around us,\lso keep an eye out!"))
+		applymovement(MAPLE_ID, Common_Movement_FaceRight)
+		waitmovement(0)
+		release
+		end
+	}
+	else
+	{
+		lock
+		msgbox(format("It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
+			"{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
+		release
+		end
+	}
+}
+
+//*************
+// Events
+//
+//	Thyme Gym Trial
+//	
+//	Goal is to get 3 seeds from 7 trees
+//	Trees 2, 4, and 7 are the "correct" choices.
+// 		Grouped as 1/2, 3/4, 5/6/7
+//	The wrong trees result in Seedot encounters, but only once per group
+//
+//	For "wrong" trees: If already flagged Seed or Encounter, tree is empty.
+// 		If neither flags are met, encounter is flagged and a fight ensues
+//	For "right" trees: If Seed flagged, tree is empty.
+//		If it's not empty, get (and flag) the seed.
+//*************
+script ThymeForest_Tree_Trial
+{
+	lock
+	
+	//Check which tree it is based on Y position
+	getplayerxy(PLAYER_X, PLAYER_Y)
+	copyvar(VAR_TREE_PICK, PLAYER_Y)
+	
+	//Correction for if player examines from the side for some reason
+	specialvar(PLAYER_FACE, GetPlayerFacingDirection)
+	if (var(PLAYER_FACE) != DIR_NORTH)
+	{
+		addvar(VAR_TREE_PICK, 1)
+	}
+	
+	//Refresh temp flags
+	clearflag(FLAG_SEED_GET)
+	copyvar(VAR_0x8000, VAR_THYME_GYM_TRIAL)
+	special(BitwiseVarToFlags)
+	copyvar(VAR_SPOT_PICK, PLAYER_X)
+	switch(var(VAR_TREE_PICK))
+	{
+		case Tree1_Y:
+			if (flag(GROUP_A_ENCOUNTER) || flag(GROUP_A_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Encounter_A)
+		case Tree2_Y: //A
+			if (flag(GROUP_A_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Seed_A)
+			subvar(VAR_SPOT_PICK, TreeA_X)
+			
+			setvar(VAR_GRUNT_ID, GRUNT_A_ID)
+			setvar(VAR_LIAM_ID, LIAM_A_ID)
+			setvar(VAR_OLIVE_ID, OLIVE_A_ID)
+			
+			setflag(FLAG_SEED_GET)
+			
+		case Tree3_Y:
+			if (flag(GROUP_B_ENCOUNTER) || flag(GROUP_B_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Encounter_B)
+		case Tree4_Y: //B
+			if (flag(GROUP_B_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Seed_B)
+			subvar(VAR_SPOT_PICK, TreeB_X)
+			
+			setvar(VAR_GRUNT_ID, GRUNT_B_ID)
+			setvar(VAR_LIAM_ID, LIAM_B_ID)
+			setvar(VAR_OLIVE_ID, OLIVE_B_ID)
+			
+			setflag(FLAG_SEED_GET)
+		
+		case Tree5_Y:
+		case Tree6_Y:
+			if (flag(GROUP_C_ENCOUNTER) || flag(GROUP_C_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Encounter_C)
+		case Tree7_Y: //C
+			if (flag(GROUP_C_SEED))
+			{
+				goto(ThymeForest_EmptyTree)
+			}
+			addvar(VAR_THYME_GYM_TRIAL, Seed_C)
+			subvar(VAR_SPOT_PICK, TreeC_X)
+			
+			setvar(VAR_GRUNT_ID, GRUNT_C_ID)
+			setvar(VAR_LIAM_ID, LIAM_C_ID)
+			setvar(VAR_OLIVE_ID, OLIVE_C_ID)
+			
+			setflag(FLAG_SEED_GET)
+	}
+	
+	//Early exit to obtain seed or end the trial
+	if (flag(FLAG_SEED_GET))
+	{
+		playfanfare(MUS_OBTAIN_ITEM)
+		msgbox("You found a Magic Seed!")
+		waitfanfare
+		
+		switch(var(VAR_INNERTHYME_STATE))
+		{
+			case Seed_1:
+				msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET.\p"
+					"Only one more!"), MSGBOX_AUTOCLOSE)
+			case Seed_2:
+				goto(ThymeForest_Encounter)
+			default:
+				msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET.\p"
+					"There should be two more to find."), MSGBOX_AUTOCLOSE)
+		}
+		
+		addvar(VAR_INNERTHYME_STATE, 1)
+		release
+		end
+	}
+	
+	setwildbattle(SPECIES_SEEDOT, 8, ITEM_NONE)
+	playmoncry(SPECIES_SEEDOT, 0)
+	waitmoncry
+	msgbox("A wild Seedot fell out of the tree!")
+	closemessage
+	dowildbattle
+	release
+	end
+}
+script(local) ThymeForest_EmptyTree
+{
+	//no seeds or seedots here
+	msgbox("There's nothing around this tree.", MSGBOX_NPC)
+}
+script(local) ThymeForest_Encounter
+{
+	addobject(VAR_GRUNT_ID)
+	closemessage
+	fadeoutbgm(1)
+	
+	//Walk one or two steps out of the tree
+	if (var(VAR_SPOT_PICK) < 2)
+	{
+		applymovement(VAR_GRUNT_ID, Grunt_SlowApproach1_Left)
+	}
+	else
+	{
+		applymovement(VAR_GRUNT_ID, Grunt_SlowApproach1_Right)
+	}
+	waitmovement(0)
+	
+	msgbox("???: Trainer…{PAUSE 8} …{PAUSE 8} …{PAUSE 8}")
+	closemessage
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown)
+	
+	//Different if player checked tree from the side
+	switch(var(VAR_SPOT_PICK))
+	{
+		case 0:
+		case 3:
+			applymovement(VAR_GRUNT_ID, Grunt_SlowApproach2_Far)
+		default:
+			applymovement(VAR_GRUNT_ID, Common_Movement_WalkSlowUp)
+	}
+	waitmovement(0)
+	
+	msgbox("???: In those eyes…{PAUSE 8} …{PAUSE 8} …{PAUSE 8}\n"
+		"I can see it…{PAUSE 8} …{PAUSE 8} …{PAUSE 8}")
+	closemessage
+	
+	//Closing the distance depending on where player is relative to tree
+	switch(var(VAR_SPOT_PICK))
+	{
+		case 0:
+			applymovement(VAR_GRUNT_ID, Grunt_SlowApproach3_Left)
+		case 3:
+			applymovement(VAR_GRUNT_ID, Grunt_SlowApproach3_Right)
+		default:
+			applymovement(VAR_GRUNT_ID, Common_Movement_WalkSlowUp)
+	}
+	waitmovement(0)
+	
+	msgbox("???: Yes…{PAUSE 8} …{PAUSE 8} You will…{PAUSE 8} …{PAUSE 8}\n"
+		"Come with me…{PAUSE 8} …{PAUSE 8} With us…{PAUSE 8} …{PAUSE 8}")
+	closemessage
+	
+	delay(16)
+	
+	msgbox("???: {PLAYER}?")
+	closemessage
+	
+	//Set which rival comes to help. "Default" (if tied) is Liam
+	call(RivalLink_Check_IsOliveBetter)
+	if (var(VAR_RESULT) == RIVAL_LINK_YES)
+	{
+		setflag(FLAG_OLIVE) //used for simplicity throughout this script
+		copyvar(VAR_RIVAL_ID, VAR_OLIVE_ID)
+		playbgm(MUS_ENCOUNTER_MAY, 1)
+	}
+	else
+	{
+		copyvar(VAR_RIVAL_ID, VAR_LIAM_ID)
+		playbgm(MUS_ENCOUNTER_BRENDAN, 1)
+	}
+	
+	addobject(VAR_RIVAL_ID)
+	
+	//Rival approaches from different directions based on the tree
+	switch(var(VAR_TREE_PICK))
+	{
+		case Tree2_Y:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachA_1)
+			waitmovement(0)
+			goto(ThymeForest_RivalArrives)
+		case Tree4_Y:
+			if (var(PLAYER_X) == Tree4_Y)
+			{
+				applymovement(VAR_RIVAL_ID, Rival_ApproachB_1_1)
+				waitmovement(0)
+				goto(ThymeForest_RivalArrives)
+			}
+			else
+			{
+				applymovement(VAR_RIVAL_ID, Common_Movement_WalkUp4)
+				waitmovement(0)
+				goto(ThymeForest_RivalArrives)
+			}
+		case Tree7_Y:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachC_1)
+			waitmovement(0)
+			goto(ThymeForest_RivalArrives)
+	}
+}
+script(local) ThymeForest_RivalArrives
+{
+	//Rival dialogue
+	if (!flag(FLAG_OLIVE))
+	{
+		msgbox(format("LIAM: I thought I'd find you out here!\p"
+			"When they said someone went looking for the Gym Leader, it had to be you."))
+		closemessage
+		call(ThymeForest_RivalApproachGrunt)
+		msgbox(format("…Hey, who're you talking to?"))
+	}
+	else
+	{
+		msgbox(format("OLIVE: So this is where you went off to!\p"
+			"I'm helping the Gym Leader look for seeds, but I didn't think I'd find you!"))
+		closemessage
+		call(ThymeForest_RivalApproachGrunt)
+		msgbox(format("…Who is your friend?"))
+	}
+	closemessage
+	
+	//Grunt turns to face Rival, with choice words
+	switch(var(VAR_TREE_PICK))
+	{
+		case Tree2_Y: //A
+			applymovement(VAR_GRUNT_ID, Common_Movement_WalkInPlaceRight)
+		case Tree4_Y: //B
+			applymovement(VAR_GRUNT_ID, Common_Movement_WalkInPlaceDown)
+		case Tree7_Y: //C
+			applymovement(VAR_GRUNT_ID, Common_Movement_WalkInPlaceLeft)
+	}
+	waitmovement(0)
+	msgbox(format("???: Trainer…{PAUSE 8} …{PAUSE 8} Your eyes…{PAUSE 8} …{PAUSE 8}\n"
+		"No…{PAUSE 8} …{PAUSE 8} I do not see it…{PAUSE 8} …{PAUSE 8}"))
+	closemessage
+	
+	//Rival dialogue
+	if (!flag(FLAG_OLIVE))
+	{
+		msgbox(format("LIAM: …? Hey, I don't like how they're lookin' at us like that."))
+		applymovement(VAR_RIVAL_ID, Common_Movement_FacePlayer)
+		waitmovement(0)
+		msgbox(format("How about we send them packing, {PLAYER}?"))		
+	}
+	else
+	{
+		msgbox(format("OLIVE: Oh…? But they're right here…?\p"
+			"Ah, right. “When Trainers' eyes meet…” you are supposed to battle, right?"))
+		applymovement(VAR_RIVAL_ID, Common_Movement_FacePlayer)
+		waitmovement(0)
+		msgbox(format("Then {PLAYER}, I'll be joining you!"))
+	}
+	closemessage
+	
+	applymovement(VAR_RIVAL_ID, Common_Movement_FaceOriginalDirection)
+	waitmovement(0)
+	
+	msgbox("???: Haha…")
+	closemessage
+	applymovement(VAR_GRUNT_ID, Common_Movement_FacePlayer)
+	waitmovement(0)
+	delay(16)
+	msgbox("???: Do not…{PAUSE 8} be afraid…{PAUSE 8} …{PAUSE 8}\n"
+		"This meeting…{PAUSE 8} …{PAUSE 8} was foretold…{PAUSE 8} …{PAUSE 8} …")
+	closemessage
+	if (!flag(FLAG_OLIVE))
+	{
+		switch(var(VAR_STARTER_MON))
+		{
+			case 0: //player: GRS
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_LIAM_FIR, TRAINER_BACK_PIC_RED)
+			case 1:	//player: FIR
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_LIAM_WTR, TRAINER_BACK_PIC_RED)
+			case 2: //player: WTR
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_LIAM_GRS, TRAINER_BACK_PIC_RED)
+		}
+		
+		specialvar(VAR_RESULT, GetBattleOutcome)
+		if (var(VAR_RESULT) == B_OUTCOME_LOST)
+		{
+			fadescreen(FADE_TO_BLACK)
+			setflag(FLAG_SCENE_TEMP)
+			special(SetCB2WhiteOut)
+			waitstate
+			end
+		}
+		
+		fadescreen(FADE_TO_BLACK)
+		setobjectxy(VAR_GRUNT_ID, 0, 0)
+		playse(SE_FLEE)
+		waitse
+		fadescreen(FADE_FROM_BLACK)
+		delay(32)
+		
+		playse(SE_PIN)
+		applymovement(VAR_RIVAL_ID, Liam_Confusion)
+		waitmovement(0)
+		delay(16)
+		
+		msgbox(format("LIAM: Huh…? Where'd they…\p"
+			"Well, whatever. They were pretty weak.\p"
+			"Anyway, I've looked all over for the Gym Leader,"
+			"but I could only find Seedot.\p"
+			"Even Olive came looking… yeah, you know, the girl who got the third Pokémon?\p"
+			"We might've missed them during that battle. Let's go back and check."))
+		closemessage
+		setflag(FLAG_THYME_FOREST_TRIAL)
+		setflag(FLAG_THYME_GYM_BLOCKER)
+		
+		warp(MAP_THYME_FOREST_BACK, 0xFF, 33, 20)
+		
+		release
+		end
+	}
+	else
+	{
+		switch(var(VAR_STARTER_MON))
+		{
+			case 0: //player: GRS
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_OLIVE_WTR, TRAINER_BACK_PIC_LEAF)
+			case 1:	//player: FIR
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_OLIVE_GRS, TRAINER_BACK_PIC_LEAF)
+			case 2: //player: WTR
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,
+					ThymeForest_Grunt_Defeat,
+					TRAINER_THYMEFOREST_OLIVE_FIR, TRAINER_BACK_PIC_LEAF)
+		}
+		
+		specialvar(VAR_RESULT, GetBattleOutcome)
+		if (var(VAR_RESULT) == B_OUTCOME_LOST)
+		{
+			fadescreen(FADE_TO_BLACK)
+			setflag(FLAG_SCENE_TEMP)
+			special(SetCB2WhiteOut)
+			waitstate
+			end
+		}
+		
+		fadescreen(FADE_TO_BLACK)
+		removeobject(VAR_GRUNT_ID)
+		setobjectxy(VAR_GRUNT_ID, 0, 0)
+		playse(SE_FLEE)
+		waitse
+		fadescreen(FADE_FROM_BLACK)
+		delay(32)
+		
+		playse(SE_PIN)
+		applymovement(VAR_RIVAL_ID, Olive_Confusion)
+		waitmovement(0)
+		delay(32)
+		
+		call(RivalLink_Get_LiamStarter)
+		bufferspeciesname(0, VAR_RESULT)
+		
+		msgbox(format("OLIVE: They must have been in a hurry.\p"
+			"Are you okay, {PLAYER}? You seemed a little spooked!\p"
+			"By the way, have you seen Liam? The boy with the {STR_VAR_1}?\p"
+			"He ran out here when we couldn't find the Gym Leader.\p"
+			"He must have also been in a hurry to help them.\p"
+			"Perhaps they're both back in town by now?\p"
+			"I'll go on ahead and look. Meet you there!"))
+		closemessage
+		setflag(FLAG_THYME_FOREST_TRIAL)
+		setflag(FLAG_THYME_GYM_BLOCKER)
+		
+		warp(MAP_THYME_FOREST_BACK, 0xFF, 33, 20)
+		
+		release
+		end
+	}
+}
+script(local) ThymeForest_RivalApproachGrunt
+{
+	copyvar(VAR_RIVAL_MOVE, VAR_SPOT_PICK)
+	switch(var(VAR_TREE_PICK))
+	{
+		case Tree2_Y: //A
+			addvar(VAR_RIVAL_MOVE, 10)
+		case Tree4_Y: //B
+			addvar(VAR_RIVAL_MOVE, 20)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_UP)
+		case Tree7_Y: //C
+			addvar(VAR_RIVAL_MOVE, 30)
+	}
+	
+	//Why did I do this
+	switch(var(VAR_RIVAL_MOVE))
+	{
+		case 10:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachA_2_1)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_LEFT)
+		case 11:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachA_2_2)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_LEFT)
+		case 12:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachA_2_3)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_DOWN)
+		case 13:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachA_2_4)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_DOWN)
+		
+		case 20:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachB_2_1)
+		case 21:
+			applymovement(VAR_RIVAL_ID, Common_Movement_WalkInPlaceUp)
+		case 22:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachB_2_3)
+		case 23:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachB_2_4)
+		
+		case 30:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachC_2_1)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_DOWN)
+		case 31:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachC_2_2)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_DOWN)
+		case 32:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachC_2_3)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_RIGHT)
+		case 33:
+			applymovement(VAR_RIVAL_ID, Rival_ApproachC_2_4)
+			setobjectmovementtype(VAR_RIVAL_ID, MOVEMENT_TYPE_FACE_RIGHT)
+	}
+	waitmovement(0)
+	return
+}
+
+text ThymeForest_Grunt_Defeat
+{
+	"???: This too… is fate…"
+}
+
+movement Grunt_SlowApproach1_Right
+{
+	walk_slow_left
+	delay_16
+	walk_in_place_slow_up
+}
+movement Grunt_SlowApproach1_Left
+{
+	walk_slow_left * 2
+	delay_16
+	walk_in_place_slow_up
+}
+movement Grunt_SlowApproach2_Far
+{
+	walk_slow_up * 2
+}
+movement Grunt_SlowApproach3_Left
+{
+	walk_slow_diag_northwest
+}
+movement Grunt_SlowApproach3_Right
+{
+	walk_slow_diag_northeast
+}
+
+movement Rival_ApproachA_1
+{
+	walk_left * 6
+}
+movement Rival_ApproachA_2_1
+{
+	walk_left * 2
+	walk_down
+	walk_left
+}
+movement Rival_ApproachA_2_2
+{
+	walk_left * 2
+	walk_down * 2
+	walk_in_place_left
+}
+movement Rival_ApproachA_2_3
+{
+	walk_left * 2
+	walk_down
+}
+movement Rival_ApproachA_2_4
+{
+	walk_left
+	walk_in_place_down
+}
+
+movement Rival_ApproachB_1_1
+{
+	walk_up * 3
+}
+//1_2: WalkUp4
+
+movement Rival_ApproachB_2_1
+{
+	walk_left
+	walk_in_place_up
+}
+//2_2: walk_in_place_up
+movement Rival_ApproachB_2_3
+{
+	walk_right
+	walk_in_place_up
+}
+movement Rival_ApproachB_2_4
+{
+	walk_right * 2
+	walk_in_place_up
+}
+
+movement Rival_ApproachC_1
+{
+	walk_down * 4
+}
+movement Rival_ApproachC_2_1
+{
+	walk_left
+	walk_down * 2
+}
+movement Rival_ApproachC_2_2
+{
+	walk_down * 3
+}
+movement Rival_ApproachC_2_3
+{
+	walk_down * 4
+	walk_in_place_right
+}
+movement Rival_ApproachC_2_4
+{
+	walk_down * 3
+	walk_in_place_right
+}
+
+movement Liam_Confusion
+{
+	emote_question_mark
+	delay_16 * 2
+	face_away_player
+	delay_16
+	face_player
+}
+movement Olive_Confusion
+{
+	emote_question_mark
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+	delay_16
+	face_left
+	delay_16
+	face_right
+	delay_16
+	face_player
+}

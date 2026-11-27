@@ -3,11 +3,6 @@ const BUS_Y = 16
 
 mapscripts ThymeVillage_MapScripts{}
 
-// Global flags/vars used:
-//
-//	FLAG_ROUTE_1_PATH_NPC
-
-
 // Temp flags/vars
 //	player pox (0,1)
 const PLAYER_X = VAR_TEMP_0
@@ -74,7 +69,6 @@ script Thyme_MomEvent
 }
 script(local) Thyme_MomSpeech
 {
-	setflag(FLAG_ROUTE_1_PATH_NPC) //Route1 NPC's have moved on
 	switch(var(VAR_STARTER_MON))
 	{
 		case 0: //player: grass

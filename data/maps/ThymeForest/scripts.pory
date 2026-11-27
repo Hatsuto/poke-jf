@@ -22,6 +22,8 @@ script ThymeForest_TreeBlock
 	setmetatile(DeepThymeTree_2_X + 1, DeepThymeTree_2_Y, 0x1F, 0x1)
 	setmetatile(DeepThymeTree_2_X, DeepThymeTree_2_Y + 1, 0x26, 0x1)
 	setmetatile(DeepThymeTree_2_X + 1, DeepThymeTree_2_Y + 1, 0x27, 0x1)
+
+	setflag(FLAG_ROUTE_1_PATH_NPC) //Rivals have moved on from route 1 by now
 }
 
 //********************

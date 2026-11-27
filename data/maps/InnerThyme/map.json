@@ -1,0 +1,237 @@
+{
+  "id": "MAP_INNER_THYME",
+  "name": "InnerThyme",
+  "layout": "LAYOUT_INNER_THYME",
+  "music": "MUS_VERDANTURF",
+  "region_map_section": "MAPSEC_THYME_VILLAGE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
+      "x": 11,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InnerThyme_Boy",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "x": 18,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InnerThyme_Girl",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 21,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InnerThyme_GymBlock",
+      "flag": "FLAG_THYME_GYM_BLOCKER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_TREVENANT",
+      "x": 19,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_TREVENANT",
+      "x": 23,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_IT_TERYN",
+      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
+      "x": 19,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_IT_LIAM",
+      "graphics_id": "OBJ_EVENT_GFX_RED",
+      "x": 20,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_IT_OLIVE",
+      "graphics_id": "OBJ_EVENT_GFX_LEAF",
+      "x": 22,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_THYME_FOREST",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 6,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_THYME_FOREST",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_THYME_FOREST_BACK",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_THYME_FOREST_BACK",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 21,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_INNER_THYME_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_INNER_THYME_HOUSE1",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_INNER_THYME_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_INNER_THYME_REST_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0",
+      "script": "InnerThyme_ExitBlock"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0",
+      "script": "InnerThyme_ExitBlock"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "InnerThyme_Sign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 0,
+      "y": 16,
+      "elevation": 3,
+      "item": "ITEM_WHITE_HERB",
+      "flag": "FLAG_HIDDEN_ITEM_INNER_THYME_WHITE_HERB"
+    },
+    {
+      "type": "hidden_item",
+      "x": 25,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_PURE_INCENSE",
+      "flag": "FLAG_HIDDEN_ITEM_INNER_THYME_PURE_INCENSE"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "InnerThyme_GymSign"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+const TREV1_ID = 4
+const TREV2_ID = 5
+
+const Trevenant_Tree1_X = 18
+const Trevenant_Tree1_Y = 15
+
+const Trevenant_Tree2_X = 23
+const Trevenant_Tree2_Y = 15
+
+const Trevenant1_X = 19
+const Trevenant1_Y = 16
+const Trevenant2_X = 23
+const Trevenant2_Y = 16
+
+const PostGym_X = 21
+const PostGym_Y = 26
+
+const FLAG_BOY_TALK = FLAG_TEMP_1
+const FLAG_GIRL_TALK = FLAG_TEMP_2
+
+mapscripts InnerThyme_MapScripts
+{
+	MAP_SCRIPT_ON_LOAD: InnerThyme_OnLoad
+	MAP_SCRIPT_ON_TRANSITION: InnerThyme_OnTransition
+	MAP_SCRIPT_ON_FRAME_TABLE
+	[
+		VAR_INNERTHYME_STATE, 0xB0: InnerThyme_GymEvent
+	]
+}
+
+script InnerThyme_OnLoad
+{
+	goto_if_le(VAR_INNERTHYME_STATE, 0xB0, InnerThyme_PreGym)
+}
+
+script InnerThyme_OnTransition
+{
+	goto_if_eq(VAR_INNERTHYME_STATE, 0xB0, InnerThyme_GymEvent_Setup)
+}
+
+script(local) InnerThyme_PreGym
+{
+	setmetatile(Trevenant_Tree1_X, Trevenant_Tree1_Y, 0x1E, 0x1)
+	setmetatile(Trevenant_Tree1_X + 1, Trevenant_Tree1_Y, 0x1F, 0x1)
+	setmetatile(Trevenant_Tree1_X, Trevenant_Tree1_Y + 1, 0x26, 0x1)
+	setmetatile(Trevenant_Tree1_X + 1, Trevenant_Tree1_Y + 1, 0x27, 0x1)
+	
+	setmetatile(Trevenant_Tree2_X, Trevenant_Tree2_Y, 0x1E, 0x1)
+	setmetatile(Trevenant_Tree2_X + 1, Trevenant_Tree2_Y, 0x1F, 0x1)
+	setmetatile(Trevenant_Tree2_X, Trevenant_Tree2_Y + 1, 0x26, 0x1)
+	setmetatile(Trevenant_Tree2_X + 1, Trevenant_Tree2_Y + 1, 0x27, 0x1)
+}
+
+script InnerThyme_GymEvent_Setup
+{
+	//setflag(FLAG_THYME_GYM_TREVENANT)
+	//setflag(FLAG_THYME_GYM_LEADER)
+	clearflag(FLAG_SCENE_TEMP)
+}
+
+script InnerThyme_GymEvent
+{
+	lock
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown)
+	waitmovement(0)
+	applymovement(LOCALID_IT_TERYN, InnerThyme_Teryn_TreeToTree)
+	waitmovement(0)
+	
+	msgbox("{SPEAKER NAME_LEADER_1}Now, just wait!")
+	closemessage
+	
+	fadescreen(FADE_TO_BLACK)
+	setobjectxyperm(LOCALID_IT_TERYN, 21, 17)
+	setobjectmovementtype(LOCALID_IT_TERYN, MOVEMENT_TYPE_FACE_DOWN)
+	
+	delay(32)
+	setobjectxy(TREV1_ID, Trevenant1_X, Trevenant1_Y)
+	setobjectxy(TREV2_ID, Trevenant2_X, Trevenant2_Y)
+	
+	setmetatile(Trevenant_Tree1_X, Trevenant_Tree1_Y, 0x1, 0)
+	setmetatile(Trevenant_Tree1_X + 1, Trevenant_Tree1_Y, 0x1, 0)
+	setmetatile(Trevenant_Tree1_X, Trevenant_Tree1_Y + 1, 0x1, 0)
+	setmetatile(Trevenant_Tree1_X + 1, Trevenant_Tree1_Y + 1, 0x1, 0)
+	
+	setmetatile(Trevenant_Tree2_X, Trevenant_Tree2_Y, 0x1, 0)
+	setmetatile(Trevenant_Tree2_X + 1, Trevenant_Tree2_Y, 0x1, 0)
+	setmetatile(Trevenant_Tree2_X, Trevenant_Tree2_Y + 1, 0x1, 0)
+	setmetatile(Trevenant_Tree2_X + 1, Trevenant_Tree2_Y + 1, 0x1, 0)
+	
+	special(DrawWholeMapView)
+	
+	playse(SE_M_ROCK_THROW)
+	waitse
+	playse(SE_M_ROCK_THROW)
+	waitse
+	delay(32)
+	fadescreen(FADE_FROM_BLACK)
+	delay(32)
+	playmoncry(SPECIES_TREVENANT, 0)
+	
+	setvar(VAR_0x8004, 0) //vertical pan
+	setvar(VAR_0x8005, 3) //horizontal pan
+	setvar(VAR_0x8006, 10) //num shakes
+	setvar(VAR_0x8007, 3) //shake delay
+	
+	special(ShakeCamera)
+	waitstate
+	
+	delay(64)
+	
+	msgbox(format("{SPEAKER NAME_LEADER_1}You see, these Trevenant keep watch over the woods.\p"
+		"We have something of an agreement with them, as long as we help out too."))
+	closemessage
+	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceDown)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_LEADER_1}Alright you two, you can clear the path again!"))
+	closemessage
+	
+	playmoncry(SPECIES_TREVENANT, 0)
+	special(ShakeCamera)
+	waitstate
+	delay(16)
+	applymovement(TREV1_ID, InnerThyme_Trevenant_Exit)
+	applymovement(TREV2_ID, InnerThyme_Trevenant_Exit)
+	waitmovement(0)
+	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceUp)
+	waitmovement(0)
+	
+	msgbox(format("{SPEAKER NAME_LEADER_1}I suppose I owe you and yours an apology.\p"
+		"As you might've guessed, I was the one who had them block the path.\p"
+		"You see, a {COLOR BLUE}friend{COLOR DARK_GRAY} let me know that there'd be some strong trainers coming.\p"
+		"It's been such a while since anyone's wanted to challenge the League,\l"
+		"so I wanted to welcome you first!\p"
+		"…Of course, you know all about the {COLOR RED}Sekien Pokémon League{COLOR DARK_GRAY}, right?")
+		,MSGBOX_YESNO)
+	
+	if (var(VAR_RESULT) == 1)
+	{
+		msgbox(format("That's right!\p"
+			"A trainer as good as you must already be planning your whole trip around it!"))
+		
+	}
+	else
+	{
+		msgbox(format("…Huh? Don't tell me, nobody told you? And you even beat me already!\p"
+			"Gosh… well, where should I start…"))
+	}
+	
+	msgbox(format("Well, either way, in addition to my badge, please take these!"))
+	closemessage
+	
+	giveitem(ITEM_MIRACLE_SEED)
+	
+	msgbox(format("{SPEAKER NAME_LEADER_1}One of the seeds for Trevenant, though I think any Grass-type Pokémon you have might appreciate it more.\p"
+		"And also…"))
+	closemessage
+	
+	giveitem(ITEM_TM_BULLET_SEED, 3)
+	
+	special(IsStarterInParty)
+	copyvar(VAR_TEMP_0, VAR_RESULT)
+	if (var(VAR_TEMP_0) == 1 && var(VAR_STARTER_MON) == 0)
+	{
+		msgbox(format("{SPEAKER NAME_LEADER_1}Some TM09 to teach a Pokémon the move Bullet Seed!\p"
+			"I think one of your Pokémon would definitely appreciate both of these."))
+	}
+	else
+	{
+		msgbox(format("{SPEAKER NAME_LEADER_1}Some TM09 to teach a Pokémon the move Bullet Seed!\p"
+			"If you caught one of the Seedot in the forest, I think both of these would suit it well!"))
+	}
+	
+	playse(SE_PIN)
+	msgbox("Hey, {PLAYER}!")
+	closemessage
+	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceDown)
+	//playbgm rival bgm
+	applymovement(LOCALID_IT_LIAM, InnerThyme_Liam_Approach)
+	applymovement(LOCALID_IT_OLIVE, InnerThyme_Olive_Approach)
+	waitmovement(LOCALID_IT_LIAM)
+	msgbox(format("{SPEAKER NAME_LIAM}We both went to meet up, but there was no sign of you.\p"
+		"What was with those trees…? And who is this guy, anyway?"))
+	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceDown)
+	waitmovement(LOCALID_IT_TERYN)
+	msgbox(format("{SPEAKER NAME_LEADER_1}Ah… I guess I should explain!"))
+	closemessage
+	applymovement(LOCALID_IT_OLIVE, Common_Movement_FaceUp)
+	waitmovement(0)
+	delay(8)
+	
+	fadescreenspeed(FADE_TO_BLACK, 4)
+	delay(16)
+	fadescreenspeed(FADE_FROM_BLACK, 4)
+	
+	applymovement(LOCALID_IT_LIAM, Common_Movement_WalkInPlaceUp)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_LIAM}Now that you mention it, I recognize you."
+		"You pointed us toward the forest in the first place!"))
+	applymovement(LOCALID_IT_OLIVE, Common_Movement_WalkInPlaceUp)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_OLIVE}So, the path to Route 2 was blocked?"
+		"I didn't know that… I was just following Liam, haha!"))
+	applymovement(LOCALID_IT_LIAM, Common_Movement_WalkInPlaceUp)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_LIAM}…But more importantly,"
+		"you already challenged him, didn't you?"))
+	applymovement(LOCALID_IT_TERYN, Common_Movement_FaceLeft)
+	applymovement(LOCALID_IT_LIAM, InnerThyme_Rival_ToGym)
+	waitmovement(0)
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+	waitmovement(0)
+	msgbox(format("I'm not falling behind! Come on, Olive, we're next!"))
+	applymovement(LOCALID_IT_TERYN, Common_Movement_FaceRight)
+	applymovement(LOCALID_IT_OLIVE, InnerThyme_Rival_ToGym)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}, don't worry about us.\p"
+		"We'll meet you at the next leg of the tour, okay?"))
+	applymovement(LOCALID_IT_TERYN, Common_Movement_FaceUp)
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown)
+	waitmovement(0)
+	msgbox(format("{SPEAKER NAME_LEADER_1}Looks like I'm going to be pretty busy!\p"
+		"{PLAYER}, can I ask you to make sure the Trevenant are doing a proper job?\p"
+		"You'll be heading south through Route 2 soon, and on into Old Bay.\p"
+		"Say hi to its Gym Leader for me!"))
+	closemessage
+	
+	delay(32)
+	
+	clearflag(FLAG_THYME_GYM_BLOCKER)
+	clearflag(FLAG_ROUTE_2_TREVENANT)
+	setflag(FLAG_SCENE_TEMP)
+	setvar(VAR_INNERTHYME_STATE, 0xC0)
+	setvar(VAR_THYME_STATE, 5)
+	
+	warp(MAP_INNER_THYME, 0xFF, PostGym_X, PostGym_Y)
+	
+	release
+	end
+}
+movement InnerThyme_Teryn_TreeToTree
+{
+	delay_16 * 2
+	walk_right * 4
+	walk_in_place_up
+	delay_16 * 2
+	walk_left * 2
+	walk_in_place_up
+	delay_16
+}
+movement InnerThyme_Trevenant_Exit
+{
+	walk_slow_down * 7
+}
+movement InnerThyme_Liam_Approach
+{
+	walk_up * 3
+	delay_8
+	walk_in_place_down
+	delay_8
+	walk_in_place_up
+	delay_8
+	walk_up
+}
+movement InnerThyme_Olive_Approach
+{
+	delay_8 * 2
+	walk_slow_up * 4
+	face_down
+}
+movement InnerThyme_Rival_ToGym
+{
+	walk_up * 3
+	walk_in_place_down
+}
+
+script InnerThyme_ExitBlock
+{
+	lock
+	msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}I should look around a little, first."))
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown)
+	waitmovement(0)
+	release
+	end
+}
+
+script InnerThyme_Sign
+{
+	msgbox("THYME VILLAGE\n"
+		"Heart and Mind of the Forest",MSGBOX_SIGN)
+}
+
+script InnerThyme_GymSign
+{
+	msgbox("THYME VILLAGE POKéMON GYM\nLEADER: TERYN\l"
+		"“Mystical watcher of the woods!”",MSGBOX_SIGN)
+}
+
+script InnerThyme_Boy
+{
+	if (!flag(FLAG_BADGE01_GET))
+	{
+		if (!flag(FLAG_BOY_TALK))
+		{
+			setflag(FLAG_BOY_TALK)
+			msgbox(format("You! You found our hidden village…!\p"
+				"I already know, though. You aren't a bad person, so I won't need to take action…\lYet.")
+				,MSGBOX_NPC)
+		}
+		else
+		{
+			msgbox(format("I take my duty guarding the village seriously, so watch your step.\p"
+				"No one has ever escaped my wrath alive…\n"
+				"{COLOR LIGHT_GRAY}{SHADOW WHITE}I never get to use my wrath…")
+				,MSGBOX_NPC)
+		}
+	}
+	else
+	{
+		if (!flag(FLAG_BOY_TALK))
+		{
+			setflag(FLAG_BOY_TALK)
+			msgbox(format("Leader Teryn had good things to say about you and your pals.\p"
+				"Consider yourself lucky… you will never have to face me…")
+				,MSGBOX_NPC)
+		}
+		else
+		{
+			msgbox(format("Actually I haven't ever seen a bad guy come here.\p"
+				"I don't know what they look like, other than the opposite of you and our Leader.")
+				,MSGBOX_NPC)
+		}
+	}
+}
+
+script InnerThyme_Girl
+{
+	if (!flag(FLAG_BADGE01_GET))
+	{
+		if (!flag(FLAG_GIRL_TALK))
+		{
+			setflag(FLAG_GIRL_TALK)
+			msgbox(format("You aren't from here…\nNot from Thyme, not from Sekien.\p"
+				"We know all about you outsiders, so no funny business, you hear?\p"
+				"As long as you don't dig too deep, we won't have any problems!")
+				,MSGBOX_NPC)
+		}
+		else
+		{
+			msgbox(format("We keep to ourselves here, so we'd appreciate it if you do too.")
+				,MSGBOX_NPC)
+		}
+	}
+	else
+	{
+		if (!flag(FLAG_GIRL_TALK))
+		{
+			setflag(FLAG_GIRL_TALK)
+			msgbox(format("You may be from outside, but you're welcome in our forest any time.\p"
+				"That said, you still shouldn't go any deeper. Not that you're unwelcome…\p"
+				"But even we know better than to disturb the deeper woods.")
+				,MSGBOX_NPC)
+		}
+		else
+		{
+			msgbox(format("We actually have another settlement just a little further in.\p"
+				"Only those who truly commune with the forest live there, though.")
+				,MSGBOX_NPC)
+		}
+	}
+}
+
+script InnerThyme_GymBlock
+{
+	if (var(VAR_INNERTHYME_STATE) < 0xA0)
+	{
+		lock
+		faceplayer
+		msgbox(format("Sorry, this place is private property. You should go back out to Thyme.\p"
+			"…Hm? You're looking for someone?\p"
+			"This isn't about that rumor of a so-called {COLOR BLUE}Forest Witch{COLOR DARK_GRAY} again, is it?\p"
+			"Well… the {COLOR BLUE}Leader{COLOR DARK_GRAY} mentioned"
+			"going deep into the forest, earlier.\p"
+			"If you can help them look for something,"
+			"I'm sure they'd help you out.\p"
+			"We need {COLOR BLUE}Three Magic Seeds{COLOR DARK_GRAY},"
+			"found below {COLOR BLUE}conifer trees{COLOR DARK_GRAY}.\p"
+			"If you wanna look, you can find them in the forest North of here!"))
+		closemessage
+		setvar(VAR_INNERTHYME_STATE, 0xA0)
+		setflag(FLAG_THYME_GRUNT)
+		release
+		end
+	}
+	elif (var(VAR_INNERTHYME_STATE) < 0xC0)
+	{
+		msgbox(format("Once you find {COLOR BLUE}Three Magic Seeds{COLOR DARK_GRAY} for us,"
+			"our Leader will definitely help you out.\p"
+			"You can usually find them {COLOR BLUE}at the base of pointy conifer trees{COLOR DARK_GRAY}.\p"
+			"Be careful not to mix them up with Seedot!\p"
+			"And if you need a rest, you should head over to the Flower Shop before you go.")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("Sorry, the Leader is busy right now.\p"
+			"He said for you to {COLOR BLUE}head back to town{COLOR DARK_GRAY} to check on the Trevenant.\p"
+			"And, to maybe come back and visit some other time!\p"
+			"Oh, and also… there's a shortcut back to town if you go north and jump down the ledge.\p"
+			"The man there should let you through the gift shop.")
+			,MSGBOX_NPC)
+	}
+}
