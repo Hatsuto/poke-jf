@@ -92,8 +92,8 @@
     // Thyme: Count potions bought before forest path
 
 #define VAR_INNERTHYME_STATE	0x4050
-    // 0x01 = Trevenants encountered in forest (mandatory for trial)
-    // 0x10 = Trial completed
+    // 0x20 = Trevenants encountered in forest (mandatory for trial)
+    // 0x30 = Trial completed
 	// 0xB0 = gym event
 	// 0xC0 = post-gym event
 	

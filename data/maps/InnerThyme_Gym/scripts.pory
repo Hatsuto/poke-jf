@@ -225,7 +225,7 @@ script ThymeGym_HypeMan
 
 script ThymeGym_HexManiac_Rin
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_RIN, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_RIN,
 			format("It's not like I was waiting for a trainer to come back here!!"),
 			format("D-Dummy!"))
 	msgbox(format("Could it be… you came this way just to battle me…?")
@@ -234,7 +234,7 @@ script ThymeGym_HexManiac_Rin
 }
 script ThymeGym_AromaLady_Holly
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_HOLLY, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_HOLLY,
 			format("It has been a while since our gym has had guests!"),
 			format("My goodness!"))
 	MSGBOX(format("Our leader has been inviting lots of visitors lately. It's lively!")
@@ -243,7 +243,7 @@ script ThymeGym_AromaLady_Holly
 }
 script ThymeGym_HexManiac_Brenna
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_BRENNA, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_BRENNA,
 			format("An outsider…? What are you doing in here?!"),
 			format("Oh I see. You're here to battle."))
 	MSGBOX(format("We take care of the forest Pokémon here, so you better not make a fuss.")
@@ -252,7 +252,7 @@ script ThymeGym_HexManiac_Brenna
 }
 script ThymeGym_Psychic_Grace
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_GRACE, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_GRACE,
 			format("I sense something strange… is it coming from you?"),
 			format("I can feel you have a strange destiny."))
 	MSGBOX(format("Suspicious people in our forest, you say?\p"
@@ -262,7 +262,7 @@ script ThymeGym_Psychic_Grace
 }
 script ThymeGym_AromaLady_Tara
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_TARA, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_TARA,
 			format("Ah… no need to rush. Why don't we have a battle?"),
 			format("Ah… don't you have something else to do?"))
 	MSGBOX(format("While the gym leader spends a lot of time tending to the garden,\p"
@@ -270,9 +270,9 @@ script ThymeGym_AromaLady_Tara
 		, MSGBOX_NPC)
 	END
 }
-script ThymeGym_AromaLady_Meia
+script ThymeGym_AromaLady_Gwen
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_MEIA, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_GWEN,
 			format("Are you here to fight Teryn?"),
 			format("Well, just go easy on them, okay?"))
 	MSGBOX(format("He may be the leader here, but he's really quite sensitive.")
@@ -281,7 +281,7 @@ script ThymeGym_AromaLady_Meia
 }
 script ThymeGym_NinjaBoy_Lloyd
 {
-	trainerbattle(TRAINER_BATTLE_SINGLE, TRAINER_THYMEGYM_LLOYD, 0,
+	trainerbattle_single(TRAINER_THYMEGYM_LLOYD,
 			format("Hehe, you let your guard down at the last second!"),
 			format("N-Nice guard."))
 	MSGBOX(format("Our leader's so cool… so mysterious…")
@@ -293,7 +293,7 @@ script ThymeGym_Leader_Teryn
 {
 	
 	closemessage
-	trainerbattle(TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC, TRAINER_TERYN_1, 0,
+	trainerbattle_single(TRAINER_TERYN_1,
 		format("Hey, you made it! Hello again!\p"
 			"Say… don't I know you? Haha… just a joke! …I'm sorry.\p"
 			"I suppose I should introduce myself properly…\p"

@@ -361,6 +361,12 @@
       "map": "MAP_THYME_VILLAGE",
       "x": 14,
       "y": 36
+    },
+    {
+      "id": "HEAL_LOCATION_INNER_THYME",
+      "map": "MAP_INNER_THYME",
+      "x": 6,
+      "y": 26
     }
   ]
 }

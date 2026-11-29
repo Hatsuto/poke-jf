@@ -264,14 +264,14 @@
       "x": 57,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_THYME_FOREST",
+      "dest_map": "MAP_INNER_THYME",
       "dest_warp_id": "0"
     },
     {
       "x": 58,
       "y": 29,
       "elevation": 0,
-      "dest_map": "MAP_THYME_FOREST",
+      "dest_map": "MAP_INNER_THYME",
       "dest_warp_id": "1"
     },
     {

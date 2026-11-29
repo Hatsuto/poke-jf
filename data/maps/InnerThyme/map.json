@@ -54,7 +54,7 @@
       "flag": "FLAG_THYME_GYM_BLOCKER"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_TREVENANT",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TREVENANT)",
       "x": 19,
       "y": 9,
       "elevation": 3,
@@ -67,7 +67,7 @@
       "flag": "FLAG_SCENE_TEMP"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_TREVENANT",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TREVENANT)",
       "x": 23,
       "y": 9,
       "elevation": 3,

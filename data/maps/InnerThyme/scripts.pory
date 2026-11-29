@@ -371,7 +371,7 @@ script InnerThyme_Girl
 
 script InnerThyme_GymBlock
 {
-	if (var(VAR_INNERTHYME_STATE) < 0xA0)
+	if (var(VAR_INNERTHYME_STATE) < 0x10)
 	{
 		lock
 		faceplayer
@@ -386,7 +386,7 @@ script InnerThyme_GymBlock
 			"found below {COLOR BLUE}conifer trees{COLOR DARK_GRAY}.\p"
 			"If you wanna look, you can find them in the forest North of here!"))
 		closemessage
-		setvar(VAR_INNERTHYME_STATE, 0xA0)
+		setvar(VAR_INNERTHYME_STATE, 0x10)
 		setflag(FLAG_THYME_GRUNT)
 		release
 		end
