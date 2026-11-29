@@ -1,78 +1,24 @@
-const GRUNT_A_ID = 23
-const GRUNT_B_ID = 24
-const GRUNT_C_ID = 25
-
-const LIAM_A_ID = 17
-const LIAM_B_ID = 26
-const LIAM_C_ID = 28
-
-const OLIVE_A_ID = 18
-const OLIVE_B_ID = 27
-const OLIVE_C_ID = 29
-
-const WINGULL_ID = 19
-const MAPLE_ID = 20
+const VAR_RIVAL_ID = 0
+const VAR_GRUNT_ID = 0
 
 const DeepThymeTree_X = 62
 const DeepThymeTree_Y = 5
 
-const TreeA_X = 8
-const TreeB_X = 31
-const TreeC_X = 56
+const DeepThymeTrevenant_X = 53
+const DeepThymeTrevenant_Y = 7
 
-const Tree1_Y = 18
-const Tree2_Y = 11 //A
-const Tree3_Y = 17
-const Tree4_Y = 8 //B
-const Tree5_Y = 9
-const Tree6_Y = 7
-const Tree7_Y = 22 //C
+const ThankPos_X = 7
+const ThankPos_Y = 11
 
-//Meant to be added to the progress var
-const Encounter_A = 1 //01
-const Encounter_B = 4 //01 00
-const Encounter_C = 16 //01 00 00
-const Seed_A = 2 //10
-const Seed_B = 8 //10 00
-const Seed_C = 32 //10 00 00
+const FLAG_PLAYER_POS = FLAG_TEMP_1
 
-//Seed count
-const Seed_1 = 0xA1
-const Seed_2 = 0xA2
-
-// Local flags and Vars
-const PLAYER_X = VAR_TEMP_0
-const PLAYER_Y = VAR_TEMP_1
-const VAR_TREE_PICK = VAR_TEMP_2
-const VAR_GRUNT_ID = VAR_TEMP_3
-const PLAYER_FACE = VAR_TEMP_4
-const VAR_SPOT_PICK = VAR_TEMP_5
-const VAR_LIAM_ID = VAR_TEMP_6
-const VAR_OLIVE_ID = VAR_TEMP_7
-const VAR_RIVAL_ID = VAR_TEMP_8
-const VAR_RIVAL_MOVE = VAR_TEMP_9
-
-const FLAG_SEED_GET = FLAG_TEMP_1
-const FLAG_OLIVE = FLAG_TEMP_2
-const FLAG_MAPLE_TALK = FLAG_TEMP_3
-
-// Global flags and vars:
-//	FLAG_THYME_FOREST_TRIAL (end of the trial)
-//	FLAG_THYME_GRUNT
-//	VAR_INNERTHYME_STATE
-//		Ax: trial started, with x seeds found
-//	VAR_THYME_GYM_TRIAL
-//	Also: temp flags 1A through 1F due to Special use
-const GROUP_A_ENCOUNTER = FLAG_TEMP_1A
-const GROUP_B_ENCOUNTER = FLAG_TEMP_1C
-const GROUP_C_ENCOUNTER = FLAG_TEMP_1E
-const GROUP_A_SEED = FLAG_TEMP_1B
-const GROUP_B_SEED = FLAG_TEMP_1D
-const GROUP_C_SEED = FLAG_TEMP_1F
+const VAR_PLAYER_X = VAR_TEMP_0
+const VAR_PLAYER_Y = VAR_TEMP_1
 
 mapscripts ThymeForest_Back_MapScripts
 {
 	MAP_SCRIPT_ON_LOAD: ThymeForest_Back_TreeBlock
+	MAP_SCRIPT_ON_TRANSITION: ThymeForest_Back_TrialSetup
 }
 
 script ThymeForest_Back_TreeBlock
@@ -81,6 +27,99 @@ script ThymeForest_Back_TreeBlock
 	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y, 0x1F, 0x1)
 	setmetatile(DeepThymeTree_X, DeepThymeTree_Y + 1, 0x26, 0x1)
 	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y + 1, 0x27, 0x1)
+
+	//Fake tree for trial only
+	if (var(VAR_INNERTHYME_STATE) == 0)
+	{
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x1E, 0x1)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x1F, 0x1)
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x26, 0x1)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x27, 0x1)
+	}
+}
+
+script ThymeForest_Back_TrialSetup
+{
+	if (var(VAR_INNERTHYME_STATE) < 0x10)
+	{
+		setobjectmovementtype(LOCALID_TF_SWIFT, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT)
+		setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_UP)
+		setobjectxyperm(LOCALID_TF_WINGULL, 9, 12)
+	}
+}
+
+//***************
+//TRIAL EVENTS
+//***************
+
+script ThymeForest_BackEntrance_Left
+{
+	setflag(FLAG_PLAYER_POS)
+	goto(ThymeForest_Back_Entrance)
+}
+
+script ThymeForest_BackEntrance
+{
+	lock
+	//dialogue
+	msgbox(format("H-Hey now, hold on you two!!"), MSGBOX_AUTOCLOSE)
+	
+	//sentret runs off
+	playmoncry(SPECIES_SENTRET, 0)
+	applymovement(LOCALID_SENTRET_1, ThymeForest_SentretRun_1)
+	waitmoncry
+	playmoncry(SPECIES_PHANTUMP, 0)
+	applymovement(LOCALID_PHANTUMP_1, ThymeForest_PhantumpPursue_1)
+	waitmovement(0)
+	
+	msgbox(format("Hey! Wait, come back…! Aw, nuts…"), MSGBOX_AUTOCLOSE)
+	playse(SE_PIN)
+	if (flag(FLAG_PLAYER_POS))
+		applymovement(LOCALID_TF_TERYN, ThymeForest_Teryn_Move2)
+	else
+		applymovement(LOCALID_TF_TERYN, ThymeForest_Teryn_Move1)
+	waitmovement
+	
+	removeobject(LOCALID_TF_SENTRET_1)
+	removeobject(LOCALID_TF_PHANTUMP_1)
+	
+	msgbox(format("Oh… It's you! Have they figured out anything\.?\p"
+		"\.{PAUSE 8} \.{PAUSE 8} \.{PAUSE 8} No, huh? The villagers weren't much help either…\p"
+		"But, I was thinking, if we prove that we're friends of the forest, maybe they'd open up?\p"
+		"That's when I saw {COLOR BLUE}that Sentret{COLOR DARK_GRAY} stealing something from a Phantump!\p"
+		"You're\.a trainer, right? Do you think you could help?"),
+		MSGBOX_AUTOCLOSE)
+	
+	release
+	end
+}
+movement ThymeForest_SentretRun_1
+{
+	jump_in_place_right
+	jump_in_place_right
+	delay_8
+	walk_faster_left * 10
+}
+movement ThymeForest_PhantumpPursue_1
+{
+	emote_exclamation_mark
+	delay_16
+	walk_fast_left * 10
+}
+movement ThymeForest_Teryn_Move1
+{
+	emote_exclamation_mark
+	delay_16
+	walk_in_place_down
+}
+movement ThymeForest_Teryn_Move2
+{
+	emote_exclamation_mark
+	delay_16
+	face_down
+	delay_8
+	walk_fast_left
+	walk_in_place_down
 }
 
 //*************
@@ -91,8 +130,8 @@ script ThymeForest_Lady
 	if (!flag(FLAG_THYME_FOREST_TRIAL))
 	{
 		msgbox(format("Are you looking for something?\p"
-			"Seeds? Oh, I understand.\p"
-			"Maybe you already know, but you might find some in large, pointed trees, like the ones to our right.\p"
+			"A phantump\.? Oh, I understand.\p"
+			"Maybe you already noticed, but you might find them around large, pointed trees in this forest.\p"
 			"Good luck with your trial!")
 			,MSGBOX_NPC)
 	}
@@ -136,11 +175,7 @@ script ThymeForest_HexManiac_Ginger
 //*************
 script ThymeForest_Birdman
 {
-	trainerbattle(TRAINER_BATTLE_CONTINUE_SCRIPT, TRAINER_THYMEFOREST_SWIFT, 0,
-			format("{SPEAKER NAME_MAN}Hey, trainer, could you give me a hand?"),
-			format("Thanks, I owe you one!"),
-			ThymeForest_Birdman_Chatter)
-	msgbox(format("{SPEAKER NAME_BIRDMAN}We'll head back toward the group soon enough, don't you worry.")	
+	msgbox(format("{SPEAKER NAME_MAN}Hey, trainer, could you give me a hand?")
 		, MSGBOX_NPC)
 	end
 }
@@ -161,37 +196,108 @@ script(local) ThymeForest_Birdman_Chatter
 script ThymeForest_Wingull
 {
 	lock
-	playmoncry(SPECIES_WINGULL, 0)
-	if(!defeated(TRAINER_THYMEFOREST_SWIFT))
+	faceplayer
+	if(!flag(FLAG_THYME_FOREST_BIRDFIGHT))
 	{
-		applymovement(WINGULL_ID, ThymeForest_GullHop_1)
-		playse(SE_BIKE_HOP)
-		waitmovement(0)
-		applymovement(WINGULL_ID, ThymeForest_GullHop_2)
-		playse(SE_BIKE_HOP)
-		waitmovement(0)
-		release
-		end
+		setflag(FLAG_NO_CAPTURE)
+		applymovement(WINGULL_ID, Common_Movement_ExclamationMark)
+		playmoncry(SPECIES_WINGULL, 0)
+		
+		goto(ThymeForest_BirdFight)
 	}
 	else
 	{
-		faceplayer
 		applymovement(WINGULL_ID, Common_Movement_QuestionMark)
 		waitmovement(0)
 		release
 		end
 	}
 }
-movement ThymeForest_GullHop_1
+
+script ThymeForest_Fletchling
 {
-	disable_jump_landing_ground_effect
-	jump_in_place_down
+	lock
+	faceplayer
+	setflag(FLAG_NO_CAPTURE)
+	applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	playmoncry(SPECIES_FLETCHLING, 0)
+	
+	goto(ThymeForest_BirdFight)
 }
-movement ThymeForest_GullHop_2
+script(local) ThymeForest_BirdFight
 {
-	disable_jump_landing_ground_effect
-	jump_in_place_up
-	face_player
+	waitmoncry
+	wait(30)
+	applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FacePlayer)
+	wait(6)
+	applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FacePlayer)
+	wait(6)
+	applymovement(LOCALID_TF_WINGULL, Common_Movement_FacePlayer)
+	wait(6)
+	applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FacePlayer)
+	wait(30)
+	
+	setwildbattle(SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE)
+	dowildbattle
+	clearflag(FLAG_NO_CAPTURE)
+	
+	playmoncry(SPECIES_FLETCHLING, 0)
+	waitmoncry
+	
+	applymovement(LOCALID_TF_WINGULL, ThymeForest_WingullReturn)
+	applymovement(LOCALID_TF_FLETCH_3, ThymeForest_BirdFly)
+	wait(6)
+	applymovement(LOCALID_TF_FLETCH_1, ThymeForest_BirdFly)
+	wait(6)
+	applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly)
+	waitmovement(0)
+	setobjectxyperm(LOCALID_TF_WINGULL, 6, 13)
+	
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	goto(ThymeForest_PhantumThank)
+	
+	release
+	end
+}
+movement ThymeForest_BirdFly
+{
+	walk_faster_up * 7
+}
+movement ThymeForest_WingullReturn
+{
+	walk_fast_up * 2
+	walk_fast_left * 4
+	walk_fast_down * 3
+	walk_fast_right
+}
+script(local) ThymeForest_PhantumpThank
+{
+	if (var(VAR_PLAYER_X) < ThankPos_X + 2) //Left spot
+	{
+		applymovement(LOCAL_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Move)
+		waitmovement
+	}
+	elif (var(VAR_PLAYER) < ThankPos_X + 3) //Mid-left
+	{
+		applymovement(LOCAL_TF_BIRDS_PHANTUMP, Common_Movement_WalkLeft)
+		waitmovement
+	}
+	else
+	{
+		applymovement(LOCAL_TF_BIRDS_PHANTUMP, Common_Movement_WalkRight)
+		waitmovement
+	}
+	playmoncry(SPECIES_PHANTUMP, 0)
+	applymovement(LOCAL_TF_BIRDS_PHANTUMP, Common_Movement_FacePlayer)
+	waitmoncry
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	waitfanfare
+	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
+}
+movement ThymeForest_Phantump_Move
+{
+	walk_left * 2
 }
 
 script ThymeForest_Beauty
@@ -238,128 +344,7 @@ script ThymeForest_Beauty
 //	For "right" trees: If Seed flagged, tree is empty.
 //		If it's not empty, get (and flag) the seed.
 //*************
-script ThymeForest_Tree_Trial
-{
-	lock
-	
-	//Check which tree it is based on Y position
-	getplayerxy(PLAYER_X, PLAYER_Y)
-	copyvar(VAR_TREE_PICK, PLAYER_Y)
-	
-	//Correction for if player examines from the side for some reason
-	specialvar(PLAYER_FACE, GetPlayerFacingDirection)
-	if (var(PLAYER_FACE) != DIR_NORTH)
-	{
-		addvar(VAR_TREE_PICK, 1)
-	}
-	
-	//Refresh temp flags
-	clearflag(FLAG_SEED_GET)
-	copyvar(VAR_0x8000, VAR_THYME_GYM_TRIAL)
-	special(BitwiseVarToFlags)
-	copyvar(VAR_SPOT_PICK, PLAYER_X)
-	switch(var(VAR_TREE_PICK))
-	{
-		case Tree1_Y:
-			if (flag(GROUP_A_ENCOUNTER) || flag(GROUP_A_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Encounter_A)
-		case Tree2_Y: //A
-			if (flag(GROUP_A_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Seed_A)
-			subvar(VAR_SPOT_PICK, TreeA_X)
-			
-			setvar(VAR_GRUNT_ID, GRUNT_A_ID)
-			setvar(VAR_LIAM_ID, LIAM_A_ID)
-			setvar(VAR_OLIVE_ID, OLIVE_A_ID)
-			
-			setflag(FLAG_SEED_GET)
-			
-		case Tree3_Y:
-			if (flag(GROUP_B_ENCOUNTER) || flag(GROUP_B_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Encounter_B)
-		case Tree4_Y: //B
-			if (flag(GROUP_B_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Seed_B)
-			subvar(VAR_SPOT_PICK, TreeB_X)
-			
-			setvar(VAR_GRUNT_ID, GRUNT_B_ID)
-			setvar(VAR_LIAM_ID, LIAM_B_ID)
-			setvar(VAR_OLIVE_ID, OLIVE_B_ID)
-			
-			setflag(FLAG_SEED_GET)
-		
-		case Tree5_Y:
-		case Tree6_Y:
-			if (flag(GROUP_C_ENCOUNTER) || flag(GROUP_C_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Encounter_C)
-		case Tree7_Y: //C
-			if (flag(GROUP_C_SEED))
-			{
-				goto(ThymeForest_EmptyTree)
-			}
-			addvar(VAR_THYME_GYM_TRIAL, Seed_C)
-			subvar(VAR_SPOT_PICK, TreeC_X)
-			
-			setvar(VAR_GRUNT_ID, GRUNT_C_ID)
-			setvar(VAR_LIAM_ID, LIAM_C_ID)
-			setvar(VAR_OLIVE_ID, OLIVE_C_ID)
-			
-			setflag(FLAG_SEED_GET)
-	}
-	
-	//Early exit to obtain seed or end the trial
-	if (flag(FLAG_SEED_GET))
-	{
-		playfanfare(MUS_OBTAIN_ITEM)
-		msgbox("You found a Magic Seed!")
-		waitfanfare
-		
-		switch(var(VAR_INNERTHYME_STATE))
-		{
-			case Seed_1:
-				msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET.\p"
-					"Only one more!"), MSGBOX_AUTOCLOSE)
-			case Seed_2:
-				goto(ThymeForest_Encounter)
-			default:
-				msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET.\p"
-					"There should be two more to find."), MSGBOX_AUTOCLOSE)
-		}
-		
-		addvar(VAR_INNERTHYME_STATE, 1)
-		release
-		end
-	}
-	
-	setwildbattle(SPECIES_SEEDOT, 8, ITEM_NONE)
-	playmoncry(SPECIES_SEEDOT, 0)
-	waitmoncry
-	msgbox("A wild Seedot fell out of the tree!")
-	closemessage
-	dowildbattle
-	release
-	end
-}
-script(local) ThymeForest_EmptyTree
-{
-	//no seeds or seedots here
-	msgbox("There's nothing around this tree.", MSGBOX_NPC)
-}
+
 script(local) ThymeForest_Encounter
 {
 	addobject(VAR_GRUNT_ID)

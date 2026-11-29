@@ -98,8 +98,8 @@
 #define FLAG_FREEBIRD_LIAM_OUTSIDE      0x4A // Liam before Cadi's "quest" accepted
 #define FLAG_FREEBIRD_CADI_OUTSIDE      0x4B // Cadi at her perch
 #define FLAG_THYME_FOREST_RENEE         0x4C // Renee encountered in Thyme
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
+#define FLAG_THYME_FOREST_TRIALSTART    0x4D // Visibility for sentret and phantump at start of scene
+#define FLAG_THYME_FOREST_BIRDFIGHT     0x4E // Bird part of the trial completed
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
 // Scripts
@@ -1524,7 +1524,9 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
+#define FLAG_NO_CAPTURE                             (SYSTEM_FLAGS + 0x85)
+
+#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag *
 #define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
 #define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag

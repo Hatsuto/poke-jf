@@ -361,12 +361,6 @@
       "map": "MAP_THYME_VILLAGE",
       "x": 14,
       "y": 36
-    },
-    {
-      "id": "HEAL_LOCATION_THYME_FOREST_BACK",
-      "map": "MAP_THYME_FOREST_BACK",
-      "x": 18,
-      "y": 15
     }
   ]
 }
