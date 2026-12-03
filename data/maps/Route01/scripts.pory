@@ -41,13 +41,13 @@ script Route1_TourGuide
 	switch(var(PLAYER_Y))
 	{
 		case EVENT_Y:
-			applymovement(OBJ_EVENT_ID_PLAYER, Player_TopToMom)
+			applymovement(LOCALID_PLAYER, Player_TopToMom)
 		
 		case EVENT_Y+1:
-			applymovement(OBJ_EVENT_ID_PLAYER, Player_MidToMom)
+			applymovement(LOCALID_PLAYER, Player_MidToMom)
 		
 		case EVENT_Y+2:
-			applymovement(OBJ_EVENT_ID_PLAYER, Player_BotToMom)
+			applymovement(LOCALID_PLAYER, Player_BotToMom)
 	}
 	waitmovement(0)
 	applymovement(LOCALID_R1_MOM, Common_Movement_WalkInPlaceLeft)
@@ -193,11 +193,11 @@ script Route1_RoadBlock
 	getplayerxy(PLAYER_X, PLAYER_Y)
 	if (var(PLAYER_Y) == ROAD_Y1)
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
 	}
 	else
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
 	}
 	waitmovement(0)
 	release
@@ -213,7 +213,7 @@ script Route1_LiamBlock //Attempt to pass by
 	setflag(LIAM_FORCED)
 	Call(Common_NPCNotice)
 	
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	waitmovement(0)
 	
 	goto(Route1_LiamTalk)

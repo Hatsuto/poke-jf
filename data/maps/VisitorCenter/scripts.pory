@@ -109,7 +109,7 @@ script VisCen_ExitBlock
 	lock
 	msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Can't leave Mom behind…")
 		,MSGBOX_AUTOCLOSE)
-	applymovement(OBJ_EVENT_ID_PLAYER,Common_Movement_WalkRight)
+	applymovement(LOCALID_PLAYER,Common_Movement_WalkRight)
 	waitmovement(0)
 	release
 	end
@@ -226,7 +226,7 @@ script(local) CrowdBlock_RivalEvent //Should be goto, leads to StepIn
 script(local) CrowdBlock_StepIn //Should be goto, has an end
 {
 	//Player steps back into crowd
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
 	waitmovement(0)
 	releaseall
 	end
@@ -331,23 +331,23 @@ script VisCen_BallPick
 			case BALL_Y - 1:
 				if (var(PLAYER_X) == BALL_L_X)
 				{
-					applymovement(OBJ_EVENT_ID_PLAYER, Player_Ball_TopLeft)
+					applymovement(LOCALID_PLAYER, Player_Ball_TopLeft)
 					waitmovement(0)
 				}
 				elif (var(PLAYER_X) == BALL_R_X)
 				{
-					applymovement(OBJ_EVENT_ID_PLAYER, Player_Ball_TopRight)
+					applymovement(LOCALID_PLAYER, Player_Ball_TopRight)
 					waitmovement(0)
 				}
 			case BALL_Y:
 				if (var(PLAYER_X) == BALL_L_X)
 				{
-					applymovement(OBJ_EVENT_ID_PLAYER, Player_Ball_Left)
+					applymovement(LOCALID_PLAYER, Player_Ball_Left)
 					waitmovement(0)
 				}
 				elif (var(PLAYER_X) == BALL_R_X)
 				{
-					applymovement(OBJ_EVENT_ID_PLAYER, Player_Ball_Right)
+					applymovement(LOCALID_PLAYER, Player_Ball_Right)
 					waitmovement(0)
 				}
 		}
@@ -472,7 +472,7 @@ script VisCen_BallPick
 		}
 		else // Randomly chosen
 		{
-			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceDown)
+			applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceDown)
 			waitmovement(0)
 			msgbox(format("Hey, hey… just work with me a little, huh?\l"
 				"{FONT_SMALL}You just got a gift."))
@@ -487,13 +487,13 @@ script VisCen_BallPick
 					case 1: //fir
 					applymovement(LOCALID_VC_LIAM, Common_Movement_WalkInPlaceLeft)
 					waitmovement(LOCALID_VC_LIAM)
-					applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+					applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 					
 					case 2: //wtr
 					applymovement(LOCALID_VC_OLIVE, Olive_ChoiceA_P3)
 					applymovement(LOCALID_VC_LIAM, Liam_ChoiceA_P3)
 					waitmovement(LOCALID_VC_LIAM)
-					applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+					applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 				}
 				
 				// Liam dialogue to battle transition
@@ -517,18 +517,18 @@ script VisCen_BallPick
 					applymovement(LOCALID_VC_LIAM, Liam_ChoiceB_P1)
 					applymovement(LOCALID_VC_OLIVE, Olive_ChoiceB_P1)
 					waitmovement(LOCALID_VC_OLIVE)
-					applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+					applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 					
 					case 1: //fir
 					applymovement(LOCALID_VC_OLIVE, Common_Movement_WalkInPlaceRight)
 					waitmovement(LOCALID_VC_OLIVE)
-					applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+					applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 					
 					case 2: //wtr
 					applymovement(LOCALID_VC_LIAM, Liam_ChoiceB_P3)
 					applymovement(LOCALID_VC_OLIVE, Olive_ChoiceB_P3)
 					waitmovement(LOCALID_VC_OLIVE)
-					applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+					applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 				}
 				
 				//Olive dialogue to battle transition
@@ -580,7 +580,7 @@ script(local) Battle_Transition
 	setobjectxy(LOCALID_VC_PROF, SPECT_P_X, SPECT_Y)
 	
 	//Move the player and their opponent to their places
-	//setobjectxy(OBJ_EVENT_ID_PLAYER, PLAYER_BATTLER_X, BATTLER_Y)
+	//setobjectxy(LOCALID_PLAYER, PLAYER_BATTLER_X, BATTLER_Y)
 	call(VisCen_Player_Realign)
 	setobjectxy(OPP_SPRITE_ID, OPPONENT_BATTLER_X, BATTLER_Y)
 	
@@ -591,7 +591,7 @@ script(local) Battle_Transition
 	call(HeadsUp)
 	
 	applymovement(OPP_SPRITE_ID, Common_Movement_FaceLeft)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	waitmovement(0)
 	
 	//Unfade
@@ -661,7 +661,7 @@ script(local) VisCen_Player_Realign //Workaround measure for camera issues
 	{
 		//Only possible leftward starting position is 1 to the left,
 		//which is when talking to Liam from the left side
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRightFaster)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkRightFaster)
 		waitmovement(0)
 	}
 	else
@@ -670,7 +670,7 @@ script(local) VisCen_Player_Realign //Workaround measure for camera issues
 		while (var(PLAYER_X) > PLAYER_BATTLER_X)
 		{
 			subvar(PLAYER_X,1)
-			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeftFaster)
+			applymovement(LOCALID_PLAYER, Common_Movement_WalkLeftFaster)
 			waitmovement(0)
 		}
 	}
@@ -679,7 +679,7 @@ script(local) VisCen_Player_Realign //Workaround measure for camera issues
 	{
 		//Only possible leftward starting position is 1 below,
 		//which is when talking to rivals facing up
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUpFaster)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkUpFaster)
 		waitmovement(0)
 	}
 	else
@@ -688,7 +688,7 @@ script(local) VisCen_Player_Realign //Workaround measure for camera issues
 		while (var(PLAYER_Y) < BATTLER_Y)
 		{
 			addvar(PLAYER_Y,1)
-			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDownFaster)
+			applymovement(LOCALID_PLAYER, Common_Movement_WalkDownFaster)
 			waitmovement(0)
 		}
 	}
@@ -724,7 +724,7 @@ script(local) VisCen_Rivals_PostBattle
 {
 	applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceDown)
 	waitmovement(0)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
 	applymovement(OPP_SPRITE_ID, Common_Movement_FaceUp)
 	msgbox(format("{SPEAKER NAME_UNKNOWN}You kids done?\p"
 		"Su{PAUSE 8}per{PAUSE 8} fun,{PAUSE 8} right?\n"
@@ -741,7 +741,7 @@ script(local) VisCen_Rivals_PostBattle
 		applymovement(LOCALID_VC_PROF, Prof_Walk_1_2)
 	}
 	waitmovement(LOCALID_VC_PROF) //once to the right of bush
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	
 	//Prof continues walking to below opponent
 	applymovement(LOCALID_VC_PROF, Prof_Walk_2)
@@ -751,7 +751,7 @@ script(local) VisCen_Rivals_PostBattle
 	//Prof walks over to player
 	applymovement(LOCALID_VC_PROF, Prof_Walk_3)
 	waitmovement(LOCALID_VC_PROF)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceUp)
 	waitmovement(0)
 	delay(16)
 	
@@ -805,7 +805,7 @@ script(local) VisCen_Closing_Event
 	msgbox(format("{SPEAKER NAME_UNKNOWN}It's a device that automatically stores data about Pokémon!"))
 	closemessage
 	applymovement(LOCALID_VC_PROF, Common_Movement_WalkDown)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	waitmovement(0)
 	msgbox(format("{SPEAKER NAME_UNKNOWN}That's right, it's the latest and greatest in Pokémon Trainer Technology!\p"
 		"Well yeah, okay, maybe you've seen it before. Everyone's got one these days.\p"

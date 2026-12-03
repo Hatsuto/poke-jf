@@ -96,7 +96,7 @@ script Route2_MomEvent
 	closemessage
 	
 	addobject(LOCALID_R2_MOM_CUTSCENE)
-	applymovement(OBJ_EVENT_ID_PLAYER, Route2_Player_ToMom)
+	applymovement(LOCALID_PLAYER, Route2_Player_ToMom)
 	applymovement(LOCALID_R2_MOM_CUTSCENE, Route2_Mom_Arrive)
 	waitmovement(0)
 	
@@ -169,11 +169,11 @@ script Route2_ContinueOn
 	applymovement(LOCALID_R2_MOM_BLOCK, Common_Movement_FacePlayer)
 	if (var(PLAYER_X) < MOM_POS_X)
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+		applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	}
 	elif (var(PLAYER_X) > MOM_POS_X)
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+		applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 	}
 	waitmovement(0)
 	msgbox(format("{SPEAKER NAME_MOM}Honey, you still look a mess."

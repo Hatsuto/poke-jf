@@ -37,7 +37,7 @@ script ThymeForest_ShopBlock
 	call(Common_NPCNotice)
 	//player step back
 	setflag(FLAG_BOUNCER)
-	applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_PlayerBTFO)
+	applymovement(LOCALID_PLAYER, ThymeForest_PlayerBTFO)
 	applymovement(LOCALID_TF_BOUNCER, ThymeForest_BouncerBounce)
 	waitmovement(0)
 	goto(ThymeForest_Bouncer)

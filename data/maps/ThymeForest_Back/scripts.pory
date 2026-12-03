@@ -392,29 +392,29 @@ script(local) ThymeForest_PhantumpThank
 	//walk to birdman
 	if (var(VAR_PLAYER_Y) < ThankPos_Y + 1)
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
 		waitmovement
 	}
 	elif (var(VAR_PLAYER_Y) > ThankPos_Y + 1)
 	{
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
 		waitmovement
 	}
 	
 	switch(var(VAR_PLAYER_X))
 	{
 		case ThankPos_X + 1:
-			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft)
+			applymovement(LOCALID_PLAYER, Common_Movement_WalkLeft)
 		case ThankPos_X + 2:
-			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_2)
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_2)
 		case ThankPos_X + 3:
-			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_3)
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_3)
 		case ThankPos_X + 4:
-			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_4)
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_4)
 		case ThankPos_X + 5:
-			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_5)
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_5)
 		default:
-			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+			applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 	}
 	waitmovement
 	
@@ -434,7 +434,7 @@ script(local) ThymeForest_PhantumpThank
 	playmoncry(SPECIES_PHANTUMP, 0)
 	waitmoncry
 	applymovement(LOCALID_TF_SWIFT, Common_Movement_FaceUp)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
 	waitmovement
 	delay(16)
 	
@@ -450,7 +450,7 @@ script(local) ThymeForest_PhantumpThank
 	removeobject(LOCALID_TF_PHANTUMP_2)
 	
 	applymovement(LOCALID_TF_SWIFT,Common_Movement_FaceRight)
-	applymovement(OBJ_EVENT_ID_PLAYER,Common_Movement_FaceLeft)
+	applymovement(LOCALID_PLAYER,Common_Movement_FaceLeft)
 	waitmovement
 	
 	msgbox(format("{SPEAKER NAME_BIRDMAN}\.{PAUSE 8} \.{PAUSE 8} 'spose you got your answer, huh?\n"

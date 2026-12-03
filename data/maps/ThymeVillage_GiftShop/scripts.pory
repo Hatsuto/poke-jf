@@ -35,7 +35,7 @@ script Thyme_GiftShop_PostBadge
 		"so I don't mind you using the back entrance whenever you'd like."))
 	closemessage
 	
-	applymovement(OBJ_EVENT_ID_PLAYER, Thyme_GiftShop_PlayerOutOfCounter)
+	applymovement(LOCALID_PLAYER, Thyme_GiftShop_PlayerOutOfCounter)
 	waitmovement(0)
 	applymovement(CLERK_ID, Common_Movement_WalkInPlaceDown)
 	waitmovement(0)
@@ -43,7 +43,7 @@ script Thyme_GiftShop_PostBadge
 	msgbox(format("Ah, before you go,"))
 	closemessage
 	
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceUp)
 	waitmovement(0)
 	
 	msgbox(format("We finally got some new stock, so be sure to check it out!\p"
@@ -55,7 +55,7 @@ script Thyme_GiftShop_PostBadge
 	call(Common_NPCNotice)
 	
 	applymovement(MOM_ID, Thyme_GiftShop_MomToPlayer)
-	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 	waitmovement(0)
 	
 	msgbox(format("{SPEAKER NAME_MOM}Oh, there you are.\p"
@@ -291,7 +291,7 @@ script Thyme_GiftShop_DollBlock
 		msgbox(format("Just a reminder of store policy:\nYou touch it, you buy it!"))
 		closemessage
 		//player turns away
-		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceDown)
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceDown)
 		applymovement(CLERK_ID, Common_Movement_WalkInPlaceLeft)
 		waitmovement(0)
 		setflag(FLAG_DOLL)
