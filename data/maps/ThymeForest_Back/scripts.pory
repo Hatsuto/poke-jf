@@ -226,7 +226,9 @@ script ThymeForest_Fletchling
 {
 	lock
 	faceplayer
-	setflag(FLAG_NO_CAPTURE)
+	setflag(FLAG_NO_CAPTURE) //Trainer's mon involved
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	waitmovement
 	applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
 	playmoncry(SPECIES_FLETCHLING, 0)
 	
@@ -236,15 +238,57 @@ script(local) ThymeForest_BirdFight
 {
 	waitmoncry
 	delay(30)
-	applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FacePlayer)
-	delay(6)
-	applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FacePlayer)
-	delay(6)
-	applymovement(LOCALID_TF_WINGULL, Common_Movement_FacePlayer)
-	delay(6)
-	applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FacePlayer)
+	
+	//Birds turn based on player position since faceplayer is only for the active obj
+	if (var(VAR_PLAYER_X) < ThankPos_X + 2) //Behind or below Leftmost bird
+	{
+		if (var(VAR_LAST_TALKED) != LOCALID_TF_FLETCH_1)
+		{
+			if (var(VAR_PLAYER_X) == ThankPos_X)
+			{
+				applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceLeft)
+			}
+			else
+			{
+				applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceDown)
+			}
+			delay(6)
+		}
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceLeft)
+		delay(6)
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceLeft)
+	}
+	elif (var(VAR_PLAYER_X) > ThankPos_X + 3) //Behind or below Rightmost bird
+	{
+		if (var(VAR_LAST_TALKED) != LOCALID_TF_FLETCH_3)
+		{
+			if (var(VAR_PLAYER_X) == ThankPos_X)
+			{
+				applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceRight)
+			}
+			else
+			{
+				applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceDown)
+			}
+			delay(6)
+		}
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceRight)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceRight)
+	}
+	else //Below group
+	{
+		//Visibly only moves "the other" of the two bottom birds
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceDown)
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceDown)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceDown)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceDown)
+	}
 	delay(30)
 	
+	//Double battle against wingull, fletchling. No capture permitted because it's a trainer's
 	setwildbattle(SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE)
 	dowildbattle
 	clearflag(FLAG_NO_CAPTURE)
@@ -260,7 +304,6 @@ script(local) ThymeForest_BirdFight
 	applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly)
 	waitmovement(0)
 	setobjectxyperm(LOCALID_TF_WINGULL, 6, 13)
-	
 	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
 	goto(ThymeForest_PhantumpThank)
 	
@@ -290,7 +333,7 @@ script(local) ThymeForest_PhantumpThank
 		applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkLeft)
 		waitmovement
 	}
-	else
+	elif (var(VAR_PLAYER_X) > ThankPos_X + 3) //Right
 	{
 		applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkRight)
 		waitmovement
