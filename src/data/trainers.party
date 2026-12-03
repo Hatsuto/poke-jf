@@ -86,7 +86,7 @@ Double Battle: No
 === TRAINER_VISCEN_SEQUOIA ===
 Name: Sequoia
 Class: Pkmn Trainer 1
-Pic: Collector
+Pic: Sequoia
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -101,7 +101,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_VISCEN_LIAM_GRS ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -118,7 +118,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_VISCEN_LIAM_FIR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -135,7 +135,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_VISCEN_LIAM_WTR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -203,7 +203,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_ROUTE_1_LIAM_GRS ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -226,7 +226,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_ROUTE_1_LIAM_FIR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -249,7 +249,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_ROUTE_1_LIAM_WTR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -544,7 +544,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_THYMEFOREST_LIAM_GRS ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -563,7 +563,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_THYMEFOREST_LIAM_FIR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -582,7 +582,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_THYMEFOREST_LIAM_WTR ===
 Name: Liam
 Class: Rival
-Pic: Red
+Pic: Liam_1
 Gender: Male
 Music: Male
 Double Battle: No
@@ -821,7 +821,7 @@ Ball: Great
 === TRAINER_TERYN_1 ===
 Name: Teryn
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Teryn
 Gender: Male
 Music: Male
 Items: Super Potion
@@ -16998,7 +16998,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_LEAF ===
 Name: LEAF
 Class: Rival
-Pic: Olive 1
+Pic: Leaf
 Gender: Female
 Music: Male
 Double Battle: No
