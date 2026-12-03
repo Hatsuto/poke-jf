@@ -472,8 +472,24 @@ const u16 gTrainerPalette_PainterFrlg[] = INCGFX_U16("graphics/trainers/palettes
 const u32 gTrainerFrontPic_Nurse[] = INCGFX_U32("graphics/trainers/front_pics/nurse.png", ".4bpp.smol");
 const u16 gTrainerPalette_Nurse[] = INCGFX_U16("graphics/trainers/palettes/nurse.pal", ".gbapal");
 
+const u32 gTrainerFrontPic_StPerformer[] = INCGFX_U32("graphics/trainers/front_pics/colo_st_performer.png", ".4bpp.smol");
+const u16 gTrainerPalette_StPerformer[] = INCGFX_U16("graphics/trainers/palettes/colo_st_performer.pal", ".gbapal");
+
 const u32 gTrainerFrontPic_Olive_1[] = INCGFX_U32("graphics/trainers/front_pics/olive_1.png", ".4bpp.smol");
 const u16 gTrainerPalette_Olive[] = INCGFX_U16("graphics/trainers/palettes/olive.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_Liam_1[] = INCGFX_U32("graphics/trainers/front_pics/liam_1.png", ".4bpp.smol");
+const u16 gTrainerPalette_Liam[] = INCGFX_U16("graphics/trainers/front_pics/liam_1.png", ".gbapal");
+
+const u32 gTrainerFrontPic_Sequoia[] = INCGFX_U32("graphics/trainers/front_pics/sequoia.png", ".4bpp.smol");
+const u16 gTrainerPalette_Sequoia[] = INCGFX_U16("graphics/trainers/palettes/sequoia.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_LeaderTeryn[] = INCGFX_U32("graphics/trainers/front_pics/leader_teryn.png", ".4bpp.smol");
+const u16 gTrainerPalette_LeaderTeryn[] = INCGFX_U16("graphics/trainers/palettes/leader_teryn.pal", ".gbapal");
+const u32 gTrainerFrontPic_LeaderJones[] = INCGFX_U32("graphics/trainers/front_pics/leader_jones.png", ".4bpp.smol");
+const u16 gTrainerPalette_LeaderJones[] = INCGFX_U16("graphics/trainers/palettes/leader_jones.pal", ".gbapal");
+const u32 gTrainerFrontPic_LeaderCadi[] = INCGFX_U32("graphics/trainers/front_pics/leader_cadi.png", ".4bpp.smol");
+const u16 gTrainerPalette_LeaderCadi[] = INCGFX_U16("graphics/trainers/palettes/leader_cadi.pal", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
@@ -1261,10 +1277,34 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nurse, gTrainerPalette_Nurse),
     },
+    [TRAINER_PIC_ST_PERFORMER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StPerformer, gTrainerPalette_StPerformer),
+    },
 
     [TRAINER_PIC_OLIVE_1] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Olive_1, gTrainerPalette_Olive),
+    },
+    [TRAINER_PIC_LIAM_1] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Liam_1, gTrainerPalette_Liam),
+    },
+    [TRAINER_PIC_SEQUOIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sequoia, gTrainerPalette_Sequoia),
+    },
+    [TRAINER_PIC_LEADER_TERYN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderTeryn, gTrainerPalette_LeaderTeryn),
+    },
+    [TRAINER_PIC_LEADER_JONES] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderJones, gTrainerPalette_LeaderJones),
+    },
+    [TRAINER_PIC_LEADER_CADI] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderCadi, gTrainerPalette_LeaderCadi),
     },
 
     [TRAINER_PIC_AKIRA_MUG] =
