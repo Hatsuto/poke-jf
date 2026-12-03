@@ -1042,16 +1042,16 @@ enum NationalDexOrder
     NATIONAL_DEX_PECHARUNT,
 
     NATIONAL_DEX_GREMBER,
-	NATIONAL_DEX_CHARBOLD,
-	NATIONAL_DEX_SHAMPYRE,
-	NATIONAL_DEX_CUDDLEFISH,
-	NATIONAL_DEX_CUDDLEFIST,
+    NATIONAL_DEX_CHARBOLD,
+    NATIONAL_DEX_SHAMPYRE,
+    NATIONAL_DEX_CUDDLEFISH,
+    NATIONAL_DEX_CUDDLEFIST,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_0_POKEMON == TRUE
-	#define NATIONAL_DEX_COUNT  NATIONAL_DEX_CUDDLEFIST
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_CUDDLEFIST
 
 #elif P_GEN_9_POKEMON == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_PECHARUNT
@@ -1322,6 +1322,7 @@ enum HoennDexOrder
     #define HOENN_DEX_ENUM(name) HOENN_DEX_ ##name,
     FOREACH_SPECIES_IN_HOENN_DEX_ORDER(HOENN_DEX_ENUM)
     #undef HOENN_DEX_ENUM
+    HOENN_DEX_COUNT
 };
 
 
@@ -1531,6 +1532,7 @@ enum KantoDexOrder
     #define KANTO_DEX_ENUM(name) KANTO_DEX_ ##name,
     FOREACH_SPECIES_IN_KANTO_DEX_ORDER(KANTO_DEX_ENUM)
     #undef KANTO_DEX_ENUM
+    KANTO_DEX_COUNT
 };
 
 
@@ -1568,8 +1570,9 @@ enum KantoDexOrder
     F(HATTERENE) \
     F(STUFFUL) \
     F(BEWEAR) \
-    F(BUNEARY) \
-    F(LOPUNNY) \
+    F(MAREEP) \
+    F(FLAAFFY) \
+    F(AMPHAROS) \
     F(BONSLY) \
     F(SUDOWOODO) \
     F(HOOTHOOT) \
@@ -1579,17 +1582,21 @@ enum KantoDexOrder
     F(SHIFTRY) \
     F(PHANTUMP) \
     F(TREVENANT) \
+    F(PUMPKABOO) \
+    F(GOURGEIST) \
     F(MORELULL) \
     F(SHIINOTIC) \
+    F(GREMBER) \
+    F(CHARBOLD) \
+    F(SHAMPYRE) \
     F(HOUNDOUR) \
     F(HOUNDOOM) \
-    F(SPOINK) \
-    F(GRUMPIG) \
+    F(EXEGGCUTE) \
+    F(EXEGGUTOR) \
     F(MAGIKARP) \
     F(GYARADOS) \
-    F(CLAMPERL) \
-    F(HUNTAIL) \
-    F(GOREBYSS) \
+    F(SHELLDER) \
+    F(CLOYSTER) \
     F(WOOPER) \
     F(QUAGSIRE) \
     F(CLODSIRE) \
@@ -1601,11 +1608,10 @@ enum KantoDexOrder
     F(BEARTIC) \
     F(CORSOLA) \
     F(CURSOLA) \
-    F(DRIFLOON) \
-    F(DRIFBLIM) \
-    F(MAREEP) \
-    F(FLAAFFY) \
-    F(AMPHAROS) \
+    F(MAREANIE) \
+    F(TOXAPEX) \
+    F(NATU) \
+    F(XATU) \
     F(KLEFKI) \
     F(GOOMY) \
     F(SLIGGOO) \
@@ -1618,9 +1624,9 @@ enum KantoDexOrder
     F(JELLICENT) \
     F(VOLTORB) \
     F(ELECTRODE) \
-    F(LITWICK) \
-    F(LAMPENT) \
-    F(CHANDELURE) \
+    F(CHARCADET) \
+    F(ARMAROUGE) \
+    F(CERULEDGE) \
     F(SWABLU) \
     F(ALTARIA) \
     F(IGGLYBUFF) \
@@ -1642,27 +1648,27 @@ enum KantoDexOrder
     F(NOIVERN) \
     F(TOXEL) \
     F(TOXTRICITY) \
-    F(PETILIL) \
-    F(LILLIGANT) \
+    F(AIPOM) \
+    F(AMBIPOM) \
     F(SKIDDO) \
     F(GOGOAT) \
     F(CUTIEFLY) \
     F(RIBOMBEE) \
     F(ROCKRUFF) \
     F(LYCANROC) \
-	F(GREMBER) \
-	F(CHARBOLD) \
-	F(SHAMPYRE) \
-	F(CUDDLEFISH) \
-	F(CUDDLEFIST) \
-	F(SPIRITOMB) \
-	F(CELEBI) \
-	F(KYOGRE) \
-	F(LATIOS) \
-	F(LATIAS) \
-	F(DARKRAI) \
-	F(CRESSELIA) \
-	F(MELOETTA)
+    F(CLAMPERL) \
+    F(HUNTAIL) \
+    F(GOREBYSS) \
+    F(CUDDLEFISH) \
+    F(CUDDLEFIST) \
+    F(SPIRITOMB) \
+    F(CELEBI) \
+    F(KYOGRE) \
+    F(LATIOS) \
+    F(LATIAS) \
+    F(DARKRAI) \
+    F(CRESSELIA) \
+    F(MELOETTA)
 
 // Sekien Pokedex order
 enum SekienDexOrder

@@ -59,6 +59,7 @@
 #include "constants/rival_link.h"
 #include "constants/rtc.h"
 #include "constants/roulette.h"
+#include "constants/safaris.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/secret_bases.h"
@@ -76,6 +77,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
+#include "constants/bxpy.h" 
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
@@ -1740,6 +1742,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+	.include "data/scripts/bxpy.inc" 
 
 	.include "data/maps/VisitorCenter/scripts.inc"
 
