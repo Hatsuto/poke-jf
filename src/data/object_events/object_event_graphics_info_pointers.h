@@ -403,6 +403,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTre
 // Custom sprites
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roughneck;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Olive;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Liam;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sequoia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Teryn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jones;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kallista;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cadi;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -798,6 +804,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
 	//Custom entries
     [OBJ_EVENT_GFX_ROUGHNECK]                = &gObjectEventGraphicsInfo_Roughneck,
     [OBJ_EVENT_GFX_OLIVE]                    = &gObjectEventGraphicsInfo_Olive,
+    [OBJ_EVENT_GFX_LIAM]                     = &gObjectEventGraphicsInfo_Liam,
+    [OBJ_EVENT_GFX_SEQUOIA]                  = &gObjectEventGraphicsInfo_Sequoia,
+    [OBJ_EVENT_GFX_TERYN]                    = &gObjectEventGraphicsInfo_Teryn,
+    [OBJ_EVENT_GFX_JONES]                    = &gObjectEventGraphicsInfo_Jones,
+    [OBJ_EVENT_GFX_KALLISTA]                 = &gObjectEventGraphicsInfo_Kallista,
+    [OBJ_EVENT_GFX_CADI]                     = &gObjectEventGraphicsInfo_Cadi,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

@@ -586,6 +586,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 	
 	// Custom OW below here
     {gObjectEventPal_Olive,                 OBJ_EVENT_PAL_TAG_OLIVE},
+    {gObjectEventPal_Liam,                  OBJ_EVENT_PAL_TAG_LIAM},
+    {gObjectEventPal_Teryn,                 OBJ_EVENT_PAL_TAG_TERYN},
+    {gObjectEventPal_Jones,                 OBJ_EVENT_PAL_TAG_JONES},
+    {gObjectEventPal_Kallista,              OBJ_EVENT_PAL_TAG_KALLISTA},
+    {gObjectEventPal_Cadi,                  OBJ_EVENT_PAL_TAG_CADI},
     
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
