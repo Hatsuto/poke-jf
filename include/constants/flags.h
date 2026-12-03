@@ -1064,12 +1064,15 @@
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
 #define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7
 
+#define FLAG_ITEM_START                                             0x3E7 //Should equal last event flag
+
 // Item Ball Flags
-#define FLAG_ITEM_ROUTE_1_POTION                                    0x3E8
-#define FLAG_ITEM_ROUTE_2_REVIVE                                    0x3E9
-#define FLAG_ITEM_THYME_FOREST_GREAT_BALL                           0x3EA
-#define FLAG_ITEM_THYME_FOREST_TM_09                                0x3EB
-#define FLAG_ITEM_THYME_FOREST_ETHER                                0x3EC
+#define FLAG_ITEM_ROUTE_1_POTION                                    (FLAG_ITEM_START + 1)
+#define FLAG_ITEM_ROUTE_2_REVIVE                                    (FLAG_ITEM_START + 2)
+#define FLAG_ITEM_THYME_FOREST_GREAT_BALL                           (FLAG_ITEM_START + 3)
+#define FLAG_ITEM_THYME_FOREST_TM_09                                (FLAG_ITEM_START + 4)
+#define FLAG_ITEM_THYME_FOREST_ETHER                                (FLAG_ITEM_START + 5)
+#define FLAG_ITEM_THYME_FOREST_REVIVE                               (FLAG_ITEM_START + 6)
 
 // Vanilla below
 #define FLAG_ITEM_ROUTE_102_POTION                                  0x3E8

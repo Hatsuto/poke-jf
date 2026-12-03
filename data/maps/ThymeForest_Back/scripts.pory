@@ -205,16 +205,17 @@ script ThymeForest_Birdman_Temp
 }
 script ThymeForest_Birdman
 {
+	lock
+	faceplayer
 	msgbox(format("{SPEAKER NAME_BIRDMAN}Wingull and I thought we heard something out here…\p"
 		"But next we knew it, we'd gotten separated from the tour group.\p"
-		"Wingull must've seen something then, 'cuz he started panicking…\p"
+		"One thing led to another, and Wingull got all riled up…\p"
 		"But there's nothing like a good battle to calm down, so thanks!\p"
 		"You're that kid from the tour group, right? Get separated from your Mom…?\p"
-		"Well, you look like you can handle yourself, but have this anyway."))
+		"Wingull and I can find our way back, so don't worry about us!"))
 	closemessage
-	giveitem(ITEM_REVIVE,1)
-	msgbox(format("{SPEAKER NAME_BIRDMAN}Things like that aren't much use when you only have Pokémon, haha!")
-		,MSGBOX_AUTOCLOSE)
+	release
+	end
 }
 
 script ThymeForest_Wingull
