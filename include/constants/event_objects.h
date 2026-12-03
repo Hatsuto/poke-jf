@@ -417,7 +417,13 @@ enum
 	// Custom
 	OBJ_EVENT_GFX_ROUGHNECK,
     OBJ_EVENT_GFX_OLIVE,
-	
+	OBJ_EVENT_GFX_LIAM,
+    OBJ_EVENT_GFX_SEQUOIA,
+    OBJ_EVENT_GFX_TERYN,
+    OBJ_EVENT_GFX_JONES,
+    OBJ_EVENT_GFX_KALLISTA,
+    OBJ_EVENT_GFX_CADI,
+    
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -486,7 +492,6 @@ enum
 #define TRACKS_SLITHER    3
 #define TRACKS_SPOT       4
 #define TRACKS_BUG        5
-#define TRACKS_NONE_WITH_GROUND_EFFECTS 6
 
 #define LIGHT_TYPE_BALL             0
 #define LIGHT_TYPE_PKMN_CENTER_SIGN 1
@@ -615,6 +620,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_FINAL                   0x116A
 // Custom
 #define OBJ_EVENT_PAL_TAG_OLIVE                   (OBJ_EVENT_PAL_TAG_FINAL + 1)
+#define OBJ_EVENT_PAL_TAG_LIAM                    (OBJ_EVENT_PAL_TAG_FINAL + 2)
+
+#define OBJ_EVENT_PAL_TAG_TERYN                   (OBJ_EVENT_PAL_TAG_FINAL + 3)
+#define OBJ_EVENT_PAL_TAG_JONES                   (OBJ_EVENT_PAL_TAG_FINAL + 4)
+#define OBJ_EVENT_PAL_TAG_KALLISTA                (OBJ_EVENT_PAL_TAG_FINAL + 5)
+#define OBJ_EVENT_PAL_TAG_CADI                    (OBJ_EVENT_PAL_TAG_FINAL + 6)
 
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
