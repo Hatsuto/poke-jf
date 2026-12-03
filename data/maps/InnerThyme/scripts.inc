@@ -55,7 +55,7 @@ InnerThyme_GymEvent::
 # 63 "data/maps/InnerThyme/scripts.pory"
 	lock
 # 64 "data/maps/InnerThyme/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 # 65 "data/maps/InnerThyme/scripts.pory"
 	waitmovement 0
 # 66 "data/maps/InnerThyme/scripts.pory"
@@ -248,7 +248,7 @@ InnerThyme_GymEvent_5:
 # 209 "data/maps/InnerThyme/scripts.pory"
 	waitmovement 0
 # 210 "data/maps/InnerThyme/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 # 211 "data/maps/InnerThyme/scripts.pory"
 	waitmovement 0
 # 212 "data/maps/InnerThyme/scripts.pory"
@@ -264,7 +264,7 @@ InnerThyme_GymEvent_5:
 # 218 "data/maps/InnerThyme/scripts.pory"
 	applymovement LOCALID_IT_TERYN, Common_Movement_FaceUp
 # 219 "data/maps/InnerThyme/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 # 220 "data/maps/InnerThyme/scripts.pory"
 	waitmovement 0
 # 221 "data/maps/InnerThyme/scripts.pory"
@@ -412,7 +412,7 @@ InnerThyme_ExitBlock::
 # 279 "data/maps/InnerThyme/scripts.pory"
 	msgbox InnerThyme_ExitBlock_Text_0
 # 280 "data/maps/InnerThyme/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 # 281 "data/maps/InnerThyme/scripts.pory"
 	waitmovement 0
 # 282 "data/maps/InnerThyme/scripts.pory"

@@ -36,7 +36,7 @@ ThymeForest_ShopBlock::
 # 39 "data/maps/ThymeForest/scripts.pory"
 	setflag FLAG_TEMP_1
 # 40 "data/maps/ThymeForest/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, ThymeForest_PlayerBTFO
+	applymovement LOCALID_PLAYER, ThymeForest_PlayerBTFO
 # 41 "data/maps/ThymeForest/scripts.pory"
 	applymovement LOCALID_TF_BOUNCER, ThymeForest_BouncerBounce
 # 42 "data/maps/ThymeForest/scripts.pory"

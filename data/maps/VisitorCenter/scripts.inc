@@ -39,7 +39,7 @@ VisCen_ExitBlock::
 # 110 "data/maps/VisitorCenter/scripts.pory"
 	msgbox VisCen_ExitBlock_Text_0, MSGBOX_AUTOCLOSE
 # 112 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
 # 113 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 114 "data/maps/VisitorCenter/scripts.pory"
@@ -183,7 +183,7 @@ CrowdBlock_RivalEvent:
 
 CrowdBlock_StepIn:
 # 229 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
 # 230 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 231 "data/maps/VisitorCenter/scripts.pory"
@@ -454,7 +454,7 @@ VisCen_BallPick_29:
 	compare VAR_RESULT, 1
 	goto_if_eq VisCen_BallPick_34
 # 475 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
 # 476 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 477 "data/maps/VisitorCenter/scripts.pory"
@@ -517,28 +517,28 @@ VisCen_BallPick_14:
 
 VisCen_BallPick_16:
 # 334 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_Ball_TopLeft
+	applymovement LOCALID_PLAYER, Player_Ball_TopLeft
 # 335 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_BallPick_9
 
 VisCen_BallPick_17:
 # 339 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_Ball_TopRight
+	applymovement LOCALID_PLAYER, Player_Ball_TopRight
 # 340 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_BallPick_9
 
 VisCen_BallPick_20:
 # 345 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_Ball_Left
+	applymovement LOCALID_PLAYER, Player_Ball_Left
 # 346 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_BallPick_9
 
 VisCen_BallPick_21:
 # 350 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_Ball_Right
+	applymovement LOCALID_PLAYER, Player_Ball_Right
 # 351 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_BallPick_9
@@ -624,7 +624,7 @@ VisCen_BallPick_43:
 # 489 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_LIAM
 # 490 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	goto VisCen_BallPick_41
 
 VisCen_BallPick_44:
@@ -635,7 +635,7 @@ VisCen_BallPick_44:
 # 495 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_LIAM
 # 496 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	goto VisCen_BallPick_41
 
 VisCen_BallPick_47:
@@ -646,7 +646,7 @@ VisCen_BallPick_47:
 # 519 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_OLIVE
 # 520 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	goto VisCen_BallPick_45
 
 VisCen_BallPick_48:
@@ -655,7 +655,7 @@ VisCen_BallPick_48:
 # 524 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_OLIVE
 # 525 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	goto VisCen_BallPick_45
 
 VisCen_BallPick_49:
@@ -666,7 +666,7 @@ VisCen_BallPick_49:
 # 530 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_OLIVE
 # 531 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 	goto VisCen_BallPick_45
 
 
@@ -714,7 +714,7 @@ Battle_Transition:
 # 593 "data/maps/VisitorCenter/scripts.pory"
 	applymovement VAR_TEMP_8, Common_Movement_FaceLeft
 # 594 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 # 595 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 598 "data/maps/VisitorCenter/scripts.pory"
@@ -804,14 +804,14 @@ VisCen_Player_Realign_11:
 
 VisCen_Player_Realign_2:
 # 664 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkRightFaster
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRightFaster
 # 665 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_Player_Realign_1
 
 VisCen_Player_Realign_5:
 # 682 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUpFaster
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUpFaster
 # 683 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	return
@@ -820,7 +820,7 @@ VisCen_Player_Realign_9:
 # 672 "data/maps/VisitorCenter/scripts.pory"
 	subvar VAR_TEMP_0, 1
 # 673 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeftFaster
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeftFaster
 # 674 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_Player_Realign_8
@@ -829,7 +829,7 @@ VisCen_Player_Realign_12:
 # 690 "data/maps/VisitorCenter/scripts.pory"
 	addvar VAR_TEMP_1, 1
 # 691 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDownFaster
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDownFaster
 # 692 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 	goto VisCen_Player_Realign_11
@@ -885,7 +885,7 @@ VisCen_Rivals_PostBattle:
 # 726 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 727 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 # 728 "data/maps/VisitorCenter/scripts.pory"
 	applymovement VAR_TEMP_8, Common_Movement_FaceUp
 # 729 "data/maps/VisitorCenter/scripts.pory"
@@ -901,7 +901,7 @@ VisCen_Rivals_PostBattle_1:
 # 743 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_PROF
 # 744 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 # 747 "data/maps/VisitorCenter/scripts.pory"
 	applymovement LOCALID_VC_PROF, Prof_Walk_2
 # 748 "data/maps/VisitorCenter/scripts.pory"
@@ -913,7 +913,7 @@ VisCen_Rivals_PostBattle_1:
 # 753 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement LOCALID_VC_PROF
 # 754 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceUp
 # 755 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 756 "data/maps/VisitorCenter/scripts.pory"
@@ -987,7 +987,7 @@ VisCen_Closing_Event_1:
 # 807 "data/maps/VisitorCenter/scripts.pory"
 	applymovement LOCALID_VC_PROF, Common_Movement_WalkDown
 # 808 "data/maps/VisitorCenter/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 # 809 "data/maps/VisitorCenter/scripts.pory"
 	waitmovement 0
 # 810 "data/maps/VisitorCenter/scripts.pory"

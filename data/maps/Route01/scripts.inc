@@ -124,17 +124,17 @@ Route1_TourGuide_1:
 
 Route1_TourGuide_3:
 # 44 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_TopToMom
+	applymovement LOCALID_PLAYER, Player_TopToMom
 	goto Route1_TourGuide_1
 
 Route1_TourGuide_4:
 # 47 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_MidToMom
+	applymovement LOCALID_PLAYER, Player_MidToMom
 	goto Route1_TourGuide_1
 
 Route1_TourGuide_5:
 # 50 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_BotToMom
+	applymovement LOCALID_PLAYER, Player_BotToMom
 	goto Route1_TourGuide_1
 
 
@@ -221,7 +221,7 @@ Route1_RoadBlock::
 	compare VAR_TEMP_1, 10
 	goto_if_eq Route1_RoadBlock_2
 # 200 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
 Route1_RoadBlock_1:
 # 202 "data/maps/Route01/scripts.pory"
 	waitmovement 0
@@ -231,7 +231,7 @@ Route1_RoadBlock_1:
 
 Route1_RoadBlock_2:
 # 196 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 	goto Route1_RoadBlock_1
 
 
@@ -245,7 +245,7 @@ Route1_LiamBlock::
 # 214 "data/maps/Route01/scripts.pory"
 	Call Common_NPCNotice
 # 216 "data/maps/Route01/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 # 217 "data/maps/Route01/scripts.pory"
 	waitmovement 0
 # 219 "data/maps/Route01/scripts.pory"

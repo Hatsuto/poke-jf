@@ -252,483 +252,481 @@ ThymeForest_Birdman_Temp::
 
 ThymeForest_Birdman::
 # 208 "data/maps/ThymeForest_Back/scripts.pory"
+	lock
+# 209 "data/maps/ThymeForest_Back/scripts.pory"
+	faceplayer
+# 210 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Birdman_Text_0
-# 214 "data/maps/ThymeForest_Back/scripts.pory"
-	closemessage
-# 215 "data/maps/ThymeForest_Back/scripts.pory"
-	giveitem ITEM_REVIVE, 1
 # 216 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_Birdman_Text_1, MSGBOX_AUTOCLOSE
-	return
+	closemessage
+# 217 "data/maps/ThymeForest_Back/scripts.pory"
+	release
+	end
 
 
 ThymeForest_Wingull::
-# 222 "data/maps/ThymeForest_Back/scripts.pory"
-	lock
 # 223 "data/maps/ThymeForest_Back/scripts.pory"
-	faceplayer
+	lock
 # 224 "data/maps/ThymeForest_Back/scripts.pory"
+	faceplayer
+# 225 "data/maps/ThymeForest_Back/scripts.pory"
 	goto_if_unset FLAG_THYME_FOREST_BIRDFIGHT, ThymeForest_Wingull_1
-# 234 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_WINGULL, Common_Movement_QuestionMark
 # 235 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_TF_WINGULL, Common_Movement_QuestionMark
 # 236 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement 0
+# 237 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 ThymeForest_Wingull_1:
-# 226 "data/maps/ThymeForest_Back/scripts.pory"
-	setflag FLAG_NO_CAPTURE
 # 227 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_WINGULL, Common_Movement_ExclamationMark
+	setflag FLAG_NO_CAPTURE
 # 228 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_WINGULL, Common_Movement_ExclamationMark
+# 229 "data/maps/ThymeForest_Back/scripts.pory"
 	playmoncry SPECIES_WINGULL, 0
-# 230 "data/maps/ThymeForest_Back/scripts.pory"
+# 231 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_BirdFight
 	return
 
 
 ThymeForest_Fletchling::
-# 243 "data/maps/ThymeForest_Back/scripts.pory"
-	lock
 # 244 "data/maps/ThymeForest_Back/scripts.pory"
-	faceplayer
+	lock
 # 245 "data/maps/ThymeForest_Back/scripts.pory"
-	setflag FLAG_NO_CAPTURE
+	faceplayer
 # 246 "data/maps/ThymeForest_Back/scripts.pory"
-	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	setflag FLAG_NO_CAPTURE
 # 247 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 # 248 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	waitmovement
 # 249 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+# 250 "data/maps/ThymeForest_Back/scripts.pory"
 	playmoncry SPECIES_FLETCHLING, 0
-# 251 "data/maps/ThymeForest_Back/scripts.pory"
+# 252 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_BirdFight
 	return
 
 
 ThymeForest_BirdFight:
-# 255 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmoncry
 # 256 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmoncry
+# 257 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 30
-# 259 "data/maps/ThymeForest_Back/scripts.pory"
+# 260 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 2
 	goto_if_lt ThymeForest_BirdFight_2
-# 277 "data/maps/ThymeForest_Back/scripts.pory"
+# 278 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 3
 	goto_if_gt ThymeForest_BirdFight_3
-# 298 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_WINGULL, Common_Movement_FaceDown
 # 299 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_FLETCH_2, Common_Movement_FaceDown
+	applymovement LOCALID_TF_WINGULL, Common_Movement_FaceDown
 # 300 "data/maps/ThymeForest_Back/scripts.pory"
-	delay 6
+	applymovement LOCALID_TF_FLETCH_2, Common_Movement_FaceDown
 # 301 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_FLETCH_1, Common_Movement_FaceDown
-# 302 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 6
+# 302 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_FLETCH_1, Common_Movement_FaceDown
 # 303 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 6
+# 304 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_3, Common_Movement_FaceDown
 ThymeForest_BirdFight_1:
-# 305 "data/maps/ThymeForest_Back/scripts.pory"
+# 306 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 30
-# 308 "data/maps/ThymeForest_Back/scripts.pory"
-	setwildbattle SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE
 # 309 "data/maps/ThymeForest_Back/scripts.pory"
-	dowildbattle
+	setwildbattle SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE
 # 310 "data/maps/ThymeForest_Back/scripts.pory"
-	clearflag FLAG_NO_CAPTURE
+	dowildbattle
 # 311 "data/maps/ThymeForest_Back/scripts.pory"
-	clearflag FLAG_TEMP_2
+	clearflag FLAG_NO_CAPTURE
 # 312 "data/maps/ThymeForest_Back/scripts.pory"
-	addobject LOCALID_TF_SWIFT
+	clearflag FLAG_TEMP_2
 # 313 "data/maps/ThymeForest_Back/scripts.pory"
+	addobject LOCALID_TF_SWIFT
+# 314 "data/maps/ThymeForest_Back/scripts.pory"
 	removeobject LOCALID_TF_SWIFT_TEMP
-# 315 "data/maps/ThymeForest_Back/scripts.pory"
-	playmoncry SPECIES_FLETCHLING, 0
 # 316 "data/maps/ThymeForest_Back/scripts.pory"
+	playmoncry SPECIES_FLETCHLING, 0
+# 317 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmoncry
-# 318 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_WINGULL, ThymeForest_WingullReturn
 # 319 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_FLETCH_3, ThymeForest_BirdFly
+	applymovement LOCALID_TF_WINGULL, ThymeForest_WingullReturn
 # 320 "data/maps/ThymeForest_Back/scripts.pory"
-	delay 6
+	applymovement LOCALID_TF_FLETCH_3, ThymeForest_BirdFly
 # 321 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_FLETCH_1, ThymeForest_BirdFly
-# 322 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 6
+# 322 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_FLETCH_1, ThymeForest_BirdFly
 # 323 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 6
+# 324 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 3
 	goto_if_gt ThymeForest_BirdFight_8
-# 329 "data/maps/ThymeForest_Back/scripts.pory"
+# 330 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Right
 ThymeForest_BirdFight_7:
-# 331 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement 0
 # 332 "data/maps/ThymeForest_Back/scripts.pory"
-	setobjectxyperm LOCALID_TF_WINGULL, 6, 13
+	waitmovement 0
 # 333 "data/maps/ThymeForest_Back/scripts.pory"
-	setobjectmovementtype LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT
+	setobjectxyperm LOCALID_TF_WINGULL, 6, 13
 # 334 "data/maps/ThymeForest_Back/scripts.pory"
-	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	setobjectmovementtype LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT
 # 335 "data/maps/ThymeForest_Back/scripts.pory"
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+# 336 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_PhantumpThank
-# 337 "data/maps/ThymeForest_Back/scripts.pory"
+# 338 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 ThymeForest_BirdFight_2:
-# 261 "data/maps/ThymeForest_Back/scripts.pory"
+# 262 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_LAST_TALKED, LOCALID_TF_FLETCH_1
 	goto_if_ne ThymeForest_BirdFight_12
 ThymeForest_BirdFight_11:
-# 273 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_FLETCH_2, Common_Movement_FaceLeft
 # 274 "data/maps/ThymeForest_Back/scripts.pory"
-	delay 6
+	applymovement LOCALID_TF_FLETCH_2, Common_Movement_FaceLeft
 # 275 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 6
+# 276 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_WINGULL, Common_Movement_FaceLeft
 	goto ThymeForest_BirdFight_1
 
 ThymeForest_BirdFight_3:
-# 279 "data/maps/ThymeForest_Back/scripts.pory"
+# 280 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_LAST_TALKED, LOCALID_TF_FLETCH_3
 	goto_if_ne ThymeForest_BirdFight_15
 ThymeForest_BirdFight_14:
-# 291 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_WINGULL, Common_Movement_FaceRight
 # 292 "data/maps/ThymeForest_Back/scripts.pory"
-	delay 6
+	applymovement LOCALID_TF_WINGULL, Common_Movement_FaceRight
 # 293 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 6
+# 294 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_2, Common_Movement_FaceRight
 	goto ThymeForest_BirdFight_1
 
 ThymeForest_BirdFight_8:
-# 325 "data/maps/ThymeForest_Back/scripts.pory"
+# 326 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Down
 	goto ThymeForest_BirdFight_7
 
 ThymeForest_BirdFight_12:
-# 263 "data/maps/ThymeForest_Back/scripts.pory"
+# 264 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7
 	goto_if_eq ThymeForest_BirdFight_18
-# 269 "data/maps/ThymeForest_Back/scripts.pory"
+# 270 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_1, Common_Movement_FaceDown
 ThymeForest_BirdFight_17:
-# 271 "data/maps/ThymeForest_Back/scripts.pory"
+# 272 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 6
 	goto ThymeForest_BirdFight_11
 
 ThymeForest_BirdFight_15:
-# 281 "data/maps/ThymeForest_Back/scripts.pory"
+# 282 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7
 	goto_if_eq ThymeForest_BirdFight_22
-# 287 "data/maps/ThymeForest_Back/scripts.pory"
+# 288 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_3, Common_Movement_FaceDown
 ThymeForest_BirdFight_21:
-# 289 "data/maps/ThymeForest_Back/scripts.pory"
+# 290 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 6
 	goto ThymeForest_BirdFight_14
 
 ThymeForest_BirdFight_18:
-# 265 "data/maps/ThymeForest_Back/scripts.pory"
+# 266 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_1, Common_Movement_FaceLeft
 	goto ThymeForest_BirdFight_17
 
 ThymeForest_BirdFight_22:
-# 283 "data/maps/ThymeForest_Back/scripts.pory"
+# 284 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_FLETCH_3, Common_Movement_FaceRight
 	goto ThymeForest_BirdFight_21
 
 
-# 340 "data/maps/ThymeForest_Back/scripts.pory"
+# 341 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_BirdFly:
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
-# 342 "data/maps/ThymeForest_Back/scripts.pory"
+# 343 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_up
 	step_end
 
-# 344 "data/maps/ThymeForest_Back/scripts.pory"
+# 345 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_BirdFly_Down:
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
-# 346 "data/maps/ThymeForest_Back/scripts.pory"
+# 347 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_down
 	step_end
 
-# 348 "data/maps/ThymeForest_Back/scripts.pory"
+# 349 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_BirdFly_Right:
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
-# 350 "data/maps/ThymeForest_Back/scripts.pory"
+# 351 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_faster_right
 	step_end
 
-# 352 "data/maps/ThymeForest_Back/scripts.pory"
+# 353 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_WingullReturn:
-# 354 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_up
-# 354 "data/maps/ThymeForest_Back/scripts.pory"
+# 355 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_up
 # 355 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_left
-# 355 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_left
-# 355 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_left
-# 355 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_fast_up
+# 356 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_left
 # 356 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_down
+	walk_fast_left
 # 356 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_down
+	walk_fast_left
 # 356 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_fast_left
+# 357 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_down
 # 357 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_fast_down
+# 357 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_fast_down
+# 358 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
 	step_end
 
 ThymeForest_PhantumpThank:
-# 361 "data/maps/ThymeForest_Back/scripts.pory"
+# 362 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 2
 	goto_if_lt ThymeForest_PhantumpThank_2
-# 366 "data/maps/ThymeForest_Back/scripts.pory"
+# 367 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 3
 	goto_if_lt ThymeForest_PhantumpThank_3
-# 371 "data/maps/ThymeForest_Back/scripts.pory"
+# 372 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 7 + 3
 	goto_if_gt ThymeForest_PhantumpThank_4
 ThymeForest_PhantumpThank_1:
-# 376 "data/maps/ThymeForest_Back/scripts.pory"
-	playmoncry SPECIES_PHANTUMP, 0
 # 377 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_FacePlayer
+	playmoncry SPECIES_PHANTUMP, 0
 # 378 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmoncry
+	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_FacePlayer
 # 379 "data/maps/ThymeForest_Back/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
+	waitmoncry
 # 380 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_PhantumpThank_Text_0
+	playfanfare MUS_OBTAIN_ITEM
 # 381 "data/maps/ThymeForest_Back/scripts.pory"
-	waitfanfare
+	msgbox ThymeForest_PhantumpThank_Text_0
 # 382 "data/maps/ThymeForest_Back/scripts.pory"
+	waitfanfare
+# 383 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_PhantumpThank_Text_1, MSGBOX_AUTOCLOSE
-# 384 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Vanish
 # 385 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement
+	applymovement LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Vanish
 # 386 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_BIRDS_PHANTUMP
+	waitmovement
 # 387 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_FLETCH_1
+	removeobject LOCALID_TF_BIRDS_PHANTUMP
 # 388 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_FLETCH_2
+	removeobject LOCALID_TF_FLETCH_1
 # 389 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_FLETCH_3
+	removeobject LOCALID_TF_FLETCH_2
 # 390 "data/maps/ThymeForest_Back/scripts.pory"
+	removeobject LOCALID_TF_FLETCH_3
+# 391 "data/maps/ThymeForest_Back/scripts.pory"
 	delay 64
-# 393 "data/maps/ThymeForest_Back/scripts.pory"
+# 394 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_1, 11 + 1
 	goto_if_lt ThymeForest_PhantumpThank_9
-# 398 "data/maps/ThymeForest_Back/scripts.pory"
+# 399 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_1, 11 + 1
 	goto_if_gt ThymeForest_PhantumpThank_10
 ThymeForest_PhantumpThank_8:
-# 404 "data/maps/ThymeForest_Back/scripts.pory"
+# 405 "data/maps/ThymeForest_Back/scripts.pory"
 	switch VAR_TEMP_0
-# 406 "data/maps/ThymeForest_Back/scripts.pory"
+# 407 "data/maps/ThymeForest_Back/scripts.pory"
 	case 7 + 1, ThymeForest_PhantumpThank_15
-# 408 "data/maps/ThymeForest_Back/scripts.pory"
+# 409 "data/maps/ThymeForest_Back/scripts.pory"
 	case 7 + 2, ThymeForest_PhantumpThank_16
-# 410 "data/maps/ThymeForest_Back/scripts.pory"
+# 411 "data/maps/ThymeForest_Back/scripts.pory"
 	case 7 + 3, ThymeForest_PhantumpThank_17
-# 412 "data/maps/ThymeForest_Back/scripts.pory"
+# 413 "data/maps/ThymeForest_Back/scripts.pory"
 	case 7 + 4, ThymeForest_PhantumpThank_18
-# 414 "data/maps/ThymeForest_Back/scripts.pory"
+# 415 "data/maps/ThymeForest_Back/scripts.pory"
 	case 7 + 5, ThymeForest_PhantumpThank_19
-# 417 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+# 418 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 ThymeForest_PhantumpThank_13:
-# 419 "data/maps/ThymeForest_Back/scripts.pory"
+# 420 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
-# 421 "data/maps/ThymeForest_Back/scripts.pory"
-	clearflag FLAG_SCENE_TEMP
 # 422 "data/maps/ThymeForest_Back/scripts.pory"
-	addobject LOCALID_TF_SENTRET_2
+	clearflag FLAG_SCENE_TEMP
 # 423 "data/maps/ThymeForest_Back/scripts.pory"
+	addobject LOCALID_TF_SENTRET_2
+# 424 "data/maps/ThymeForest_Back/scripts.pory"
 	addobject LOCALID_TF_PHANTUMP_2
-# 426 "data/maps/ThymeForest_Back/scripts.pory"
+# 427 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_PhantumpThank_Text_2, MSGBOX_AUTOCLOSE
-# 434 "data/maps/ThymeForest_Back/scripts.pory"
-	playmoncry SPECIES_PHANTUMP, 0
 # 435 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmoncry
+	playmoncry SPECIES_PHANTUMP, 0
 # 436 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_16
+	waitmoncry
+# 437 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_SWIFT, Common_Movement_FaceUp
 # 438 "data/maps/ThymeForest_Back/scripts.pory"
-	playse SE_FLEE
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 # 439 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_SENTRET_2, ThymeForest_SentretRun_2
-# 440 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2a
-# 441 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement LOCALID_TF_PHANTUMP_2
-# 442 "data/maps/ThymeForest_Back/scripts.pory"
-	playse SE_PIN
-# 443 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2b
-# 444 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
+# 440 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 16
+# 442 "data/maps/ThymeForest_Back/scripts.pory"
+	playse SE_FLEE
+# 443 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_SENTRET_2, ThymeForest_SentretRun_2
+# 444 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2a
+# 445 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement LOCALID_TF_PHANTUMP_2
 # 446 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_SENTRET_2
+	playse SE_PIN
 # 447 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2b
+# 448 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 450 "data/maps/ThymeForest_Back/scripts.pory"
+	removeobject LOCALID_TF_SENTRET_2
+# 451 "data/maps/ThymeForest_Back/scripts.pory"
 	removeobject LOCALID_TF_PHANTUMP_2
-# 449 "data/maps/ThymeForest_Back/scripts.pory"
+# 453 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_SWIFT, Common_Movement_FaceRight
+# 454 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 455 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 457 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_PhantumpThank_Text_3, MSGBOX_AUTOCLOSE
-# 452 "data/maps/ThymeForest_Back/scripts.pory"
+# 460 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 ThymeForest_PhantumpThank_2:
-# 363 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Move
 # 364 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Move
+# 365 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 	goto ThymeForest_PhantumpThank_1
 
 ThymeForest_PhantumpThank_3:
-# 368 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkLeft
 # 369 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkLeft
+# 370 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 	goto ThymeForest_PhantumpThank_1
 
 ThymeForest_PhantumpThank_4:
-# 373 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkRight
 # 374 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkRight
+# 375 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 	goto ThymeForest_PhantumpThank_1
 
 ThymeForest_PhantumpThank_9:
-# 395 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
 # 396 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+# 397 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 	goto ThymeForest_PhantumpThank_8
 
 ThymeForest_PhantumpThank_10:
-# 400 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 # 401 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+# 402 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 	goto ThymeForest_PhantumpThank_8
 
 ThymeForest_PhantumpThank_15:
-# 407 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft
+# 408 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
 	goto ThymeForest_PhantumpThank_13
 
 ThymeForest_PhantumpThank_16:
-# 409 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_2
+# 410 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, ThymeForest_Player_Walk_2
 	goto ThymeForest_PhantumpThank_13
 
 ThymeForest_PhantumpThank_17:
-# 411 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_3
+# 412 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, ThymeForest_Player_Walk_3
 	goto ThymeForest_PhantumpThank_13
 
 ThymeForest_PhantumpThank_18:
-# 413 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_4
+# 414 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, ThymeForest_Player_Walk_4
 	goto ThymeForest_PhantumpThank_13
 
 ThymeForest_PhantumpThank_19:
-# 415 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_5
+# 416 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, ThymeForest_Player_Walk_5
 	goto ThymeForest_PhantumpThank_13
 
 
-# 455 "data/maps/ThymeForest_Back/scripts.pory"
+# 463 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_Phantump_Move:
-# 457 "data/maps/ThymeForest_Back/scripts.pory"
+# 465 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_left
-# 457 "data/maps/ThymeForest_Back/scripts.pory"
+# 465 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_left
 	step_end
 
-# 459 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Phantump_Vanish:
-# 462 "data/maps/ThymeForest_Back/scripts.pory"
-	set_invisible
-# 463 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_2
-# 464 "data/maps/ThymeForest_Back/scripts.pory"
-	set_visible
-# 465 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_4
-# 466 "data/maps/ThymeForest_Back/scripts.pory"
-	set_invisible
 # 467 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_2
-# 468 "data/maps/ThymeForest_Back/scripts.pory"
-	set_visible
-# 469 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_4
-# 472 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Phantump_Vanish:
+# 470 "data/maps/ThymeForest_Back/scripts.pory"
 	set_invisible
-# 473 "data/maps/ThymeForest_Back/scripts.pory"
+# 471 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_2
-# 474 "data/maps/ThymeForest_Back/scripts.pory"
+# 472 "data/maps/ThymeForest_Back/scripts.pory"
 	set_visible
+# 473 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_4
+# 474 "data/maps/ThymeForest_Back/scripts.pory"
+	set_invisible
 # 475 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_2
 # 476 "data/maps/ThymeForest_Back/scripts.pory"
-	set_invisible
-# 477 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_2
-# 478 "data/maps/ThymeForest_Back/scripts.pory"
 	set_visible
-# 479 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_2
+# 477 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_4
 # 480 "data/maps/ThymeForest_Back/scripts.pory"
 	set_invisible
 # 481 "data/maps/ThymeForest_Back/scripts.pory"
@@ -737,22 +735,22 @@ ThymeForest_Phantump_Vanish:
 	set_visible
 # 483 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_2
+# 484 "data/maps/ThymeForest_Back/scripts.pory"
+	set_invisible
+# 485 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_2
 # 486 "data/maps/ThymeForest_Back/scripts.pory"
-	set_invisible
+	set_visible
 # 487 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_1
+	delay_2
 # 488 "data/maps/ThymeForest_Back/scripts.pory"
-	set_visible
-# 489 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_1
-# 490 "data/maps/ThymeForest_Back/scripts.pory"
 	set_invisible
-# 491 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_1
-# 492 "data/maps/ThymeForest_Back/scripts.pory"
+# 489 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_2
+# 490 "data/maps/ThymeForest_Back/scripts.pory"
 	set_visible
-# 493 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_1
+# 491 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_2
 # 494 "data/maps/ThymeForest_Back/scripts.pory"
 	set_invisible
 # 495 "data/maps/ThymeForest_Back/scripts.pory"
@@ -769,34 +767,28 @@ ThymeForest_Phantump_Vanish:
 	set_visible
 # 501 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_1
+# 502 "data/maps/ThymeForest_Back/scripts.pory"
+	set_invisible
 # 503 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_1
+# 504 "data/maps/ThymeForest_Back/scripts.pory"
+	set_visible
+# 505 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_1
+# 506 "data/maps/ThymeForest_Back/scripts.pory"
+	set_invisible
+# 507 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_1
+# 508 "data/maps/ThymeForest_Back/scripts.pory"
+	set_visible
+# 509 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_1
+# 511 "data/maps/ThymeForest_Back/scripts.pory"
 	set_invisible
 	step_end
 
-# 505 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Player_Walk_2:
-# 507 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 507 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-	step_end
-
-# 509 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Player_Walk_3:
-# 511 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 511 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 511 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-	step_end
-
 # 513 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Player_Walk_4:
-# 515 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 515 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
+ThymeForest_Player_Walk_2:
 # 515 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_left
 # 515 "data/maps/ThymeForest_Back/scripts.pory"
@@ -804,11 +796,7 @@ ThymeForest_Player_Walk_4:
 	step_end
 
 # 517 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Player_Walk_5:
-# 519 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 519 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
+ThymeForest_Player_Walk_3:
 # 519 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_left
 # 519 "data/maps/ThymeForest_Back/scripts.pory"
@@ -818,104 +806,130 @@ ThymeForest_Player_Walk_5:
 	step_end
 
 # 521 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_SentretRun_2:
+ThymeForest_Player_Walk_4:
 # 523 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_down
+	walk_left
 # 523 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_down
-# 524 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_8
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
-# 525 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_faster_right
+	walk_left
+# 523 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 523 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
 	step_end
 
+# 525 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Player_Walk_5:
 # 527 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 527 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 527 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 527 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 527 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+	step_end
+
+# 529 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_SentretRun_2:
+# 531 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_down
+# 531 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_down
+# 532 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_8
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+# 533 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_faster_right
+	step_end
+
+# 535 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_PhantumpPursue_2a:
-# 529 "data/maps/ThymeForest_Back/scripts.pory"
+# 537 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_down
-# 529 "data/maps/ThymeForest_Back/scripts.pory"
+# 537 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_down
-# 529 "data/maps/ThymeForest_Back/scripts.pory"
+# 537 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_down
 	step_end
 
-# 531 "data/maps/ThymeForest_Back/scripts.pory"
+# 539 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_PhantumpPursue_2b:
-# 533 "data/maps/ThymeForest_Back/scripts.pory"
+# 541 "data/maps/ThymeForest_Back/scripts.pory"
 	emote_exclamation_mark
-# 534 "data/maps/ThymeForest_Back/scripts.pory"
+# 542 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_16
-# 534 "data/maps/ThymeForest_Back/scripts.pory"
+# 542 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_16
-# 535 "data/maps/ThymeForest_Back/scripts.pory"
+# 543 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_up
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
-# 536 "data/maps/ThymeForest_Back/scripts.pory"
+# 544 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
 	step_end
 
 ThymeForest_Beauty::
-# 541 "data/maps/ThymeForest_Back/scripts.pory"
+# 549 "data/maps/ThymeForest_Back/scripts.pory"
 	setspeaker SP_NAME_LADY
-# 542 "data/maps/ThymeForest_Back/scripts.pory"
+# 550 "data/maps/ThymeForest_Back/scripts.pory"
 	goto_if_unset FLAG_TEMP_3, ThymeForest_Beauty_1
-# 560 "data/maps/ThymeForest_Back/scripts.pory"
+# 568 "data/maps/ThymeForest_Back/scripts.pory"
 	lock
-# 561 "data/maps/ThymeForest_Back/scripts.pory"
+# 569 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Beauty_Text_1
-# 563 "data/maps/ThymeForest_Back/scripts.pory"
+# 571 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 ThymeForest_Beauty_1:
-# 544 "data/maps/ThymeForest_Back/scripts.pory"
+# 552 "data/maps/ThymeForest_Back/scripts.pory"
 	lock
-# 545 "data/maps/ThymeForest_Back/scripts.pory"
-	faceplayer
-# 546 "data/maps/ThymeForest_Back/scripts.pory"
-	setflag FLAG_TEMP_3
-# 547 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_Beauty_Text_0
 # 553 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_MAPLE, Common_Movement_FaceRight
+	faceplayer
 # 554 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement 0
+	setflag FLAG_TEMP_3
 # 555 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Beauty_Text_0
+# 561 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_MAPLE, Common_Movement_FaceRight
+# 562 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement 0
+# 563 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
@@ -999,52 +1013,47 @@ ThymeForest_Birdman_Temp_Text_0:
 	.string "{SPEAKER NAME_MAN}Hey, trainer, could you give me a hand?$"
 
 ThymeForest_Birdman_Text_0:
-# 208 "data/maps/ThymeForest_Back/scripts.pory"
+# 210 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_BIRDMAN}Wingull and I thought we heard\n"
 	.string "something out here…\p"
 	.string "But next we knew it, we'd gotten\n"
 	.string "separated from the tour group.\p"
-	.string "Wingull must've seen something then,\n"
-	.string "'cuz he started panicking…\p"
+	.string "One thing led to another, and Wingull\n"
+	.string "got all riled up…\p"
 	.string "But there's nothing like a good battle\n"
 	.string "to calm down, so thanks!\p"
 	.string "You're that kid from the tour group,\n"
 	.string "right? Get separated from your Mom…?\p"
-	.string "Well, you look like you can handle\n"
-	.string "yourself, but have this anyway.$"
-
-ThymeForest_Birdman_Text_1:
-# 216 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_BIRDMAN}Things like that aren't much use when\n"
-	.string "you only have Pokémon, haha!$"
+	.string "Wingull and I can find our way back, so\n"
+	.string "don't worry about us!$"
 
 ThymeForest_PhantumpThank_Text_0:
-# 380 "data/maps/ThymeForest_Back/scripts.pory"
+# 381 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{PLAYER} received a Magic Seed!$"
 
 ThymeForest_PhantumpThank_Text_1:
-# 382 "data/maps/ThymeForest_Back/scripts.pory"
+# 383 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{PLAYER} put the Magic Seed in the\n"
 	.string "PANTS POCKET.$"
 
 ThymeForest_PhantumpThank_Text_2:
-# 426 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_MAN}Hey, thanks for that. Wingull can be\n"
-	.string "excitable, couldn't help himself around\l"
-	.string "other birds…\p"
+# 427 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_MAN}Hey, sorry for the trouble!\p"
+	.string "Wingull can be excitable, couldn't help\n"
+	.string "himself around other birds…\p"
 	.string "{SPEAKER NAME_BIRDMAN}Say, you're from the tour, aren't you?\n"
-	.string "The name's Swift! I sort of… got a little\l"
-	.string "lost on the way to Thyme.\p"
+	.string "The name's Swift! I sort of…\l"
+	.string "got a little lost on the way to Thyme.\p"
 	.string "What's that? You're asking if I've seen\n"
 	.string "another Phantump…?$"
 
 ThymeForest_PhantumpThank_Text_3:
-# 449 "data/maps/ThymeForest_Back/scripts.pory"
+# 457 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_BIRDMAN}…{PAUSE 8} …{PAUSE 8} 'spose you got your answer, huh?\n"
 	.string "Better hustle!$"
 
 ThymeForest_Beauty_Text_0:
-# 547 "data/maps/ThymeForest_Back/scripts.pory"
+# 555 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "Oh, it's you! From the raffle, right?\p"
 	.string "What are you doing all the way out\n"
 	.string "here…?\p"
@@ -1059,7 +1068,7 @@ ThymeForest_Beauty_Text_0:
 	.string "so keep an eye out!$"
 
 ThymeForest_Beauty_Text_1:
-# 561 "data/maps/ThymeForest_Back/scripts.pory"
+# 569 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "It's an old tree… dirt looks dug up, but\n"
 	.string "the roots are firmly planted…\p"
 	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk.$"

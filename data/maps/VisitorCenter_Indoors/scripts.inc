@@ -13,7 +13,7 @@ VisCen_In_Enter::
 # 51 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	lock
 # 52 "data/maps/VisitorCenter_Indoors/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_Enter
+	applymovement LOCALID_PLAYER, Player_Enter
 # 53 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	waitmovement 0
 # 54 "data/maps/VisitorCenter_Indoors/scripts.pory"
@@ -35,7 +35,7 @@ VisCen_In_RoadBlock_1:
 # 66 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	msgbox VisCen_In_RoadBlock_Text_0, MSGBOX_AUTOCLOSE
 # 68 "data/maps/VisitorCenter_Indoors/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 # 69 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	waitmovement 0
 # 70 "data/maps/VisitorCenter_Indoors/scripts.pory"
@@ -59,7 +59,7 @@ VisCen_In_DoorBlock::
 # 83 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	closemessage
 # 84 "data/maps/VisitorCenter_Indoors/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 # 87 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	compare VAR_TEMP_0, 1
 	goto_if_eq VisCen_In_DoorBlock_2

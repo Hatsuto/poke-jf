@@ -21,7 +21,7 @@ Thyme_GiftShop_PostBadge::
 # 36 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
 # 38 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Thyme_GiftShop_PlayerOutOfCounter
+	applymovement LOCALID_PLAYER, Thyme_GiftShop_PlayerOutOfCounter
 # 39 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
 # 40 "data/maps/ThymeVillage_GiftShop/scripts.pory"
@@ -33,7 +33,7 @@ Thyme_GiftShop_PostBadge::
 # 44 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
 # 46 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceUp
 # 47 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
 # 49 "data/maps/ThymeVillage_GiftShop/scripts.pory"
@@ -49,7 +49,7 @@ Thyme_GiftShop_PostBadge::
 # 57 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	applymovement 16, Thyme_GiftShop_MomToPlayer
 # 58 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
 # 59 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
 # 61 "data/maps/ThymeVillage_GiftShop/scripts.pory"
@@ -374,7 +374,7 @@ Thyme_GiftShop_DollBlock_1:
 # 292 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
 # 294 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
 # 295 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	applymovement 1, Common_Movement_WalkInPlaceLeft
 # 296 "data/maps/ThymeVillage_GiftShop/scripts.pory"

@@ -51,7 +51,7 @@ Thyme_MomEvent_5:
 # 64 "data/maps/ThymeVillage/scripts.pory"
 	waitmovement 0
 # 65 "data/maps/ThymeVillage/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
 # 66 "data/maps/ThymeVillage/scripts.pory"
 	waitmovement 0
 # 68 "data/maps/ThymeVillage/scripts.pory"
@@ -259,7 +259,7 @@ Thyme_BusMan_1:
 
 Thyme_BusMan_2:
 # 197 "data/maps/ThymeVillage/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 # 198 "data/maps/ThymeVillage/scripts.pory"
 	waitmovement 0
 	goto Thyme_BusMan_1

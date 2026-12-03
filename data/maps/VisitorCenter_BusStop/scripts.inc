@@ -19,7 +19,7 @@ VisCen_Street_Opening::
 # 32 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	playse SE_LEDGE
 # 33 "data/maps/VisitorCenter_BusStop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Player_ExitTruck
+	applymovement LOCALID_PLAYER, Player_ExitTruck
 # 34 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay 15
 # 35 "data/maps/VisitorCenter_BusStop/scripts.pory"
@@ -27,9 +27,9 @@ VisCen_Street_Opening::
 # 36 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement 2, Common_Movement_ExclamationMark
 # 37 "data/maps/VisitorCenter_BusStop/scripts.pory"
-	waitmovement OBJ_EVENT_ID_PLAYER
+	waitmovement LOCALID_PLAYER
 # 40 "data/maps/VisitorCenter_BusStop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 # 41 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement 2, Mom_Approach
 # 42 "data/maps/VisitorCenter_BusStop/scripts.pory"
@@ -51,7 +51,7 @@ VisCen_Street_Opening::
 # 60 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay 12
 # 61 "data/maps/VisitorCenter_BusStop/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 # 62 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	release
 	end
