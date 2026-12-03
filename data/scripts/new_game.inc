@@ -136,6 +136,8 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_FREEBIRD_CONCERT
 	setflag FLAG_FREEBIRD_BIKER_BLOCK
 	setflag FLAG_FREEBIRD_HANS_AND_MONTERO
+	
+	setflag FLAG_SCENE_TEMP
 	call EventScript_ResetAllBerries
 	end
 
