@@ -30,7 +30,7 @@
       "x": 23,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -65,18 +65,18 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_TF_SWIFT",
+      "local_id": "LOCALID_TF_SWIFT_TEMP",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
       "x": 6,
       "y": 12,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ThymeForest_Birdman",
-      "flag": "FLAG_THYME_TOUR_NPC"
+      "script": "ThymeForest_Birdman_Temp",
+      "flag": "FLAG_THYME_FOREST_BIRDFIGHT"
     },
     {
       "local_id": "LOCALID_TF_WINGULL",
@@ -90,7 +90,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThymeForest_Wingull",
-      "flag": "FLAG_THYME_FOREST_BIRDFIGHT"
+      "flag": "FLAG_THYME_TOUR_NPC"
     },
     {
       "local_id": "LOCALID_TF_MAPLE",
@@ -201,8 +201,50 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ThymeForest_BackEntrance_Teryn",
       "flag": "FLAG_THYME_FOREST_BIRDFIGHT"
+    },
+    {
+      "local_id": "LOCALID_TF_SENTRET_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SENTRET)",
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_TF_PHANTUMP_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PHANTUMP)",
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_TF_SWIFT",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 6,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThymeForest_Birdman",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [

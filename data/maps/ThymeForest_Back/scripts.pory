@@ -8,7 +8,8 @@ const ThankPos_X = 7
 const ThankPos_Y = 11
 
 const FLAG_PLAYER_POS = FLAG_TEMP_1
-const FLAG_MAPLE_TALK = FLAG_TEMP_2 //maybe unused
+const FLAG_SWIFT_POS = FLAG_TEMP_2
+const FLAG_MAPLE_TALK = FLAG_TEMP_3 //maybe unused
 
 const VAR_PLAYER_X = VAR_TEMP_0
 const VAR_PLAYER_Y = VAR_TEMP_1
@@ -40,10 +41,13 @@ script ThymeForest_Back_TrialSetup
 {
 	if (var(VAR_INNERTHYME_STATE) < 0x30)
 	{
-		setobjectmovementtype(LOCALID_TF_SWIFT, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT)
 		setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_UP)
 		setobjectxy(LOCALID_TF_WINGULL, 9, 12)
 		setobjectxyperm(LOCALID_TF_WINGULL, 9, 12)
+		if (!flag(FLAG_THYME_TOUR_NPC))
+		{
+			setflag(FLAG_SWIFT_POS)
+		}
 	}
 }
 
@@ -67,6 +71,7 @@ script ThymeForest_BackEntrance
 	playmoncry(SPECIES_SENTRET, 0)
 	applymovement(LOCALID_TF_SENTRET_1, ThymeForest_SentretRun_1)
 	waitmoncry
+	delay(16)
 	playmoncry(SPECIES_PHANTUMP, 0)
 	applymovement(LOCALID_TF_PHANTUMP_1, ThymeForest_PhantumpPursue_1)
 	waitmovement(0)
@@ -121,11 +126,22 @@ movement ThymeForest_Teryn_Move1
 movement ThymeForest_Teryn_Move2
 {
 	emote_exclamation_mark
-	delay_16
+	delay_16 * 2
 	face_down
-	delay_8
+	delay_16
 	walk_fast_left
 	walk_in_place_down
+}
+
+script ThymeForest_BackEntrance_Teryn
+{
+	lock
+	faceplayer
+	msgbox(format("Sorry to make you come all the way out here\.\p"
+		"If anyone else follows, I'll let them know you're on the case!"),
+		MSGBOX_NPC)
+	release
+	end
 }
 
 //*************
@@ -179,7 +195,7 @@ script ThymeForest_HexManiac_Ginger
 //*************
 // Tour NPCs
 //*************
-script ThymeForest_Birdman
+script ThymeForest_Birdman_Temp
 {
 	lock
 	faceplayer
@@ -187,7 +203,7 @@ script ThymeForest_Birdman
 		, MSGBOX_NPC)
 	end
 }
-script(local) ThymeForest_Birdman_Chatter
+script ThymeForest_Birdman
 {
 	msgbox(format("{SPEAKER NAME_BIRDMAN}Wingull and I thought we heard something out here…\p"
 		"But next we knew it, we'd gotten separated from the tour group.\p"
@@ -292,6 +308,9 @@ script(local) ThymeForest_BirdFight
 	setwildbattle(SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE)
 	dowildbattle
 	clearflag(FLAG_NO_CAPTURE)
+	clearflag(FLAG_SWIFT_POS)
+	addobject(LOCALID_TF_SWIFT)
+	removeobject(LOCALID_TF_SWIFT_TEMP)
 	
 	playmoncry(SPECIES_FLETCHLING, 0)
 	waitmoncry
@@ -301,9 +320,17 @@ script(local) ThymeForest_BirdFight
 	delay(6)
 	applymovement(LOCALID_TF_FLETCH_1, ThymeForest_BirdFly)
 	delay(6)
-	applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly)
+	if (var(VAR_PLAYER_X) > ThankPos_X + 3)
+	{
+		applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Down)
+	}
+	else
+	{
+		applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Right)
+	}
 	waitmovement(0)
 	setobjectxyperm(LOCALID_TF_WINGULL, 6, 13)
+	setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT)
 	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
 	goto(ThymeForest_PhantumpThank)
 	
@@ -313,6 +340,14 @@ script(local) ThymeForest_BirdFight
 movement ThymeForest_BirdFly
 {
 	walk_faster_up * 7
+}
+movement ThymeForest_BirdFly_Down
+{
+	walk_faster_down * 7
+}
+movement ThymeForest_BirdFly_Right
+{
+	walk_faster_right * 8
 }
 movement ThymeForest_WingullReturn
 {
@@ -345,10 +380,167 @@ script(local) ThymeForest_PhantumpThank
 	msgbox("{PLAYER} received a Magic Seed!")
 	waitfanfare
 	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Vanish)
+	waitmovement
+	removeobject(LOCALID_TF_BIRDS_PHANTUMP)
+	removeobject(LOCALID_TF_FLETCH_1)
+	removeobject(LOCALID_TF_FLETCH_2)
+	removeobject(LOCALID_TF_FLETCH_3)
+	delay(64)
+	
+	//walk to birdman
+	if (var(VAR_PLAYER_Y) < ThankPos_Y + 1)
+	{
+		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown)
+		waitmovement
+	}
+	elif (var(VAR_PLAYER_Y) > ThankPos_Y + 1)
+	{
+		applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp)
+		waitmovement
+	}
+	
+	switch(var(VAR_PLAYER_X))
+	{
+		case ThankPos_X + 1:
+			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft)
+		case ThankPos_X + 2:
+			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_2)
+		case ThankPos_X + 3:
+			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_3)
+		case ThankPos_X + 4:
+			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_4)
+		case ThankPos_X + 5:
+			applymovement(OBJ_EVENT_ID_PLAYER, ThymeForest_Player_Walk_5)
+		default:
+			applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+	}
+	waitmovement
+	
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_SENTRET_2)
+	addobject(LOCALID_TF_PHANTUMP_2)
+	
+	//Swift dialogue
+	msgbox(format("{SPEAKER NAME_MAN}Hey, sorry for the trouble!\p"
+		"Wingull can be excitable, couldn't help himself around other birds\.\p"
+		"{SPEAKER NAME_BIRDMAN}Say, you're from the tour, aren't you?\n"
+		"The name's Swift! I sort of\.\lgot a little lost on the way to Thyme.\p"
+		"What's that? You're asking if I've seen another Phantump\.?")
+		,MSGBOX_AUTOCLOSE)
+	
+	//Phantump spotted
+	playmoncry(SPECIES_PHANTUMP, 0)
+	waitmoncry
+	applymovement(LOCALID_TF_SWIFT, Common_Movement_FaceUp)
+	applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+	waitmovement
+	delay(16)
+	
+	playse(SE_FLEE)
+	applymovement(LOCALID_TF_SENTRET_2, ThymeForest_SentretRun_2)
+	applymovement(LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2a)
+	waitmovement(LOCALID_TF_PHANTUMP_2)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2b)
+	waitmovement
+	
+	removeobject(LOCALID_TF_SENTRET_2)
+	removeobject(LOCALID_TF_PHANTUMP_2)
+	
+	applymovement(LOCALID_TF_SWIFT,Common_Movement_FaceRight)
+	applymovement(OBJ_EVENT_ID_PLAYER,Common_Movement_FaceLeft)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_BIRDMAN}\.{PAUSE 8} \.{PAUSE 8} 'spose you got your answer, huh?\n"
+		"Better hustle!"),
+		MSGBOX_AUTOCLOSE)
+	release
+	end
 }
 movement ThymeForest_Phantump_Move
 {
 	walk_left * 2
+}
+movement ThymeForest_Phantump_Vanish
+{
+	//12 frames
+	set_invisible
+	delay_2
+	set_visible
+	delay_4
+	set_invisible
+	delay_2
+	set_visible
+	delay_4
+	
+	//12 frames
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	
+	//8 frames
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	
+	set_invisible
+}
+movement ThymeForest_Player_Walk_2
+{
+	walk_left * 2
+}
+movement ThymeForest_Player_Walk_3
+{
+	walk_left * 3
+}
+movement ThymeForest_Player_Walk_4
+{
+	walk_left * 4
+}
+movement ThymeForest_Player_Walk_5
+{
+	walk_left * 5
+}
+movement ThymeForest_SentretRun_2
+{
+	walk_faster_down * 2
+	delay_8
+	walk_faster_right * 10
+}
+movement ThymeForest_PhantumpPursue_2a
+{
+	walk_down * 3
+}
+movement ThymeForest_PhantumpPursue_2b
+{
+	emote_exclamation_mark
+	delay_16 * 2
+	walk_fast_up
+	walk_fast_right * 10
 }
 
 script ThymeForest_Beauty
