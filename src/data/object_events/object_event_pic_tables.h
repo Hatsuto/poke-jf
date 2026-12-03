@@ -2524,3 +2524,27 @@ const struct SpriteFrameImage gObjectEventPicTable_Olive[] = {
     overworld_frame(gObjectEventPic_Olive, 4, 4, 11),
     overworld_frame(gObjectEventPic_Olive, 4, 4, 12),
 };
+
+static const struct SpriteFrameImage sPicTable_Liam[] = {
+    overworld_ascending_frames(gObjectEventPic_Liam, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Sequoia[] = {
+    overworld_ascending_frames(gObjectEventPic_Sequoia, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Teryn[] = {
+    overworld_ascending_frames(gObjectEventPic_Teryn, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Jones[] = {
+    overworld_ascending_frames(gObjectEventPic_Jones, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Kallista[] = {
+    overworld_ascending_frames(gObjectEventPic_Kallista, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Cadi[] = {
+    overworld_ascending_frames(gObjectEventPic_Cadi, 2, 4),
+};
