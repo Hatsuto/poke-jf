@@ -100,7 +100,11 @@
 #define FLAG_THYME_FOREST_RENEE         0x4C // Renee encountered in Thyme
 #define FLAG_THYME_FOREST_TRIALSTART    0x4D // Visibility for sentret and phantump at start of scene
 #define FLAG_THYME_FOREST_BIRDFIGHT     0x4E // Bird part of the trial completed
-#define FLAG_THYME_FOREST_SENTRET_HIDE  0x4F // [!]
+#define FLAG_THYME_FOREST_SENTRET_HIDE_1  0x4F // [!]
+
+// From here, pulling vanilla flags up
+#define FLAG_THYME_FOREST_SENTRET_HIDE_2  0x54 // [!]
+#define FLAG_THYME_FOREST_SEED            0x55 // [!]
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50

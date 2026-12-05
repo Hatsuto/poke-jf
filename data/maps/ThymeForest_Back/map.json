@@ -271,7 +271,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThymeForest_HiddenSentret",
-      "flag": "FLAG_THYME_FOREST_SENTRET_HIDE"
+      "flag": "FLAG_THYME_FOREST_SENTRET_HIDE_1"
     },
     {
       "local_id": "LOCALID_TF_PHANTUMP_3",
@@ -280,6 +280,48 @@
       "y": 15,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_TF_SENTRET_4",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SENTRET)",
+      "x": 57,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_FOREST_SENTRET_HIDE_2"
+    },
+    {
+      "local_id": "LOCALID_TF_SEED",
+      "graphics_id": "OBJ_EVENT_GFX_GRASS_CUSHION",
+      "x": 57,
+      "y": 24,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThymeForest_Back_Seed",
+      "flag": "FLAG_THYME_FOREST_SEED"
+    },
+    {
+      "local_id": "LOCALID_TF_GRUNT",
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
+      "x": 57,
+      "y": 28,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -336,6 +378,96 @@
       "var": "VAR_INNERTHYME_STATE",
       "var_value": "0x10",
       "script": "ThymeForest_BackEntrance"
+    },
+    {
+      "type": "trigger",
+      "x": 56,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 55,
+      "y": 21,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 22,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 23,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 57,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 59,
+      "y": 25,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 60,
+      "y": 24,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 59,
+      "y": 22,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x13",
+      "script": "ThymeForest_Back_SentretFound"
     }
   ],
   "bg_events": [

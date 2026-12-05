@@ -14,6 +14,7 @@ const SentretPos_Y = 8
 const Event_0 = 0x11 // teryn -> swift
 const Event_1 = 0x12 // swift -> maple
 const Event_2 = 0x13 // maple -> grunt
+const Event_3 = 0x14 // maple -> grunt
 const Event_Clear = 0x20
 
 const FLAG_PLAYER_POS = FLAG_TEMP_1
@@ -494,7 +495,7 @@ script(local) ThymeForest_PhantumpThank
 	
 	removeobject(LOCALID_TF_SENTRET_2)
 	removeobject(LOCALID_TF_PHANTUMP_2)
-	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE)
+	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE_1)
 	
 	applymovement(LOCALID_TF_SWIFT,Common_Movement_FaceRight)
 	applymovement(LOCALID_PLAYER,Common_Movement_FaceLeft)
@@ -708,8 +709,15 @@ script ThymeForest_HiddenSentret
 	createmon(1,0,SPECIES_TREVENANT,10)
 	//setwildbattle(SPECIES_TREVENANT, 10, ITEM_NONE)
 	dowildbattle
-	
 	setvar(VAR_INNERTHYME_STATE, Event_2)
+	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE_2)
+	addobject(LOCALID_TF_SENTRET_4)
+	
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	waitfanfare
+	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
+	
 	if (var(VAR_PLAYER_Y) < SentretPos_Y)
 	{
 		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToMaple_Above)
@@ -811,4 +819,158 @@ movement ThymeForest_PlayerToMaple_Right
 movement ThymeForest_MapleToPlayer
 {
 	walk_right * 2
+}
+
+script ThymeForest_Back_SentretFound
+{
+	lock
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	applymovement(LOCALID_TF_SENTRET_4, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	if (var(VAR_PLAYER_Y) == 21) // Top two
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_1a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_1b)
+	}
+	elif (var(VAR_PLAYER_X) == 54) // Left side
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_2a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_2b)
+	}
+	elif (var(VAR_PLAYER_Y) == 26) // Bottom two
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_3a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_3b)
+	}
+	else // Right side
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_4a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_4b)
+	}
+	waitmovement
+	removeobject(LOCALID_TF_SENTRET_4)
+	setvar(VAR_INNERTHYME_STATE,Event_3)
+	
+	release
+	end
+}
+script(local) ThymeForest_Back_SeedAppear
+{
+	clearflag(FLAG_THYME_FOREST_SEED)
+	addobject(LOCALID_TF_SEED)
+	return
+}
+movement ThymeForest_SentretFound_1a //Player is N
+{
+	face_up
+	delay_16 * 2
+	face_down
+	delay_16
+}
+movement ThymeForest_SentretFound_1b
+{
+	delay_16
+	face_up
+	delay_16 * 3
+	walk_fast_right
+	walk_fast_down * 4
+}
+movement ThymeForest_SentretFound_2a //Player is W
+{
+	face_left
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_2b
+{
+	delay_16
+	face_left
+	delay_16 * 3
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right * 4
+}
+movement ThymeForest_SentretFound_3a //Player is S
+{
+	face_down
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_3b
+{
+	delay_16 * 3
+	walk_fast_left
+	walk_fast_up * 3
+}
+movement ThymeForest_SentretFound_4a //Player is E
+{
+	face_right
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_4b
+{
+	delay_16
+	face_right
+	delay_16 * 3
+	walk_fast_left * 6
+}
+
+script ThymeForest_Back_Seed
+{
+	lock
+	removeobject(LOCALID_TF_SEED)
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	fadeoutbgm(1)
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	//move grunt to 3 below player and start dialogue
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_GRUNT)
+	waitbuttonpress
+	closemessage
+	
+	if (var(VAR_PLAYER_X) == 56)
+	{
+		setobjectxy(LOCALID_TF_GRUNT,56,27)
+	}
+	elif (var(VAR_PLAYER_X) == 58)
+	{
+		setobjectxy(LOCALID_TF_GRUNT,58,27)
+	}
+	elif (var(VAR_PLAYER_Y) == 23)
+	{
+		setobjectxy(LOCALID_TF_GRUNT,57,27)
+	}
+	
+	waitfanfare
+	
+	delay(32)
+	applymovement(LOCALID_PLAYER,Common_Movement_ExclamationMark)
+	waitmovement
+	applymovement(LOCALID_PLAYER,Common_Movement_WalkInPlaceDown)
+	msgbox("{SPEAKER NAME_LIAM}Hey, {PLAYER}!!")
+	setobjectxy(LOCALID_TF_GRUNT,99,99)
+	delay(8)
+	waitbuttonpress
+	closemessage
+	fadedefaultbgm
+	
+	release
+	end
 }
