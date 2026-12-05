@@ -7,17 +7,28 @@ const DeepThymeTrevenant_Y = 7
 const ThankPos_X = 7
 const ThankPos_Y = 11
 
+const SentretPos_x = 56
+
+//Known states
+const Event_0 = 0x11 // teryn -> swift
+const Event_1 = 0x12 // swift -> maple
+const Event_2 = 0x13 // maple -> grunt
+const Event_Clear = 0x20
+
 const FLAG_PLAYER_POS = FLAG_TEMP_1
 const FLAG_SWIFT_POS = FLAG_TEMP_2
 const FLAG_MAPLE_TALK = FLAG_TEMP_3 //maybe unused
+const FLAG_TREVENANT_BATTLE = FLAG_TEMP_4
 
 const VAR_PLAYER_X = VAR_TEMP_0
 const VAR_PLAYER_Y = VAR_TEMP_1
+const VAR_LAST_HINT = VAR_TEMP_2
 
 mapscripts ThymeForest_Back_MapScripts
 {
 	MAP_SCRIPT_ON_LOAD: ThymeForest_Back_TreeBlock
 	MAP_SCRIPT_ON_TRANSITION: ThymeForest_Back_TrialSetup
+	MAP_SCRIPT_ON_RESUME: ThymeForest_Back_FromBattle
 }
 
 script ThymeForest_Back_TreeBlock
@@ -28,7 +39,7 @@ script ThymeForest_Back_TreeBlock
 	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y + 1, 0x27, 0x1)
 
 	//Fake tree for trial only
-	if (var(VAR_INNERTHYME_STATE) == 0)
+	if (var(VAR_INNERTHYME_STATE) < Event_2)
 	{
 		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x1E, 0x1)
 		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x1F, 0x1)
@@ -39,15 +50,24 @@ script ThymeForest_Back_TreeBlock
 
 script ThymeForest_Back_TrialSetup
 {
-	if (var(VAR_INNERTHYME_STATE) < 0x30)
+	if (var(VAR_INNERTHYME_STATE) < Event_1)
 	{
 		setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_UP)
 		setobjectxy(LOCALID_TF_WINGULL, 9, 12)
 		setobjectxyperm(LOCALID_TF_WINGULL, 9, 12)
-		if (!flag(FLAG_THYME_TOUR_NPC))
-		{
-			setflag(FLAG_SWIFT_POS)
-		}
+		setflag(FLAG_SWIFT_POS)
+	}
+}
+
+script ThymeForest_Back_FromBattle
+{
+	if (flag(FLAG_TREVENANT_BATTLE))
+	{
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x01, 0)
+		clearflag(FLAG_TREVENANT_BATTLE)
 	}
 }
 
@@ -99,7 +119,7 @@ script ThymeForest_BackEntrance
 		"You're\.a trainer, right? Do you think you could help?"),
 		MSGBOX_AUTOCLOSE)
 	
-	addvar(VAR_INNERTHYME_STATE, 1)
+	setvar(VAR_INNERTHYME_STATE, 0x11)
 	
 	release
 	end
@@ -149,13 +169,36 @@ script ThymeForest_BackEntrance_Teryn
 //*************
 script ThymeForest_Lady
 {
-	if (!flag(FLAG_THYME_FOREST_TRIAL))
+	lock
+	faceplayer
+	if (var(VAR_INNERTHYME_STATE) < Event_Clear && var(VAR_INNERTHYME_STATE) > VAR_LAST_HINT)
 	{
-		msgbox(format("Are you looking for something?\p"
-			"A phantump\.? Oh, I understand.\p"
-			"Maybe you already noticed, but you might find them around large, pointed trees in this forest.\p"
-			"Good luck with your trial!")
-			,MSGBOX_NPC)
+		if (var(VAR_LAST_HINT) == 0)
+		{
+			msgbox(format("Oh, hello. Are you lost in these woods?\p"
+				"Hm? You're looking for a phantump\.?\nOh. I understand."))		
+		}
+		else
+		{
+			msgbox(format("Hello again. Have you not found what you're looking for?"))
+		}
+		
+		switch(var(VAR_INNERTHYME_STATE))
+		{
+			case Event_0:
+				msgbox(format("I believe I saw one of those children fly to the"
+					"{COLOR RED}west side{COLOR DARK_GRAY} of the wood."))
+			case Event_1:
+				msgbox(format("I believe I saw that child fly to the"
+					"{COLOR RED}east side{COLOR DARK_GRAY} of the wood."))
+			case Event_2:			
+				msgbox(format("They have not come back this way since I saw them flee {COLOR RED}east{COLOR DARK_GRAY}.\l"
+					"Perhaps you are nearing the end of your chase."))
+		}
+		
+		msgbox(format("Good luck on your trial!"), MSGBOX_AUTOCLOSE)
+		release
+		end
 	}
 	else
 	{
@@ -308,6 +351,7 @@ script(local) ThymeForest_BirdFight
 	//Double battle against wingull, fletchling. No capture permitted because it's a trainer's
 	setwildbattle(SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE)
 	dowildbattle
+	setvar(VAR_INNERTHYME_STATE, Event_1)
 	clearflag(FLAG_NO_CAPTURE)
 	clearflag(FLAG_SWIFT_POS)
 	addobject(LOCALID_TF_SWIFT)
@@ -552,11 +596,11 @@ script ThymeForest_Beauty
 		lock
 		faceplayer
 		setflag(FLAG_MAPLE_TALK)
-		msgbox(format("Oh, it's you! From the raffle, right?\p"
+		msgbox(format("{SPEAKER NAME_LADY}Oh, it's you! From the raffle, right?\p"
 			"What are you doing all the way out here…?\p"
 			"Hm? Me? Well, I just thought those trees were a bit strange,\lso I came to investigate…\p"
 			"I-I mean, to like, take a walk, you know?\p"
-			"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} walking in this mushroom-filled forest…\p"
+			"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} a walk through a mushroom-filled forest…\p"
 			"But you know, some Grass Pokémon can control the forestry around us,\lso keep an eye out!"))
 		applymovement(LOCALID_TF_MAPLE, Common_Movement_FaceRight)
 		waitmovement(0)
@@ -566,25 +610,151 @@ script ThymeForest_Beauty
 	else
 	{
 		lock
-		msgbox(format("It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
-			"{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
+		msgbox(format("{SPEAKER NAME_LADY}It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
+			"{SPEAKER NAME_NONE}{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
 		release
 		end
 	}
 }
 
-//*************
-// Events
-//
-//	Thyme Gym Trial
-//	
-//	Goal is to get 3 seeds from 7 trees
-//	Trees 2, 4, and 7 are the "correct" choices.
-// 		Grouped as 1/2, 3/4, 5/6/7
-//	The wrong trees result in Seedot encounters, but only once per group
-//
-//	For "wrong" trees: If already flagged Seed or Encounter, tree is empty.
-// 		If neither flags are met, encounter is flagged and a fight ensues
-//	For "right" trees: If Seed flagged, tree is empty.
-//		If it's not empty, get (and flag) the seed.
-//*************
+script ThymeForest_HiddenSentret
+{
+	lock
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_PHANTUMP_3)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_SENTRET_3, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	faceplayer
+	playmoncry(SPECIES_SENTRET, CRY_MODE_ENCOUNTER)
+	setspeaker("SENTRET")
+	msgbox("?!!")
+	waitmoncry
+	delay(16)
+	closemessage
+	
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3a)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceDown)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3b)
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_Maple_Confused)
+	waitmovement
+	
+	playse(SE_BIKE_HOP)
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_Phantump_HopInPlace)
+	waitmovement
+	delay(8)
+	playse(SE_BIKE_HOP)
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_Phantump_HopInPlace)
+	waitmovement
+	
+	delay(16)
+	playmoncry(SPECIES_PHANTUMP, 0)
+	setspeaker("PHANTUMP")
+	msgbox("!!!")
+	waitmoncry
+	delay(32)
+	closemessage
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3c)
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_Maple_Scared)
+	if (var(VAR_PLAYER_X) <= SentretPos_x)
+	{
+		applymovement(LOCALID_TF_SENTRET_3, ThymeForest_SentretRun_3a)
+	}
+	else
+	{
+		applymovement(LOCALID_TF_SENTRET_3, ThymeForest_SentretRun_3b)
+	}
+	playmoncry(SPECIES_TREVENANT, CRY_MODE_ENCOUNTER)
+	setvar(VAR_0x8004, 0) //vertical pan
+	setvar(VAR_0x8005, 3) //horizontal pan
+	setvar(VAR_0x8006, 10) //num shakes
+	setvar(VAR_0x8007, 3) //shake delay
+	special(ShakeCamera)
+	waitstate
+	waitmovement
+	
+	delay(64)
+	
+	//FLAG_SCENE_TEMP cleared
+	removeobject(LOCALID_TF_PHANTUMP_3)
+	removeobject(LOCALID_TF_SENTRET_3)
+	
+	applymovement(LOCALID_TF_MAPLE, Common_Movement_WalkInPlaceRight)
+	waitmovement
+	msgbox(format("{SPEAKER NAME_LADY}{PLAYER}!! It's a Trevenant!!\p"
+		"Be careful! They're {COLOR RED}immune to normal-type attacks!"), MSGBOX_AUTOCLOSE)
+	
+	setflag(FLAG_TREVENANT_BATTLE) //unsets after battle
+	setwilddoubleflag
+	createmon(1,0,SPECIES_TREVENANT,10)
+	//setwildbattle(SPECIES_TREVENANT, 10, ITEM_NONE)
+	dowildbattle
+	
+	setvar(VAR_INNERTHYME_STATE, Event_2)
+	
+	release
+	end
+}
+movement ThymeForest_PhantumpPursue_3a
+{
+	walk_fast_up * 4
+}
+movement ThymeForest_PhantumpPursue_3b
+{
+	walk_faster_up * 2
+}
+movement ThymeForest_Phantump_HopInPlace
+{
+	jump_in_place_up
+}
+movement ThymeForest_PhantumpPursue_3c
+{
+	lock_facing_direction
+	walk_slow_down * 2
+	delay_16
+	unlock_facing_direction
+	walk_faster_down * 4
+}
+movement ThymeForest_Maple_Confused
+{
+	delay_8
+	face_down
+	emote_question_mark
+}
+movement ThymeForest_Maple_Scared
+{
+	face_right
+	emote_exclamation_mark
+	delay_8
+	lock_facing_direction
+	walk_slow_left
+	unlock_facing_direction
+}
+movement ThymeForest_SentretRun_3a
+{
+	face_left
+	lock_facing_direction
+	jump_right
+	unlock_facing_direction
+	delay_16
+	walk_faster_down * 6
+}
+movement ThymeForest_SentretRun_3b
+{
+	face_left
+	lock_facing_direction
+	jump_up
+	unlock_facing_direction
+	delay_16
+	walk_faster_right * 2
+	walk_faster_down * 7
+}

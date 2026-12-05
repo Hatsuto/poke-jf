@@ -124,6 +124,7 @@ EventScript_ResetAllBerries_Vanilla::
 EventScript_ResetAllMapFlags::
 	setflag FLAG_ROUTE_2_TREVENANT
 	setflag FLAG_ROUTE_2_MOM
+	setflag FLAG_THYME_FOREST_SENTRET_HIDE
 	setflag FLAG_OLDBAY_RIAJUU_MAN
 	setflag FLAG_OLDBAY_BOAT
 	setflag FLAG_OLDBAY_RIAJUU_COUPLE

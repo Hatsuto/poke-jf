@@ -258,6 +258,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_REVIVE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_THYME_FOREST_REVIVE"
+    },
+    {
+      "local_id": "LOCALID_TF_SENTRET_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SENTRET)",
+      "x": 56,
+      "y": 8,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThymeForest_HiddenSentret",
+      "flag": "FLAG_TEMP_4"
+    },
+    {
+      "local_id": "LOCALID_TF_PHANTUMP_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PHANTUMP)",
+      "x": 54,
+      "y": 15,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
     }
   ],
   "warp_events": [
