@@ -7,7 +7,8 @@ const DeepThymeTrevenant_Y = 7
 const ThankPos_X = 7
 const ThankPos_Y = 11
 
-const SentretPos_x = 56
+const SentretPos_X = 56
+const SentretPos_Y = 8
 
 //Known states
 const Event_0 = 0x11 // teryn -> swift
@@ -65,8 +66,8 @@ script ThymeForest_Back_FromBattle
 	{
 		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x01, 0)
 		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x01, 0)
-		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x01, 0)
-		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x04, 0)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x04, 0)
 		clearflag(FLAG_TREVENANT_BATTLE)
 	}
 }
@@ -493,6 +494,7 @@ script(local) ThymeForest_PhantumpThank
 	
 	removeobject(LOCALID_TF_SENTRET_2)
 	removeobject(LOCALID_TF_PHANTUMP_2)
+	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE)
 	
 	applymovement(LOCALID_TF_SWIFT,Common_Movement_FaceRight)
 	applymovement(LOCALID_PLAYER,Common_Movement_FaceLeft)
@@ -590,30 +592,38 @@ movement ThymeForest_PhantumpPursue_2b
 
 script ThymeForest_Beauty
 {
-	setspeaker(SP_NAME_LADY)
-	if (!flag(FLAG_MAPLE_TALK))
+	if (var(VAR_INNERTHYME_STATE) < Event_2)
 	{
-		lock
-		faceplayer
-		setflag(FLAG_MAPLE_TALK)
-		msgbox(format("{SPEAKER NAME_LADY}Oh, it's you! From the raffle, right?\p"
-			"What are you doing all the way out here…?\p"
-			"Hm? Me? Well, I just thought those trees were a bit strange,\lso I came to investigate…\p"
-			"I-I mean, to like, take a walk, you know?\p"
-			"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} a walk through a mushroom-filled forest…\p"
-			"But you know, some Grass Pokémon can control the forestry around us,\lso keep an eye out!"))
-		applymovement(LOCALID_TF_MAPLE, Common_Movement_FaceRight)
-		waitmovement(0)
-		release
-		end
+		setspeaker(SP_NAME_LADY)
+		if (!flag(FLAG_MAPLE_TALK))
+		{
+			lock
+			faceplayer
+			setflag(FLAG_MAPLE_TALK)
+			msgbox(format("{SPEAKER NAME_LADY}Oh, it's you! From the raffle, right?\p"
+				"What are you doing all the way out here…?\p"
+				"Hm? Me? Well, I just thought those trees were a bit strange,\lso I came to investigate…\p"
+				"I-I mean, to like, take a walk, you know?\p"
+				"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} a walk through a mushroom-filled forest…\p"
+				"But you know, some Grass Pokémon can control the forestry around us,\lso keep an eye out!"))
+			applymovement(LOCALID_TF_MAPLE, Common_Movement_FaceRight)
+			waitmovement(0)
+			release
+			end
+		}
+		else
+		{
+			lock
+			msgbox(format("{SPEAKER NAME_LADY}It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
+				"{SPEAKER NAME_NONE}{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
+			release
+			end
+		}
 	}
 	else
 	{
-		lock
-		msgbox(format("{SPEAKER NAME_LADY}It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
-			"{SPEAKER NAME_NONE}{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
-		release
-		end
+		msgbox(format("{SPEAKER NAME_BEAUTY}If this forest is home to Trevenant, it might explain the road block.\p"
+			"But why would they go so far\.?\nSomething still doesn't add up, don't you think?"), MSGBOX_NPC)
 	}
 }
 
@@ -665,7 +675,7 @@ script ThymeForest_HiddenSentret
 	applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3c)
 	applymovement(LOCALID_TF_MAPLE, ThymeForest_Maple_Scared)
-	if (var(VAR_PLAYER_X) <= SentretPos_x)
+	if (var(VAR_PLAYER_X) <= SentretPos_X)
 	{
 		applymovement(LOCALID_TF_SENTRET_3, ThymeForest_SentretRun_3a)
 	}
@@ -684,14 +694,14 @@ script ThymeForest_HiddenSentret
 	
 	delay(64)
 	
-	//FLAG_SCENE_TEMP cleared
+	//FLAG_SCENE_TEMP re-set
 	removeobject(LOCALID_TF_PHANTUMP_3)
 	removeobject(LOCALID_TF_SENTRET_3)
 	
 	applymovement(LOCALID_TF_MAPLE, Common_Movement_WalkInPlaceRight)
 	waitmovement
 	msgbox(format("{SPEAKER NAME_LADY}{PLAYER}!! It's a Trevenant!!\p"
-		"Be careful! They're {COLOR RED}immune to normal-type attacks!"), MSGBOX_AUTOCLOSE)
+		"Be careful! {COLOR RED}Ghosts are immune to normal-type attacks!"), MSGBOX_AUTOCLOSE)
 	
 	setflag(FLAG_TREVENANT_BATTLE) //unsets after battle
 	setwilddoubleflag
@@ -700,6 +710,37 @@ script ThymeForest_HiddenSentret
 	dowildbattle
 	
 	setvar(VAR_INNERTHYME_STATE, Event_2)
+	if (var(VAR_PLAYER_Y) < SentretPos_Y)
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToMaple_Above)
+	}
+	elif (var(VAR_PLAYER_X) > SentretPos_X)
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToMaple_Right)
+	}
+	else
+	{
+		applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+	}
+	waitmovement
+	applymovement(LOCALID_TF_MAPLE, Common_Movement_WalkRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LADY}Phew\.good, you chased it off."
+		"It must have thought we were after its young!\p"
+		"\.I mean\. whoa, that was totally crazy!\p"
+		"That could've ruined our whole vacation, for reals!\p"
+		"{SPEAKER NAME_BEAUTY}I'm Maple, by the way. Just Maple.\n\.I overheard your name from your mother, to be honest.\p"
+		"But hey, I seriously owe you, so maybe you could take these and call it even?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_MapleToPlayer)
+	waitmovement
+	
+	giveitem(ITEM_GREAT_BALL,5)
+	
+	msgbox(format("{SPEAKER NAME_BEAUTY}Different Pokéballs have different efficacies\.\p"
+		"Ahem. They all work a little different, so keep it up!\p"
+		"And hey, I won't tell anyone you wandered out this far if you do the same, okay?"), MSGBOX_AUTOCLOSE)
 	
 	release
 	end
@@ -757,4 +798,17 @@ movement ThymeForest_SentretRun_3b
 	delay_16
 	walk_faster_right * 2
 	walk_faster_down * 7
+}
+movement ThymeForest_PlayerToMaple_Above
+{
+	walk_down
+	walk_left
+}
+movement ThymeForest_PlayerToMaple_Right
+{
+	walk_left * 2
+}
+movement ThymeForest_MapleToPlayer
+{
+	walk_right * 2
 }

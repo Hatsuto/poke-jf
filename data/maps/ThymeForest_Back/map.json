@@ -271,7 +271,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThymeForest_HiddenSentret",
-      "flag": "FLAG_TEMP_4"
+      "flag": "FLAG_THYME_FOREST_SENTRET_HIDE"
     },
     {
       "local_id": "LOCALID_TF_PHANTUMP_3",
