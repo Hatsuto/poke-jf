@@ -27,12 +27,14 @@ const FLAG_SWIFT_POS = FLAG_TEMP_2
 const FLAG_MAPLE_TALK = FLAG_TEMP_3 //maybe unused
 const FLAG_TREVENANT_BATTLE = FLAG_TEMP_4
 const FLAG_RIVAL = FLAG_TEMP_5
+const FLAG_RIVAL_TALKED = FLAG_TEMP_6
 
 const VAR_PLAYER_X = VAR_TEMP_0
 const VAR_PLAYER_Y = VAR_TEMP_1
 const VAR_LAST_HINT = VAR_TEMP_2
 const VAR_RIVAL_ID = VAR_TEMP_3
 const VAR_SHEEP = VAR_TEMP_4
+const VAR_SPECIES = VAR_TEMP_5
 
 mapscripts ThymeForest_Back_MapScripts
 {
@@ -1165,6 +1167,85 @@ script ThymeForest_Back_Ambush
 	}
 	
 	setvar(VAR_INNERTHYME_STATE, Event_5)
+	release
+	end
+}
+
+script ThymeForest_Back_BattleCry
+{
+	lock
+	faceplayer
+	getoverworldwildencounterspecies(VAR_SPECIES)
+	playmoncry(VAR_SPECIES,0)
+	release
+	end
+}
+
+script ThymeForest_Back_Rival
+{
+	lock
+	faceplayer
+	
+	if (!flag(FLAG_RIVAL_TALKED))
+	{
+		if (var(VAR_RIVAL_ID) == Liam)
+		{
+			msgbox(format("{SPEAKER NAME_LIAM}Hey {PLAYER}, you know this person?\p"
+				"They were muttering your name\.{PAUSE 8} \.{PAUSE 8}\nIt's really freaking me out.\p"
+				"But when I tried to walk past, they sent out these Pokémon!"),
+				MSGBOX_AUTOCLOSE)
+			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
+			waitmovement
+			msgbox(format("{SPEAKER NAME_LIAM}Don't know what they're about, but I think they wanna battle."))
+		}
+		else
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
+				"I heard them quietly saying your name\.{PAUSE 8} \.{PAUSE 8}\nQuite a lot.\p"
+				"When I tried to walk past, they sent these two out, and they're quite protective."),
+				MSGBOX_AUTOCLOSE)
+			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
+			waitmovement
+			msgbox(format("{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and won't take 'no' for an answer."))
+		}
+	}
+	if (var(VAR_RIVAL_ID) == Liam)
+	{
+		msgbox("{SPEAKER NAME_LIAM}You in?", MSGBOX_YESNO)
+		if(!var(VAR_RESULT))
+		{
+			msgbox(format("{SPEAKER NAME_LIAM}No\.? Waddya mean no??\p"
+				"Come on\. don't leave me hanging here!"), MSGBOX_AUTOCLOSE)
+			setflag(FLAG_RIVAL_TALKED)
+			release
+			end
+		}
+		call(RivalLink_Get_LiamStarter)
+		switch (var(VAR_RESULT))
+		{
+			case SPECIES_GRASS_STARTER_1:
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_GRS)
+			case SPECIES_FIRE_STARTER_1:
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_FIR)
+			case SPECIES_WATER_STARTER_1:
+				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_WTR)
+		}
+	}
+	else
+	{
+		msgbox("{SPEAKER NAME_OLIVE}Are you ready?")
+		dynmultichoice(22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE,
+			"YES",
+			"NOT YES")
+		if(!var(VAR_RESULT))
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}Hehe\. Well, don't keep me waiting for too long, okay?"), MSGBOX_AUTOCLOSE)
+			setflag(FLAG_RIVAL_TALKED)
+			release
+			end
+		}
+	}
+	
 	release
 	end
 }
