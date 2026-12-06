@@ -645,11 +645,11 @@ const u16 gObjectEventPal_Olive[] = INCGFX_U16("graphics/object_events/palettes/
 const u32 gObjectEventPic_Liam[] = INCGFX_U32("graphics/object_events/pics/people/liam.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Liam[] = INCGFX_U16("graphics/object_events/palettes/liam.pal", ".gbapal");
 
-const u32 gObjectEventPic_Teryn[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/teryn.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_Teryn[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/teryn.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Teryn[] = INCGFX_U16("graphics/object_events/palettes/teryn.pal", ".gbapal");
-const u32 gObjectEventPic_Jones[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/jones.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_Jones[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/jones.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Jones[] = INCGFX_U16("graphics/object_events/palettes/jones.pal", ".gbapal");
-const u32 gObjectEventPic_Kallista[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/kallista.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_Kallista[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/kallista.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Kallista[] = INCGFX_U16("graphics/object_events/palettes/kallista.pal", ".gbapal");
-const u32 gObjectEventPic_Cadi[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/cadi.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_Cadi[] = INCGFX_U32("graphics/object_events/pics/people/gym_leaders/cadi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Cadi[] = INCGFX_U16("graphics/object_events/palettes/cadi.pal", ".gbapal");
