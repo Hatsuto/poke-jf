@@ -1061,9 +1061,11 @@ gStdScripts_End::
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/rival_link.inc"
+	.include "data/scripts/event_reset.inc"
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
+	call EventScript_EventReset
 	goto EventScript_ResetMrBriney
 	end
 
