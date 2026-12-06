@@ -428,7 +428,7 @@ script(local) ThymeForest_PhantumpThank
 	waitfanfare
 	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
 	
-	applymovement(LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Vanish)
+	applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_FadeOut)
 	waitmovement
 	removeobject(LOCALID_TF_BIRDS_PHANTUMP)
 	removeobject(LOCALID_TF_FLETCH_1)
@@ -510,52 +510,6 @@ script(local) ThymeForest_PhantumpThank
 movement ThymeForest_Phantump_Move
 {
 	walk_left * 2
-}
-movement ThymeForest_Phantump_Vanish
-{
-	//12 frames
-	set_invisible
-	delay_2
-	set_visible
-	delay_4
-	set_invisible
-	delay_2
-	set_visible
-	delay_4
-	
-	//12 frames
-	set_invisible
-	delay_2
-	set_visible
-	delay_2
-	set_invisible
-	delay_2
-	set_visible
-	delay_2
-	set_invisible
-	delay_2
-	set_visible
-	delay_2
-	
-	//8 frames
-	set_invisible
-	delay_1
-	set_visible
-	delay_1
-	set_invisible
-	delay_1
-	set_visible
-	delay_1
-	set_invisible
-	delay_1
-	set_visible
-	delay_1
-	set_invisible
-	delay_1
-	set_visible
-	delay_1
-	
-	set_invisible
 }
 movement ThymeForest_Player_Walk_2
 {
@@ -657,11 +611,11 @@ script ThymeForest_HiddenSentret
 	waitmovement
 	
 	playse(SE_BIKE_HOP)
-	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_Phantump_HopInPlace)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_HopUp)
 	waitmovement
 	delay(8)
 	playse(SE_BIKE_HOP)
-	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_Phantump_HopInPlace)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_HopUp)
 	waitmovement
 	
 	delay(16)
@@ -760,10 +714,6 @@ movement ThymeForest_PhantumpPursue_3a
 movement ThymeForest_PhantumpPursue_3b
 {
 	walk_faster_up * 2
-}
-movement ThymeForest_Phantump_HopInPlace
-{
-	jump_in_place_up
 }
 movement ThymeForest_PhantumpPursue_3c
 {
@@ -945,6 +895,7 @@ script ThymeForest_Back_Seed
 	waitbuttonpress
 	closemessage
 	
+	//nothin personnel kid
 	if (var(VAR_PLAYER_X) == 56)
 	{
 		setobjectxy(LOCALID_TF_GRUNT,56,27)
