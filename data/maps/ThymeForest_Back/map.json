@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_THYME_FOREST",
-      "offset": -15,
+      "offset": -14,
       "direction": "down"
     },
     {
@@ -328,6 +328,113 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
       "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "local_id": "LOCALID_TF_RIVAL_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 56,
+      "y": 17,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAREEP)",
+      "x": 6,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThymeForest_Back_SheepBlock",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAREEP)",
+      "x": 9,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ThymeForest_Back_SheepBlock",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
+      "x": 33,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_TF_RIVAL_2",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 33,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_TF_RIVAL_STARTER",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 33,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOTHITA)",
+      "x": 32,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NATU)",
+      "x": 33,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_THYME_GRUNT"
     }
   ],
   "warp_events": [
@@ -468,6 +575,60 @@
       "var": "VAR_INNERTHYME_STATE",
       "var_value": "0x13",
       "script": "ThymeForest_Back_SentretFound"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 20,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
+    },
+    {
+      "type": "trigger",
+      "x": 54,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
+    },
+    {
+      "type": "trigger",
+      "x": 55,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
+    },
+    {
+      "type": "trigger",
+      "x": 56,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_INNERTHYME_STATE",
+      "var_value": "0x15",
+      "script": "ThymeForest_Back_Ambush"
     }
   ],
   "bg_events": [

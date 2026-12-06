@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_THYME_FOREST_BACK",
-      "offset": 15,
+      "offset": 14,
       "direction": "up"
     }
   ],

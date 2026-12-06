@@ -63,7 +63,7 @@
 #define FLAG_THYME_MOM_NPC              0x27 // Thyme mom visibility
 #define FLAG_THYME_TOUR_NPC             0x28 // Thyme tour group visibility
 #define FLAG_ROUTE_2_TERYN              0x29 // Teryn cameo visibility
-#define FLAG_THYME_GRUNT                0x2A // Should be set once gym trial starts
+#define FLAG_THYME_GRUNT                0x2A // [!]
 #define FLAG_THYME_FOREST_TRIAL         0x2B // End of gym trial
 #define FLAG_THYME_GYM_TREE             0x2C // First tree to prevent soft-locking
 #define FLAG_THYME_GYM_TREVENANT        0x2D // Trevenants outside gym
