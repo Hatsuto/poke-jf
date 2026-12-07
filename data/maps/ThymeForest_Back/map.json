@@ -316,7 +316,7 @@
       "flag": "FLAG_THYME_FOREST_SEED"
     },
     {
-      "local_id": "LOCALID_TF_GRUNT",
+      "local_id": "LOCALID_TF_GRUNT_1",
       "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
       "x": 57,
       "y": 28,
@@ -370,6 +370,7 @@
       "flag": "FLAG_THYME_GRUNT"
     },
     {
+      "local_id": "LOCALID_TF_GRUNT_2",
       "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
       "x": 33,
       "y": 26,
@@ -411,6 +412,7 @@
       "flag": "FLAG_THYME_GRUNT"
     },
     {
+      "local_id": "LOCALID_TF_GRUNT_MON_1",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GOTHITA)",
       "x": 32,
       "y": 25,
@@ -424,6 +426,7 @@
       "flag": "FLAG_THYME_GRUNT"
     },
     {
+      "local_id": "LOCALID_TF_GRUNT_MON_2",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(NATU)",
       "x": 33,
       "y": 25,
@@ -435,6 +438,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ThymeForest_Back_BattleCry",
       "flag": "FLAG_THYME_GRUNT"
+    },
+    {
+      "local_id": "LOCALID_TF_PLAYER_MON",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
+      "x": 32,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_SCENE_TEMP"
     }
   ],
   "warp_events": [

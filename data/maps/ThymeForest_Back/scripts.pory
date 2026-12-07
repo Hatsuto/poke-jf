@@ -13,6 +13,12 @@ const SentretPos_Y = 8
 const Liam = 0
 const Olive = 1
 
+const SeedPos_X = 57
+const SeedPos_Y = 24
+
+const RivalPos_X = 33
+const RivalPos_Y = 22
+
 //Known states
 const Event_0 = 0x11 // teryn -> swift
 const Event_1 = 0x12 // swift -> maple
@@ -35,6 +41,8 @@ const VAR_LAST_HINT = VAR_TEMP_2
 const VAR_RIVAL_ID = VAR_TEMP_3
 const VAR_SHEEP = VAR_TEMP_4
 const VAR_SPECIES = VAR_TEMP_5
+const VAR_SPECIES_PLAYERMON = VAR_TEMP_6
+const VAR_SPECIES_PLAYERMON_GFX = VAR_TEMP_7
 
 mapscripts ThymeForest_Back_MapScripts
 {
@@ -901,22 +909,22 @@ script ThymeForest_Back_Seed
 	//move grunt to 3 below player and start dialogue
 	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
 	clearflag(FLAG_SCENE_TEMP)
-	addobject(LOCALID_TF_GRUNT)
+	addobject(LOCALID_TF_GRUNT_1)
 	waitfanfare
 	closemessage
 	
 	//nothin personnel kid
-	if (var(VAR_PLAYER_X) == 56) //Left
+	if (var(VAR_PLAYER_X) == SeedPos_X - 1) //Left
 	{
-		setobjectxy(LOCALID_TF_GRUNT,56,27)
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X - 1,SeedPos_Y + 3)
 	}
-	elif (var(VAR_PLAYER_X) == 58) //Right
+	elif (var(VAR_PLAYER_X) == SeedPos_X + 1) //Right
 	{
-		setobjectxy(LOCALID_TF_GRUNT,58,27)
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X + 1,SeedPos_Y + 3)
 	}
-	elif (var(VAR_PLAYER_Y) == 23) //Above
+	elif (var(VAR_PLAYER_Y) == SeedPos_Y - 1) //Above
 	{
-		setobjectxy(LOCALID_TF_GRUNT,57,27)
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X,SeedPos_Y + 3)
 	}
 	
 	waitfanfare
@@ -940,7 +948,7 @@ script ThymeForest_Back_Seed
 		addobject(LOCALID_TF_RIVAL_1)
 		msgbox("{SPEAKER NAME_LIAM}Hey, {PLAYER}!!")
 	}
-	setobjectxy(LOCALID_TF_GRUNT,99,99)
+	setobjectxy(LOCALID_TF_GRUNT_1,99,99)
 	waitbuttonpress
 	closemessage
 	
@@ -955,15 +963,15 @@ script ThymeForest_Back_Seed
 	applymovement(LOCALID_TF_RIVAL_1, ThymeForest_Back_RivalApproach)
 	waitmovement
 	
-	if (var(VAR_PLAYER_X) == 56) //Left
+	if (var(VAR_PLAYER_X) == SeedPos_X - 1) //Left
 	{
 		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_L)
 	}
-	elif (var(VAR_PLAYER_X) == 58) //Right
+	elif (var(VAR_PLAYER_X) == SeedPos_X + 1) //Right
 	{
 		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_R)
 	}
-	elif (var(VAR_PLAYER_Y) == 23) //Above
+	elif (var(VAR_PLAYER_Y) == SeedPos_Y - 1) //Above
 	{
 		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_U)
 	}
@@ -1158,12 +1166,12 @@ script ThymeForest_Back_Ambush
 	if (flag(FLAG_RIVAL))
 	{
 		call(RivalLink_Gfx_SetOliveAndStarter)
-		msgbox(format("{SPEAKER NAME_OLIVE}\. \. \.\nAnd who might you be?"))
+		msgbox(format("{SPEAKER NAME_OLIVE}\. \. \.\nAnd who might you be?"),MSGBOX_AUTOCLOSE)
 	}
 	else
 	{
 		call(RivalLink_Gfx_SetLiamAndStarter)
-		msgbox(format("{SPEAKER NAME_LIAM}What the\.\nWho the heck are you?"))
+		msgbox(format("{SPEAKER NAME_LIAM}What the\.\nWho the heck are you?"),MSGBOX_AUTOCLOSE)
 	}
 	
 	setvar(VAR_INNERTHYME_STATE, Event_5)
@@ -1220,16 +1228,7 @@ script ThymeForest_Back_Rival
 			release
 			end
 		}
-		call(RivalLink_Get_LiamStarter)
-		switch (var(VAR_RESULT))
-		{
-			case SPECIES_GRASS_STARTER_1:
-				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_GRS)
-			case SPECIES_FIRE_STARTER_1:
-				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_FIR)
-			case SPECIES_WATER_STARTER_1:
-				multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,"\. \. \.",PARTNER_THYMEFOREST_LIAM_WTR)
-		}
+		goto(ThymeForest_Back_MovePlayerToPartner)
 	}
 	else
 	{
@@ -1244,8 +1243,171 @@ script ThymeForest_Back_Rival
 			release
 			end
 		}
+		goto(ThymeForest_Back_MovePlayerToPartner)
 	}
+}
+script(local) ThymeForest_Back_MovePlayerToPartner
+{
+//	clearflag(FLAG_SCENE_TEMP)
+//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
+//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
+//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
+//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
+
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	if (var(VAR_PLAYER_X) == RivalPos_X) // Above
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToBattle_1)
+	}
+	if (var(VAR_PLAYER_X) == RivalPos_X + 1) // Right
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToBattle_2)
+	}
+	else // Left
+	{
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceDown)
+	}
+	waitmovement
+
+//	addobject(LOCALID_TF_PLAYER_MON)
+//	playse(SE_BALL_OPEN)
+//	applymovement(LOCALID_TF_PLAYER_MON, ThymeForest_PlayerMon_Go)
+//	waitmovement
+//	playmoncry(VAR_SPECIES_PLAYERMON,0)
+//	waitmoncry
+	
+	goto_if_eq(VAR_RIVAL_ID,Olive,ThymeForest_Back_BattleGrunt_WithOlive)
+	goto(ThymeForest_Back_BattleGrunt_WithLiam)
+}
+script(local) ThymeForest_Back_BattleGrunt_WithLiam
+{
+	call(RivalLink_Get_LiamStarter)
+	switch (var(VAR_RESULT))
+	{
+		case SPECIES_GRASS_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_GRS)
+		case SPECIES_FIRE_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_FIR)
+		case SPECIES_WATER_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_WTR)
+	}
+
+//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
+//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
+//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
+//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
+
+	goto(ThymeForest_Back_BattleGrunt_Post)
+}
+script(local) ThymeForest_Back_BattleGrunt_WithOlive
+{
+	call(RivalLink_Get_OliveStarter)
+	switch (var(VAR_RESULT))
+	{
+		case SPECIES_GRASS_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_GRS)
+		case SPECIES_FIRE_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_FIR)
+		case SPECIES_WATER_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_WTR)
+	}
+
+//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
+//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
+//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
+//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
+
+	goto(ThymeForest_Back_BattleGrunt_Post)
+}
+script(local) ThymeForest_Back_BattleGrunt_Post
+{
+	msgbox(ThymeForest_Grunt_PostBattle,MSGBOX_AUTOCLOSE)
+	fadescreenswapbuffers(FADE_TO_BLACK)
+	playse(SE_M_TELEPORT)
+	waitse
+	removeobject(LOCALID_TF_GRUNT_2)
+	removeobject(LOCALID_TF_GRUNT_MON_1)
+	removeobject(LOCALID_TF_GRUNT_MON_2)
+	fadescreenswapbuffers(FADE_FROM_BLACK)
+	
+//	applymovement(LOCALID_TF_PLAYER_MON, ThymeForest_Mon_PostBattle)
+	
+	goto_if_eq(VAR_RIVAL_ID,Olive,ThymeForest_Back_Olive_PostBattle)
+	goto(ThymeForest_Back_Liam_PostBattle)
+}
+script(local) ThymeForest_Back_Liam_PostBattle
+{
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_RIVAL_STARTER, ThymeForest_RivalStarter_PostBattle)
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Liam_PostBattle_1)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LIAM}What the\.? They disappeared?"),MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceUp)
+	waitmovement
+	applymovement(LOCALID_TF_RIVAL_STARTER, ThymeForest_Mon_PostBattle)
+	waitmovement
+	removeobject(LOCALID_TF_RIVAL_STARTER)
 	
 	release
 	end
+}
+script(local) ThymeForest_Back_Olive_PostBattle
+{
+}
+text ThymeForest_Grunt_Defeat
+{
+	"\. \. \."
+}
+text ThymeForest_Grunt_PostBattle
+{
+	"\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8}\nSo it's true after all\."
+}
+movement ThymeForest_PlayerToBattle_1
+{
+	walk_left
+	walk_down
+}
+movement ThymeForest_PlayerToBattle_2
+{
+	walk_up
+	walk_left * 2
+	walk_down
+}
+movement ThymeForest_PlayerMon_Go
+{
+	set_visible
+	exit_pokeball
+}
+movement ThymeForest_RivalStarter_PostBattle
+{
+	delay_16 * 2
+	face_left
+	delay_8
+	face_right
+	delay_8
+	face_left
+	delay_8
+	face_right
+}
+movement ThymeForest_Mon_PostBattle
+{
+	face_down
+	delay_16
+	enter_pokeball
+}
+movement ThymeForest_Liam_PostBattle_1
+{
+	emote_exclamation_mark
+	delay_8
+	walk_fast_right
+	walk_fast_down * 2
+	walk_fast_left
+	face_down
+	delay_16
+	face_left
+	delay_16
+	face_right
+	delay_16
 }
