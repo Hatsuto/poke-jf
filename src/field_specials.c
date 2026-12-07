@@ -1641,6 +1641,12 @@ enum Species ScriptGetPartyMonSpecies(void)
     return GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES_OR_EGG, NULL);
 }
 
+enum Species ScriptGetLeadMonSpecies(void)
+{
+    VarSet(gSpecialVar_0x8004,GetLeadMonIndex());
+    return ScriptGetPartyMonSpecies();
+}
+
 // Removed for Emerald
 void TryInitBattleTowerAwardManObjectEvent(void)
 {
