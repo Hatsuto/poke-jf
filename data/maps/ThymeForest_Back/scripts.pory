@@ -17,7 +17,7 @@ const SeedPos_X = 57
 const SeedPos_Y = 24
 
 const RivalPos_X = 33
-const RivalPos_Y = 22
+const RivalPos_Y = 23 //22 if mon in space
 
 //Known states
 const Event_0 = 0x11 // teryn -> swift
@@ -1196,7 +1196,17 @@ script ThymeForest_Back_Rival
 	
 	if (!flag(FLAG_RIVAL_TALKED))
 	{
-		if (var(VAR_RIVAL_ID) == Liam)
+		if (flag(FLAG_RIVAL))
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
+				"I heard them quietly saying your name\.{PAUSE 8} Like they were trying to memorize it.\p"
+				"When I tried to walk past, they sent these two out, and they're quite protective."),
+				MSGBOX_AUTOCLOSE)
+			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
+			waitmovement
+			msgbox(format("{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and won't take 'no' for an answer."))
+		}
+		else
 		{
 			msgbox(format("{SPEAKER NAME_LIAM}Hey {PLAYER}, you know this person?\p"
 				"They were muttering your name\.{PAUSE 8} \.{PAUSE 8}\nIt's really freaking me out.\p"
@@ -1206,18 +1216,24 @@ script ThymeForest_Back_Rival
 			waitmovement
 			msgbox(format("{SPEAKER NAME_LIAM}Don't know what they're about, but I think they wanna battle."))
 		}
-		else
-		{
-			msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
-				"I heard them quietly saying your name\.{PAUSE 8} \.{PAUSE 8}\nQuite a lot.\p"
-				"When I tried to walk past, they sent these two out, and they're quite protective."),
-				MSGBOX_AUTOCLOSE)
-			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
-			waitmovement
-			msgbox(format("{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and won't take 'no' for an answer."))
-		}
 	}
-	if (var(VAR_RIVAL_ID) == Liam)
+	if (flag(FLAG_RIVAL))
+	{
+		msgbox("{SPEAKER NAME_OLIVE}Are you ready?")
+		dynmultichoice(22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE,
+			"YES",
+			"NOT YES")
+		if(var(VAR_RESULT) == 1)
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}Hehe\. Well, don't keep me waiting for too long, okay?"), MSGBOX_AUTOCLOSE)
+			setflag(FLAG_RIVAL_TALKED)
+			release
+			end
+		}
+		closemessage
+		goto(ThymeForest_Back_MovePlayerToPartner)
+	}
+	else
 	{
 		msgbox("{SPEAKER NAME_LIAM}You in?", MSGBOX_YESNO)
 		if(!var(VAR_RESULT))
@@ -1228,32 +1244,13 @@ script ThymeForest_Back_Rival
 			release
 			end
 		}
-		goto(ThymeForest_Back_MovePlayerToPartner)
-	}
-	else
-	{
-		msgbox("{SPEAKER NAME_OLIVE}Are you ready?")
-		dynmultichoice(22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE,
-			"YES",
-			"NOT YES")
-		if(!var(VAR_RESULT))
-		{
-			msgbox(format("{SPEAKER NAME_OLIVE}Hehe\. Well, don't keep me waiting for too long, okay?"), MSGBOX_AUTOCLOSE)
-			setflag(FLAG_RIVAL_TALKED)
-			release
-			end
-		}
+		closemessage
 		goto(ThymeForest_Back_MovePlayerToPartner)
 	}
 }
+
 script(local) ThymeForest_Back_MovePlayerToPartner
 {
-//	clearflag(FLAG_SCENE_TEMP)
-//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
-//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
-//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
-//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
-
 	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
 	if (var(VAR_PLAYER_X) == RivalPos_X) // Above
 	{
@@ -1263,20 +1260,13 @@ script(local) ThymeForest_Back_MovePlayerToPartner
 	{
 		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToBattle_2)
 	}
-	else // Left
-	{
-		applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceDown)
-	}
 	waitmovement
-
-//	addobject(LOCALID_TF_PLAYER_MON)
-//	playse(SE_BALL_OPEN)
-//	applymovement(LOCALID_TF_PLAYER_MON, ThymeForest_PlayerMon_Go)
-//	waitmovement
-//	playmoncry(VAR_SPECIES_PLAYERMON,0)
-//	waitmoncry
 	
-	goto_if_eq(VAR_RIVAL_ID,Olive,ThymeForest_Back_BattleGrunt_WithOlive)
+	applymovement(LOCALID_PLAYER, ThymeForest_PlayerRival_Go)
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_PlayerRival_Go)
+	waitmovement
+	
+	goto_if_set(FLAG_RIVAL,ThymeForest_Back_BattleGrunt_WithOlive)
 	goto(ThymeForest_Back_BattleGrunt_WithLiam)
 }
 script(local) ThymeForest_Back_BattleGrunt_WithLiam
@@ -1291,11 +1281,6 @@ script(local) ThymeForest_Back_BattleGrunt_WithLiam
 		case SPECIES_WATER_STARTER_1:
 			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_WTR)
 	}
-
-//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
-//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
-//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
-//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
 
 	goto(ThymeForest_Back_BattleGrunt_Post)
 }
@@ -1312,11 +1297,7 @@ script(local) ThymeForest_Back_BattleGrunt_WithOlive
 			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_WTR)
 	}
 
-//	specialvar(VAR_SPECIES_PLAYERMON, ScriptGetLeadMonSpecies)
-//	copyvar(VAR_SPECIES_PLAYERMON_GFX, VAR_SPECIES_PLAYERMON)
-//	addvar(VAR_SPECIES_PLAYERMON_GFX, OBJ_EVENT_MON)
-//	copyvar(VAR_OBJ_GFX_ID_2, VAR_SPECIES_PLAYERMON_GFX)
-
+	setvar(VAR_INNERTHYME_STATE, Event_Clear)
 	goto(ThymeForest_Back_BattleGrunt_Post)
 }
 script(local) ThymeForest_Back_BattleGrunt_Post
@@ -1330,31 +1311,65 @@ script(local) ThymeForest_Back_BattleGrunt_Post
 	removeobject(LOCALID_TF_GRUNT_MON_2)
 	fadescreenswapbuffers(FADE_FROM_BLACK)
 	
-//	applymovement(LOCALID_TF_PLAYER_MON, ThymeForest_Mon_PostBattle)
-	
-	goto_if_eq(VAR_RIVAL_ID,Olive,ThymeForest_Back_Olive_PostBattle)
+	goto_if_set(FLAG_RIVAL,ThymeForest_Back_Olive_PostBattle)
 	goto(ThymeForest_Back_Liam_PostBattle)
 }
 script(local) ThymeForest_Back_Liam_PostBattle
 {
 	playse(SE_PIN)
-	applymovement(LOCALID_TF_RIVAL_STARTER, ThymeForest_RivalStarter_PostBattle)
 	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Liam_PostBattle_1)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	waitmovement
 	
 	msgbox(format("{SPEAKER NAME_LIAM}What the\.? They disappeared?"),MSGBOX_AUTOCLOSE)
 	
-	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceUp)
+	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceLeft)
 	waitmovement
-	applymovement(LOCALID_TF_RIVAL_STARTER, ThymeForest_Mon_PostBattle)
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceRight)
 	waitmovement
-	removeobject(LOCALID_TF_RIVAL_STARTER)
 	
-	release
-	end
+	msgbox(format("{SPEAKER NAME_LIAM}Hmph. Must've been scared off by how strong we were, huh?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LIAM}With a warmup like that, the first gym of the region should be a cakewalk!\p"
+		"Come on, let's go already!"), MSGBOX_AUTOCLOSE)
+	
+	goto(ThymeForest_Back_EventEnd)
 }
 script(local) ThymeForest_Back_Olive_PostBattle
 {
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Olive_PostBattle_1)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_OLIVE}\.I think they're gone?\p"
+		"How strange\. leaving just like that, after trying so hard to stop us.\p"
+		"Maybe\. they already got what they wanted?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_OLIVE}I'll go let Liam know he missed out!\p"
+		"Whenever you're ready, let's meet at the Thyme Gym, okay?")
+		,MSGBOX_AUTOCLOSE)
+	
+	goto(ThymeForest_Back_EventEnd)
+}
+script(local) ThymeForest_Back_EventEnd
+{
+	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_FaceDown)
+	delay(32)
+	
+	playse(SE_EXIT)
+	removeobject(LOCALID_TF_RIVAL_2)
+	waitmovement
+	
+	release
+	end
 }
 text ThymeForest_Grunt_Defeat
 {
@@ -1362,7 +1377,7 @@ text ThymeForest_Grunt_Defeat
 }
 text ThymeForest_Grunt_PostBattle
 {
-	"\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8}\nSo it's true after all\."
+	"\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8}\nSo it's true\.{PAUSE 8} I must tell them\."
 }
 movement ThymeForest_PlayerToBattle_1
 {
@@ -1375,39 +1390,41 @@ movement ThymeForest_PlayerToBattle_2
 	walk_left * 2
 	walk_down
 }
-movement ThymeForest_PlayerMon_Go
+movement ThymeForest_PlayerRival_Go
 {
-	set_visible
-	exit_pokeball
-}
-movement ThymeForest_RivalStarter_PostBattle
-{
-	delay_16 * 2
-	face_left
-	delay_8
-	face_right
-	delay_8
-	face_left
-	delay_8
-	face_right
-}
-movement ThymeForest_Mon_PostBattle
-{
-	face_down
+	walk_in_place_down
 	delay_16
-	enter_pokeball
+	walk_down
 }
 movement ThymeForest_Liam_PostBattle_1
 {
 	emote_exclamation_mark
 	delay_8
 	walk_fast_right
-	walk_fast_down * 2
-	walk_fast_left
+	face_up
+	delay_16
 	face_down
+	delay_16
+	walk_fast_up
+	face_right
 	delay_16
 	face_left
 	delay_16
-	face_right
+	walk_left
+	walk_down
+}
+movement ThymeForest_Rival_PostBattle_2
+{
+	walk_down * 2
+	walk_in_place_up
+}
+movement ThymeForest_Olive_PostBattle_1
+{
+	delay_16 * 2
+	walk_in_place_right
+	delay_16 * 2
+	walk_in_place_up
+	delay_16 * 2
+	walk_in_place_left
 	delay_16
 }

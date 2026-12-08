@@ -2005,23 +2005,21 @@ ThymeForest_Back_Rival::
 	goto_if_unset FLAG_TEMP_6, ThymeForest_Back_Rival_2
 ThymeForest_Back_Rival_1:
 # 1220 "data/maps/ThymeForest_Back/scripts.pory"
-	compare VAR_TEMP_3, 0
-	goto_if_eq ThymeForest_Back_Rival_4
-# 1235 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_Back_Rival_Text_6
-# 1236 "data/maps/ThymeForest_Back/scripts.pory"
-	dynmultichoice 22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, ThymeForest_Back_Rival_Text_7, ThymeForest_Back_Rival_Text_8
+	goto_if_set FLAG_TEMP_5, ThymeForest_Back_Rival_4
+# 1238 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Back_Rival_Text_8, MSGBOX_YESNO
 # 1239 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ThymeForest_Back_Rival_14
-# 1246 "data/maps/ThymeForest_Back/scripts.pory"
+# 1247 "data/maps/ThymeForest_Back/scripts.pory"
+	closemessage
+# 1248 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_MovePlayerToPartner
 	return
 
 ThymeForest_Back_Rival_2:
 # 1199 "data/maps/ThymeForest_Back/scripts.pory"
-	compare VAR_TEMP_3, 0
-	goto_if_eq ThymeForest_Back_Rival_7
+	goto_if_set FLAG_TEMP_5, ThymeForest_Back_Rival_7
 # 1211 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Back_Rival_Text_2, MSGBOX_AUTOCLOSE
 # 1215 "data/maps/ThymeForest_Back/scripts.pory"
@@ -2034,11 +2032,15 @@ ThymeForest_Back_Rival_2:
 
 ThymeForest_Back_Rival_4:
 # 1222 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_Back_Rival_Text_4, MSGBOX_YESNO
+	msgbox ThymeForest_Back_Rival_Text_4
 # 1223 "data/maps/ThymeForest_Back/scripts.pory"
-	compare VAR_RESULT, 0
+	dynmultichoice 22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, ThymeForest_Back_Rival_Text_5, ThymeForest_Back_Rival_Text_6
+# 1226 "data/maps/ThymeForest_Back/scripts.pory"
+	compare VAR_RESULT, 1
 	goto_if_eq ThymeForest_Back_Rival_11
-# 1231 "data/maps/ThymeForest_Back/scripts.pory"
+# 1233 "data/maps/ThymeForest_Back/scripts.pory"
+	closemessage
+# 1234 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_MovePlayerToPartner
 	return
 
@@ -2054,259 +2056,313 @@ ThymeForest_Back_Rival_7:
 	goto ThymeForest_Back_Rival_1
 
 ThymeForest_Back_Rival_11:
-# 1225 "data/maps/ThymeForest_Back/scripts.pory"
-	msgbox ThymeForest_Back_Rival_Text_5, MSGBOX_AUTOCLOSE
-# 1227 "data/maps/ThymeForest_Back/scripts.pory"
-	setflag FLAG_TEMP_6
 # 1228 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Back_Rival_Text_7, MSGBOX_AUTOCLOSE
+# 1229 "data/maps/ThymeForest_Back/scripts.pory"
+	setflag FLAG_TEMP_6
+# 1230 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 ThymeForest_Back_Rival_14:
 # 1241 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Back_Rival_Text_9, MSGBOX_AUTOCLOSE
-# 1242 "data/maps/ThymeForest_Back/scripts.pory"
-	setflag FLAG_TEMP_6
 # 1243 "data/maps/ThymeForest_Back/scripts.pory"
+	setflag FLAG_TEMP_6
+# 1244 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 
 ThymeForest_Back_MovePlayerToPartner:
-# 1257 "data/maps/ThymeForest_Back/scripts.pory"
+# 1254 "data/maps/ThymeForest_Back/scripts.pory"
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-# 1258 "data/maps/ThymeForest_Back/scripts.pory"
+# 1255 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 33
 	goto_if_eq ThymeForest_Back_MovePlayerToPartner_2
 ThymeForest_Back_MovePlayerToPartner_1:
-# 1262 "data/maps/ThymeForest_Back/scripts.pory"
+# 1259 "data/maps/ThymeForest_Back/scripts.pory"
 	compare VAR_TEMP_0, 33 + 1
 	goto_if_eq ThymeForest_Back_MovePlayerToPartner_5
-# 1268 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
 ThymeForest_Back_MovePlayerToPartner_4:
-# 1270 "data/maps/ThymeForest_Back/scripts.pory"
+# 1263 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
-# 1279 "data/maps/ThymeForest_Back/scripts.pory"
-	goto_if_eq VAR_TEMP_3, 1, ThymeForest_Back_BattleGrunt_WithOlive
-# 1280 "data/maps/ThymeForest_Back/scripts.pory"
+# 1265 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, ThymeForest_PlayerRival_Go
+# 1266 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, ThymeForest_PlayerRival_Go
+# 1267 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1269 "data/maps/ThymeForest_Back/scripts.pory"
+	goto_if_set FLAG_TEMP_5, ThymeForest_Back_BattleGrunt_WithOlive
+# 1270 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_BattleGrunt_WithLiam
 	return
 
 ThymeForest_Back_MovePlayerToPartner_2:
-# 1260 "data/maps/ThymeForest_Back/scripts.pory"
+# 1257 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_PLAYER, ThymeForest_PlayerToBattle_1
 	goto ThymeForest_Back_MovePlayerToPartner_1
 
 ThymeForest_Back_MovePlayerToPartner_5:
-# 1264 "data/maps/ThymeForest_Back/scripts.pory"
+# 1261 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_PLAYER, ThymeForest_PlayerToBattle_2
 	goto ThymeForest_Back_MovePlayerToPartner_4
 
 
 ThymeForest_Back_BattleGrunt_WithLiam:
-# 1284 "data/maps/ThymeForest_Back/scripts.pory"
+# 1274 "data/maps/ThymeForest_Back/scripts.pory"
 	call RivalLink_Get_LiamStarter
-# 1285 "data/maps/ThymeForest_Back/scripts.pory"
+# 1275 "data/maps/ThymeForest_Back/scripts.pory"
 	switch VAR_RESULT
-# 1287 "data/maps/ThymeForest_Back/scripts.pory"
+# 1277 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_GRASS_STARTER_1, ThymeForest_Back_BattleGrunt_WithLiam_3
-# 1289 "data/maps/ThymeForest_Back/scripts.pory"
+# 1279 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_FIRE_STARTER_1, ThymeForest_Back_BattleGrunt_WithLiam_4
-# 1291 "data/maps/ThymeForest_Back/scripts.pory"
+# 1281 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_WATER_STARTER_1, ThymeForest_Back_BattleGrunt_WithLiam_5
 ThymeForest_Back_BattleGrunt_WithLiam_1:
-# 1300 "data/maps/ThymeForest_Back/scripts.pory"
+# 1285 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_BattleGrunt_Post
 	return
 
 ThymeForest_Back_BattleGrunt_WithLiam_3:
-# 1288 "data/maps/ThymeForest_Back/scripts.pory"
+# 1278 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_LIAM_GRS
 	goto ThymeForest_Back_BattleGrunt_WithLiam_1
 
 ThymeForest_Back_BattleGrunt_WithLiam_4:
-# 1290 "data/maps/ThymeForest_Back/scripts.pory"
+# 1280 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_LIAM_FIR
 	goto ThymeForest_Back_BattleGrunt_WithLiam_1
 
 ThymeForest_Back_BattleGrunt_WithLiam_5:
-# 1292 "data/maps/ThymeForest_Back/scripts.pory"
+# 1282 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_LIAM_WTR
 	goto ThymeForest_Back_BattleGrunt_WithLiam_1
 
 
 ThymeForest_Back_BattleGrunt_WithOlive:
-# 1304 "data/maps/ThymeForest_Back/scripts.pory"
+# 1289 "data/maps/ThymeForest_Back/scripts.pory"
 	call RivalLink_Get_OliveStarter
-# 1305 "data/maps/ThymeForest_Back/scripts.pory"
+# 1290 "data/maps/ThymeForest_Back/scripts.pory"
 	switch VAR_RESULT
-# 1307 "data/maps/ThymeForest_Back/scripts.pory"
+# 1292 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_GRASS_STARTER_1, ThymeForest_Back_BattleGrunt_WithOlive_3
-# 1309 "data/maps/ThymeForest_Back/scripts.pory"
+# 1294 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_FIRE_STARTER_1, ThymeForest_Back_BattleGrunt_WithOlive_4
-# 1311 "data/maps/ThymeForest_Back/scripts.pory"
+# 1296 "data/maps/ThymeForest_Back/scripts.pory"
 	case SPECIES_WATER_STARTER_1, ThymeForest_Back_BattleGrunt_WithOlive_5
 ThymeForest_Back_BattleGrunt_WithOlive_1:
-# 1320 "data/maps/ThymeForest_Back/scripts.pory"
+# 1300 "data/maps/ThymeForest_Back/scripts.pory"
+	setvar VAR_INNERTHYME_STATE, 0x20
+# 1301 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_BattleGrunt_Post
 	return
 
 ThymeForest_Back_BattleGrunt_WithOlive_3:
-# 1308 "data/maps/ThymeForest_Back/scripts.pory"
+# 1293 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_OLIVE_GRS
 	goto ThymeForest_Back_BattleGrunt_WithOlive_1
 
 ThymeForest_Back_BattleGrunt_WithOlive_4:
-# 1310 "data/maps/ThymeForest_Back/scripts.pory"
+# 1295 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_OLIVE_FIR
 	goto ThymeForest_Back_BattleGrunt_WithOlive_1
 
 ThymeForest_Back_BattleGrunt_WithOlive_5:
-# 1312 "data/maps/ThymeForest_Back/scripts.pory"
+# 1297 "data/maps/ThymeForest_Back/scripts.pory"
 	multi_fixed_2_vs_1 TRAINER_THYMEFOREST_GRUNT, ThymeForest_Grunt_Defeat, PARTNER_THYMEFOREST_OLIVE_WTR
 	goto ThymeForest_Back_BattleGrunt_WithOlive_1
 
 
 ThymeForest_Back_BattleGrunt_Post:
-# 1324 "data/maps/ThymeForest_Back/scripts.pory"
+# 1305 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Grunt_PostBattle, MSGBOX_AUTOCLOSE
-# 1325 "data/maps/ThymeForest_Back/scripts.pory"
+# 1306 "data/maps/ThymeForest_Back/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
-# 1326 "data/maps/ThymeForest_Back/scripts.pory"
+# 1307 "data/maps/ThymeForest_Back/scripts.pory"
 	playse SE_M_TELEPORT
-# 1327 "data/maps/ThymeForest_Back/scripts.pory"
+# 1308 "data/maps/ThymeForest_Back/scripts.pory"
 	waitse
-# 1328 "data/maps/ThymeForest_Back/scripts.pory"
+# 1309 "data/maps/ThymeForest_Back/scripts.pory"
 	removeobject LOCALID_TF_GRUNT_2
-# 1329 "data/maps/ThymeForest_Back/scripts.pory"
+# 1310 "data/maps/ThymeForest_Back/scripts.pory"
 	removeobject LOCALID_TF_GRUNT_MON_1
-# 1330 "data/maps/ThymeForest_Back/scripts.pory"
+# 1311 "data/maps/ThymeForest_Back/scripts.pory"
 	removeobject LOCALID_TF_GRUNT_MON_2
-# 1331 "data/maps/ThymeForest_Back/scripts.pory"
+# 1312 "data/maps/ThymeForest_Back/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 1335 "data/maps/ThymeForest_Back/scripts.pory"
-	goto_if_eq VAR_TEMP_3, 1, ThymeForest_Back_Olive_PostBattle
-# 1336 "data/maps/ThymeForest_Back/scripts.pory"
+# 1314 "data/maps/ThymeForest_Back/scripts.pory"
+	goto_if_set FLAG_TEMP_5, ThymeForest_Back_Olive_PostBattle
+# 1315 "data/maps/ThymeForest_Back/scripts.pory"
 	goto ThymeForest_Back_Liam_PostBattle
 	return
 
 
 ThymeForest_Back_Liam_PostBattle:
-# 1340 "data/maps/ThymeForest_Back/scripts.pory"
+# 1319 "data/maps/ThymeForest_Back/scripts.pory"
 	playse SE_PIN
-# 1341 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_RIVAL_STARTER, ThymeForest_RivalStarter_PostBattle
-# 1342 "data/maps/ThymeForest_Back/scripts.pory"
+# 1320 "data/maps/ThymeForest_Back/scripts.pory"
 	applymovement LOCALID_TF_RIVAL_2, ThymeForest_Liam_PostBattle_1
-# 1343 "data/maps/ThymeForest_Back/scripts.pory"
+# 1321 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
-# 1345 "data/maps/ThymeForest_Back/scripts.pory"
+# 1322 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+# 1323 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1325 "data/maps/ThymeForest_Back/scripts.pory"
 	msgbox ThymeForest_Back_Liam_PostBattle_Text_0, MSGBOX_AUTOCLOSE
+# 1327 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceLeft
+# 1328 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1329 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceRight
+# 1330 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1332 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Back_Liam_PostBattle_Text_1, MSGBOX_AUTOCLOSE
+# 1334 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2
+# 1335 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1337 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Back_Liam_PostBattle_Text_2, MSGBOX_AUTOCLOSE
+# 1340 "data/maps/ThymeForest_Back/scripts.pory"
+	goto ThymeForest_Back_EventEnd
+	return
+
+
+ThymeForest_Back_Olive_PostBattle:
+# 1344 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, ThymeForest_Olive_PostBattle_1
+# 1345 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1346 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceRight
 # 1347 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceUp
-# 1348 "data/maps/ThymeForest_Back/scripts.pory"
 	waitmovement
 # 1349 "data/maps/ThymeForest_Back/scripts.pory"
-	applymovement LOCALID_TF_RIVAL_STARTER, ThymeForest_Mon_PostBattle
-# 1350 "data/maps/ThymeForest_Back/scripts.pory"
-	waitmovement
-# 1351 "data/maps/ThymeForest_Back/scripts.pory"
-	removeobject LOCALID_TF_RIVAL_STARTER
+	msgbox ThymeForest_Back_Olive_PostBattle_Text_0, MSGBOX_AUTOCLOSE
 # 1353 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2
+# 1355 "data/maps/ThymeForest_Back/scripts.pory"
+	msgbox ThymeForest_Back_Olive_PostBattle_Text_1, MSGBOX_AUTOCLOSE
+# 1359 "data/maps/ThymeForest_Back/scripts.pory"
+	goto ThymeForest_Back_EventEnd
+	return
+
+
+ThymeForest_Back_EventEnd:
+# 1363 "data/maps/ThymeForest_Back/scripts.pory"
+	applymovement LOCALID_TF_RIVAL_2, Common_Movement_FaceDown
+# 1364 "data/maps/ThymeForest_Back/scripts.pory"
+	delay 32
+# 1366 "data/maps/ThymeForest_Back/scripts.pory"
+	playse SE_EXIT
+# 1367 "data/maps/ThymeForest_Back/scripts.pory"
+	removeobject LOCALID_TF_RIVAL_2
+# 1368 "data/maps/ThymeForest_Back/scripts.pory"
+	waitmovement
+# 1370 "data/maps/ThymeForest_Back/scripts.pory"
 	release
 	end
 
 
-ThymeForest_Back_Olive_PostBattle:
-	return
-
-
-# 1367 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_PlayerToBattle_1:
-# 1369 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 1370 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_down
-	step_end
-
-# 1372 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_PlayerToBattle_2:
-# 1374 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_up
-# 1375 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 1375 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_left
-# 1376 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_down
-	step_end
-
-# 1378 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_PlayerMon_Go:
-# 1380 "data/maps/ThymeForest_Back/scripts.pory"
-	set_visible
 # 1381 "data/maps/ThymeForest_Back/scripts.pory"
-	exit_pokeball
-	step_end
-
+ThymeForest_PlayerToBattle_1:
 # 1383 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_RivalStarter_PostBattle:
-# 1385 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_16
-# 1385 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_16
+	walk_left
+# 1384 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_down
+	step_end
+
 # 1386 "data/maps/ThymeForest_Back/scripts.pory"
-	face_left
-# 1387 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_8
+ThymeForest_PlayerToBattle_2:
 # 1388 "data/maps/ThymeForest_Back/scripts.pory"
-	face_right
+	walk_up
 # 1389 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_8
+	walk_left
+# 1389 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
 # 1390 "data/maps/ThymeForest_Back/scripts.pory"
-	face_left
-# 1391 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_8
+	walk_down
+	step_end
+
 # 1392 "data/maps/ThymeForest_Back/scripts.pory"
-	face_right
-	step_end
-
+ThymeForest_PlayerRival_Go:
 # 1394 "data/maps/ThymeForest_Back/scripts.pory"
-ThymeForest_Mon_PostBattle:
-# 1396 "data/maps/ThymeForest_Back/scripts.pory"
-	face_down
-# 1397 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_in_place_down
+# 1395 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_16
-# 1398 "data/maps/ThymeForest_Back/scripts.pory"
-	enter_pokeball
+# 1396 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_down
 	step_end
 
-# 1400 "data/maps/ThymeForest_Back/scripts.pory"
+# 1398 "data/maps/ThymeForest_Back/scripts.pory"
 ThymeForest_Liam_PostBattle_1:
-# 1402 "data/maps/ThymeForest_Back/scripts.pory"
+# 1400 "data/maps/ThymeForest_Back/scripts.pory"
 	emote_exclamation_mark
-# 1403 "data/maps/ThymeForest_Back/scripts.pory"
+# 1401 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_8
-# 1404 "data/maps/ThymeForest_Back/scripts.pory"
+# 1402 "data/maps/ThymeForest_Back/scripts.pory"
 	walk_fast_right
+# 1403 "data/maps/ThymeForest_Back/scripts.pory"
+	face_up
+# 1404 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
 # 1405 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_down
-# 1405 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_down
-# 1406 "data/maps/ThymeForest_Back/scripts.pory"
-	walk_fast_left
-# 1407 "data/maps/ThymeForest_Back/scripts.pory"
 	face_down
+# 1406 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1407 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_fast_up
 # 1408 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_16
-# 1409 "data/maps/ThymeForest_Back/scripts.pory"
-	face_left
-# 1410 "data/maps/ThymeForest_Back/scripts.pory"
-	delay_16
-# 1411 "data/maps/ThymeForest_Back/scripts.pory"
 	face_right
+# 1409 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1410 "data/maps/ThymeForest_Back/scripts.pory"
+	face_left
+# 1411 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
 # 1412 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_left
+# 1413 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_down
+	step_end
+
+# 1415 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Rival_PostBattle_2:
+# 1417 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_down
+# 1417 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_down
+# 1418 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_in_place_up
+	step_end
+
+# 1420 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Olive_PostBattle_1:
+# 1422 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1422 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1423 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_in_place_right
+# 1424 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1424 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1425 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_in_place_up
+# 1426 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1426 "data/maps/ThymeForest_Back/scripts.pory"
+	delay_16
+# 1427 "data/maps/ThymeForest_Back/scripts.pory"
+	walk_in_place_left
+# 1428 "data/maps/ThymeForest_Back/scripts.pory"
 	delay_16
 	step_end
 
@@ -2671,66 +2727,90 @@ ThymeForest_Back_Ambush_Text_1:
 
 ThymeForest_Back_Rival_Text_0:
 # 1201 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
+	.string "I heard them quietly saying your\n"
+	.string "name…{PAUSE 8}Quite a lot.\p"
+	.string "When I tried to walk past, they sent\n"
+	.string "these two out, and they're quite\l"
+	.string "protective.$"
+
+ThymeForest_Back_Rival_Text_1:
+# 1207 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and\n"
+	.string "won't take 'no' for an answer.$"
+
+ThymeForest_Back_Rival_Text_2:
+# 1211 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_LIAM}Hey {PLAYER}, you know this person?\p"
 	.string "They were muttering your name…{PAUSE 8} …{PAUSE 8}\n"
 	.string "It's really freaking me out.\p"
 	.string "But when I tried to walk past, they sent\n"
 	.string "out these Pokémon!$"
 
-ThymeForest_Back_Rival_Text_1:
-# 1207 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Back_Rival_Text_3:
+# 1217 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_LIAM}Don't know what they're about, but I\n"
 	.string "think they wanna battle.$"
 
-ThymeForest_Back_Rival_Text_2:
-# 1211 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
-	.string "I heard them quietly saying your name…{PAUSE 8}\n"
-	.string "…{PAUSE 8}\n"
-	.string "Quite a lot.\p"
-	.string "When I tried to walk past, they sent\n"
-	.string "these two out, and they're quite\l"
-	.string "protective.$"
-
-ThymeForest_Back_Rival_Text_3:
-# 1217 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and\n"
-	.string "won't take 'no' for an answer.$"
-
 ThymeForest_Back_Rival_Text_4:
 # 1222 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_LIAM}You in?$"
-
-ThymeForest_Back_Rival_Text_5:
-# 1225 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{SPEAKER NAME_LIAM}No…? Waddya mean no??\p"
-	.string "Come on… don't leave me hanging here!$"
-
-ThymeForest_Back_Rival_Text_6:
-# 1235 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_OLIVE}Are you ready?$"
 
-ThymeForest_Back_Rival_Text_7:
-# 1237 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Back_Rival_Text_5:
+# 1224 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "YES$"
 
-ThymeForest_Back_Rival_Text_8:
-# 1238 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Back_Rival_Text_6:
+# 1225 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "NOT YES$"
 
-ThymeForest_Back_Rival_Text_9:
-# 1241 "data/maps/ThymeForest_Back/scripts.pory"
+ThymeForest_Back_Rival_Text_7:
+# 1228 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_OLIVE}Hehe… Well, don't keep me waiting for\n"
 	.string "too long, okay?$"
 
+ThymeForest_Back_Rival_Text_8:
+# 1238 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_LIAM}You in?$"
+
+ThymeForest_Back_Rival_Text_9:
+# 1241 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_LIAM}No…? Waddya mean no??\p"
+	.string "Come on… don't leave me hanging here!$"
+
 ThymeForest_Back_Liam_PostBattle_Text_0:
-# 1345 "data/maps/ThymeForest_Back/scripts.pory"
+# 1325 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "{SPEAKER NAME_LIAM}What the…? They disappeared?$"
 
+ThymeForest_Back_Liam_PostBattle_Text_1:
+# 1332 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_LIAM}Hmph. Must've been scared off by how\n"
+	.string "strong we were, huh?$"
+
+ThymeForest_Back_Liam_PostBattle_Text_2:
+# 1337 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_LIAM}With a warmup like that, the first gym\n"
+	.string "of the region should be a cakewalk!\p"
+	.string "Come on, let's go already!$"
+
+ThymeForest_Back_Olive_PostBattle_Text_0:
+# 1349 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_OLIVE}…I think they're gone?\p"
+	.string "How strange… leaving just like that,\n"
+	.string "after trying so hard to stop us.\p"
+	.string "Maybe… they already got what they\n"
+	.string "wanted?$"
+
+ThymeForest_Back_Olive_PostBattle_Text_1:
+# 1355 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "{SPEAKER NAME_OLIVE}I'll go let Liam know he missed out!\p"
+	.string "Whenever you're ready, let's meet at the\n"
+	.string "Thyme Gym, okay?$"
+
 ThymeForest_Grunt_Defeat::
-# 1359 "data/maps/ThymeForest_Back/scripts.pory"
+# 1373 "data/maps/ThymeForest_Back/scripts.pory"
 	.string "… … …$"
 
 ThymeForest_Grunt_PostBattle::
-# 1363 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "…{PAUSE 8} {PLAYER}{PAUSE 8}…{PAUSE 8} {PLAYER}{PAUSE 8}…{PAUSE 8}\nSo it's true after all…$"
+# 1377 "data/maps/ThymeForest_Back/scripts.pory"
+	.string "…{PAUSE 8} {PLAYER}{PAUSE 8}…{PAUSE 8} {PLAYER}{PAUSE 8}…{PAUSE 8}\nSo it's true…{PAUSE 8} I must tell them…$"
