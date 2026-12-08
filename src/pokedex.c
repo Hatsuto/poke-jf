@@ -4538,7 +4538,8 @@ u32 GetRegionalPokedexCount(u8 caseID)
 {
     if (IS_FRLG)
         return GetKantoPokedexCount(caseID);
-    return GetHoennPokedexCount(caseID);
+//    return GetHoennPokedexCount(caseID);
+    return GetSekienPokedexCount(caseID);
 }
 
 u16 GetHoennPokedexCount(u8 caseID)
@@ -4583,11 +4584,33 @@ u16 GetKantoPokedexCount(u8 caseID)
     return count;
 }
 
+u16 GetSekienPokedexCount(u8 caseID)
+{
+    u16 count = 0;
+
+    for (enum SekienDexOrder i = 0; i < SEKIEN_DEX_COUNT - 1; i++)
+    {
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN:
+            if (GetSetPokedexFlag(SekienToNationalOrder(i + 1), FLAG_GET_SEEN))
+                count++;
+            break;
+        case FLAG_GET_CAUGHT:
+            if (GetSetPokedexFlag(SekienToNationalOrder(i + 1), FLAG_GET_CAUGHT))
+                count++;
+            break;
+        }
+    }
+    return count;
+}
+
 bool16 HasAllRegionalMons(void)
 {
     if (IS_FRLG)
         return HasAllKantoMons();
-    return HasAllHoennMons();
+//    return HasAllHoennMons();
+    return HasAllSekienMons();
 }
 
 bool16 HasAllHoennMons(void)
@@ -4607,6 +4630,17 @@ bool16 HasAllKantoMons(void)
     for (enum KantoDexOrder i = 0; i < KANTO_DEX_COUNT - 1; i++)
     {
         enum NationalDexOrder j = KantoToNationalOrder(i + 1);
+        if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+bool16 HasAllSekienMons(void)
+{
+    for (enum SekienDexOrder i = 0; i < SEKIEN_DEX_COUNT - 1; i++)
+    {
+        enum NationalDexOrder j = SekienToNationalOrder(i + 1);
         if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
             return FALSE;
     }
