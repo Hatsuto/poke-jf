@@ -209,3 +209,43 @@ Common_Movement_NPCNotice:
 	delay_16
 	face_player
 	step_end
+
+Common_Movement_FadeOut::
+	set_invisible
+	delay_2
+	set_visible
+	delay_4
+	set_invisible
+	delay_2
+	set_visible
+	delay_4
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	delay_1
+	set_visible
+	delay_1
+	set_invisible
+	step_end
