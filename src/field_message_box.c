@@ -8,6 +8,7 @@
 #include "text_window.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "event_data.h"
 
 static EWRAM_DATA u8 sFieldMessageBoxMode = 0;
 EWRAM_DATA u8 gWalkAwayFromSignpostTimer = 0;
@@ -42,7 +43,10 @@ static void Task_DrawFieldMessage(u8 taskId)
     case 1:
     {
         u32 nameboxWinId = GetNameboxWindowId();
-        DrawDialogueFrame(0, TRUE);
+        u8 winTemplate = 0;
+        if (FlagGet(OW_MSGBOX_TOP))
+            winTemplate = 1;
+        DrawDialogueFrame(winTemplate, TRUE);
         if (nameboxWinId != WINDOW_NONE)
             DrawNamebox(nameboxWinId, NAME_BOX_BASE_TILE_NUM - NAME_BOX_BASE_TILES_TOTAL, TRUE);
         task->tState++;

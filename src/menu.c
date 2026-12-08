@@ -88,6 +88,15 @@ static const struct WindowTemplate sStandardTextBox_WindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 0x194
     },
+    {
+        .bg = 0,
+        .tilemapLeft = 2,
+        .tilemapTop = 1,
+        .width = 27,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x194
+    },
     DUMMY_WIN_TEMPLATE
 };
 

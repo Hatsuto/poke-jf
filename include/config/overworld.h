@@ -23,6 +23,11 @@
 #define OW_ITEM_DESCRIPTIONS_ALWAYS     2   // always show description
 #define OW_SHOW_ITEM_DESCRIPTIONS       OW_ITEM_DESCRIPTIONS_OFF    // If enabled, item descriptions/images will be shown when finding items.
 
+
+// Msgbox behavior
+#define OW_MSGBOX_TOP  0 // If set, standard msbox calls will be fixed to the top of the screen
+
+
 // These generational defines only make a distinction for Berries and the OW_PC_MOVE_ORDER
 #define GEN_6_XY GEN_6
 #define GEN_6_ORAS GEN_COUNT + 1
