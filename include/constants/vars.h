@@ -91,11 +91,8 @@
 
 #define VAR_INNERTHYME_STATE	0x4050
     // 0x10 = forest event started
-    // 0x11 = starting cutscene viewed, event 1 active
-    // 0x12 = event 1 cleared, event 2 active
-    // 0x13 = event 2 cleared, event 3 active
-    // 0x20 = Trevenants encountered in forest (mandatory for trial)
-    // 0x30 = Trial completed
+    // 0x11 ~ 0x16 = mid-event progress steps
+    // 0x20 = Trial completed
 	// 0xB0 = gym event
 	// 0xC0 = post-gym event
 	

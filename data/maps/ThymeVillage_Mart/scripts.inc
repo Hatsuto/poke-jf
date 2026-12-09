@@ -16,7 +16,7 @@ Thyme_Mart_Clerk::
 # 14 "data/maps/ThymeVillage_Mart/scripts.pory"
 	waitmessage
 # 15 "data/maps/ThymeVillage_Mart/scripts.pory"
-	pokemart Thyme_Mart_Pokemart
+	pokemart Pokemart_StandardItemList
 # 16 "data/maps/ThymeVillage_Mart/scripts.pory"
 	msgbox gText_PleaseComeAgain
 # 17 "data/maps/ThymeVillage_Mart/scripts.pory"
@@ -52,61 +52,40 @@ Thyme_Mart_Clerk_6:
 	goto Thyme_Mart_Clerk_1
 
 
-# 33 "data/maps/ThymeVillage_Mart/scripts.pory"
-
-# 34 "data/maps/ThymeVillage_Mart/scripts.pory"
-Thyme_Mart_Pokemart:
-# 35 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_POKE_BALL
-# 36 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_POTION
-# 37 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_ANTIDOTE
-# 38 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_PARALYZE_HEAL
-# 39 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_AWAKENING
-# 40 "data/maps/ThymeVillage_Mart/scripts.pory"
-	.2byte ITEM_NONE
-# 41 "data/maps/ThymeVillage_Mart/scripts.pory"
-	release
-# 42 "data/maps/ThymeVillage_Mart/scripts.pory"
-	end
-
 Thyme_Mart_Boy::
-# 50 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 39 "data/maps/ThymeVillage_Mart/scripts.pory"
 	msgbox Thyme_Mart_Boy_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_Mart_Woman::
-# 57 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 46 "data/maps/ThymeVillage_Mart/scripts.pory"
 	msgbox Thyme_Mart_Woman_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_Mart_RiajuuM::
-# 64 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 53 "data/maps/ThymeVillage_Mart/scripts.pory"
 	msgbox Thyme_Mart_RiajuuM_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_Mart_Boy_Text_0:
-# 50 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 39 "data/maps/ThymeVillage_Mart/scripts.pory"
 	.string "Sure, you could run back to a\n"
 	.string "Pokémon Center when tired,\p"
 	.string "But isn't it so much easier to just\n"
 	.string "carry a few Potions?$"
 
 Thyme_Mart_Woman_Text_0:
-# 57 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 46 "data/maps/ThymeVillage_Mart/scripts.pory"
 	.string "I'll let you in on a little shopper's\n"
 	.string "secret…\p"
 	.string "If you buy 10 or more Pokéballs, they'll\n"
 	.string "throw in another one for free!$"
 
 Thyme_Mart_RiajuuM_Text_0:
-# 64 "data/maps/ThymeVillage_Mart/scripts.pory"
+# 53 "data/maps/ThymeVillage_Mart/scripts.pory"
 	.string "{SPEAKER NAME_BOY}I stopped by here to stock up on\n"
 	.string "supplies before we continue the tour…\p"
 	.string "But I get the feeling my girlfriend's\n"

@@ -52,79 +52,28 @@ InnerThyme_Mart::
 # 48 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	waitmessage
 # 49 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	goto_if_unset FLAG_BADGE01_GET, InnerThyme_Mart_2
-# 55 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	pokemart InnerThyme_Mart_Expanded
-InnerThyme_Mart_1:
-# 57 "data/maps/InnerThyme_RestHouse/scripts.pory"
+	pokemart Pokemart_InnerThyme
+# 50 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	msgbox gText_PleaseComeAgain
-# 58 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	release
-	end
-
-InnerThyme_Mart_2:
 # 51 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	pokemart InnerThyme_Mart_Pokemart
-	goto InnerThyme_Mart_1
-
-
-# 61 "data/maps/InnerThyme_RestHouse/scripts.pory"
-
-# 62 "data/maps/InnerThyme_RestHouse/scripts.pory"
-InnerThyme_Mart_Pokemart:
-# 63 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_POKE_BALL
-# 64 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_POTION
-# 65 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_ANTIDOTE
-# 66 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_PARALYZE_HEAL
-# 67 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_AWAKENING
-# 68 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_NONE
-# 69 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	release
-# 70 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	end
-# 71 "data/maps/InnerThyme_RestHouse/scripts.pory"
 
-# 72 "data/maps/InnerThyme_RestHouse/scripts.pory"
-InnerThyme_Mart_Expanded:
-# 73 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_TM_BULLET_SEED
-# 74 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_POKE_BALL
-# 75 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_POTION
-# 76 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_ANTIDOTE
-# 77 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_PARALYZE_HEAL
-# 78 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_AWAKENING
-# 79 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.2byte ITEM_NONE
-# 80 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	release
-# 81 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	end
 
 InnerThyme_RestHouse_Man::
-# 86 "data/maps/InnerThyme_RestHouse/scripts.pory"
+# 57 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	msgbox InnerThyme_RestHouse_Man_Text_0, MSGBOX_NPC
 	return
 
 
 InnerThyme_RestHouse_AromaLady::
-# 94 "data/maps/InnerThyme_RestHouse/scripts.pory"
+# 65 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	msgbox InnerThyme_RestHouse_AromaLady_Text_0, MSGBOX_NPC
 	return
 
 
 InnerThyme_RestHouse_Picknicker::
-# 101 "data/maps/InnerThyme_RestHouse/scripts.pory"
+# 72 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	msgbox InnerThyme_RestHouse_Picknicker_Text_0, MSGBOX_NPC
 	return
 
@@ -150,24 +99,26 @@ InnerThyme_Nurse_Text_3:
 	.string "but I understand you must be busy.$"
 
 InnerThyme_RestHouse_Man_Text_0:
-# 86 "data/maps/InnerThyme_RestHouse/scripts.pory"
+# 57 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	.string "Even though Thyme is officially part of\n"
 	.string "the Sekien League,\p"
-	.string "We don't have regular facilities like at\n"
-	.string "a Pokémon center.\p"
-	.string "It's better that the town outside gets\n"
-	.string "all the attention, anyway.$"
+	.string "The idea of foot traffic through these\n"
+	.string "woods was unheard of.\p"
+	.string "It's better that the outpost near the\n"
+	.string "road gets all that attention.$"
 
 InnerThyme_RestHouse_AromaLady_Text_0:
-# 94 "data/maps/InnerThyme_RestHouse/scripts.pory"
+# 65 "data/maps/InnerThyme_RestHouse/scripts.pory"
 	.string "Are you here to look at the flowers,\n"
 	.string "too?\p"
 	.string "The sight is relaxing… and the smell is\n"
 	.string "therapeutic, for Pokémon especially.$"
 
 InnerThyme_RestHouse_Picknicker_Text_0:
-# 101 "data/maps/InnerThyme_RestHouse/scripts.pory"
-	.string "Please don't compare this to the gift\n"
-	.string "shop we have out front.\p"
-	.string "We supply it that way to keep the\n"
-	.string "regular tourists happy.$"
+# 72 "data/maps/InnerThyme_RestHouse/scripts.pory"
+	.string "Another tour group's passing through,\n"
+	.string "huh?\p"
+	.string "One or two of you always figures out\n"
+	.string "the way back here.\p"
+	.string "Sorry 'bout that nonsense gift shop\n"
+	.string "out front, though.$"

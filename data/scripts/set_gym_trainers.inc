@@ -22,6 +22,21 @@ Common_EventScript_SetGymTrainers_Frlg::
 	case 8, EventScript_SetViridianGymTrainers
 	end
 
+Common_EventScript_SetGymTrainers_Jf::
+	switch VAR_0x8008
+	case 1, EventScript_SetThymeGymTrainers
+	end
+
+EventScript_SetThymeGymTrainers::
+	settrainerflag TRAINER_THYMEGYM_RIN
+	settrainerflag TRAINER_THYMEGYM_HOLLY
+	settrainerflag TRAINER_THYMEGYM_BRENNA
+	settrainerflag TRAINER_THYMEGYM_GRACE
+	settrainerflag TRAINER_THYMEGYM_TARA
+	settrainerflag TRAINER_THYMEGYM_GWEN
+	settrainerflag TRAINER_THYMEGYM_LLOYD
+	return
+
 RustboroCity_Gym_SetGymTrainers::
 	settrainerflag TRAINER_JOSH
 	settrainerflag TRAINER_TOMMY

@@ -1298,6 +1298,7 @@ script(local) ThymeForest_Back_BattleGrunt_WithOlive
 	}
 
 	setvar(VAR_INNERTHYME_STATE, Event_Clear)
+	setflag(FLAG_THYME_GYM_BLOCKER)
 	goto(ThymeForest_Back_BattleGrunt_Post)
 }
 script(local) ThymeForest_Back_BattleGrunt_Post

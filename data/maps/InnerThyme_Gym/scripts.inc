@@ -512,10 +512,10 @@ ThymeGym_AromaLady_Tara_Text_1:
 
 ThymeGym_AromaLady_Tara_Text_2:
 # 268 "data/maps/InnerThyme_Gym/scripts.pory"
-	.string "While the gym leader spends a lot of\n"
-	.string "time tending to the garden,\p"
-	.string "Nobody really knows what they do when\n"
-	.string "they're gone.$"
+	.string "The gym leader spends their time\n"
+	.string "tending to the garden,\p"
+	.string "But they wander off quite a bit, and no\n"
+	.string "one's sure where.$"
 
 ThymeGym_AromaLady_Gwen_Text_0:
 # 276 "data/maps/InnerThyme_Gym/scripts.pory"
@@ -523,12 +523,12 @@ ThymeGym_AromaLady_Gwen_Text_0:
 
 ThymeGym_AromaLady_Gwen_Text_1:
 # 277 "data/maps/InnerThyme_Gym/scripts.pory"
-	.string "Well, just go easy on them, okay?$"
+	.string "Well, just go easy on him, okay?$"
 
 ThymeGym_AromaLady_Gwen_Text_2:
 # 278 "data/maps/InnerThyme_Gym/scripts.pory"
 	.string "He may be the leader here, but he's\n"
-	.string "really quite sensitive.$"
+	.string "really quite a klutz.$"
 
 ThymeGym_NinjaBoy_Lloyd_Text_0:
 # 285 "data/maps/InnerThyme_Gym/scripts.pory"
@@ -549,19 +549,19 @@ ThymeGym_Leader_Teryn_Text_0:
 	.string "Say… don't I know you? Haha… just a\n"
 	.string "joke! …I'm sorry.\p"
 	.string "I suppose I should introduce myself\n"
-	.string "properly…\p"
+	.string "properly.\p"
 	.string "{SPEAKER NAME_LEADER_1}My name is Teryn, and I'm the Gym Leader\n"
 	.string "of Thyme Village!\p"
-	.string "Sorry about that little errand I ran you\n"
-	.string "on. It was kind of a test…\l"
+	.string "Sorry for leading you around like that.\n"
+	.string "It was kind of a test…\l"
 	.string "and a way to vouch for you.\p"
-	.string "You might've noticed, we're not so keen\n"
+	.string "You might've noticed we're not so keen\n"
 	.string "on outsiders, but I could see you three\l"
-	.string "were different…\p"
-	.string "Oh, and you might be wondering, what are\n"
-	.string "those seeds you collected…?\p"
+	.string "were different!\p"
+	.string "You must be wondering about those\n"
+	.string "seeds you collected, right?\p"
 	.string "Of course, of course, I can tell you\n"
-	.string "that.\p"
+	.string "about that.\p"
 	.string "…If you can beat me!$"
 
 ThymeGym_Leader_Teryn_Text_1:
@@ -584,10 +584,11 @@ ThymeGym_Leader_Defeat_Text_1:
 # 321 "data/maps/InnerThyme_Gym/scripts.pory"
 	.string "{SPEAKER NAME_LEADER_1}Congratulations! I knew you could do\n"
 	.string "it!\p"
-	.string "Why did we need to battle, you ask?\n"
-	.string "Oh… we didn't.\p"
-	.string "I just wanted to see it myself… This\n"
-	.string "new wind blowing into Sekien.\p"
+	.string "It's been a while since we had a new\n"
+	.string "league challenger, you know.\p"
+	.string "The trees tell of a new wind blowing\n"
+	.string "into Sekien, and now I'm certain it's\l"
+	.string "you.\p"
 	.string "Now, about those seeds! Could you\n"
 	.string "follow me outside?$"
 

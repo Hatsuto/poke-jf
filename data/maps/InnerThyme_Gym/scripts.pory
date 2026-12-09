@@ -265,8 +265,8 @@ script ThymeGym_AromaLady_Tara
 	trainerbattle_single(TRAINER_THYMEGYM_TARA,
 			format("Ah… no need to rush. Why don't we have a battle?"),
 			format("Ah… don't you have something else to do?"))
-	MSGBOX(format("While the gym leader spends a lot of time tending to the garden,\p"
-		"Nobody really knows what they do when they're gone.")
+	MSGBOX(format("The gym leader spends their time tending to the garden,\p"
+		"But they wander off quite a bit, and no one's sure where.")
 		, MSGBOX_NPC)
 	END
 }
@@ -274,8 +274,8 @@ script ThymeGym_AromaLady_Gwen
 {
 	trainerbattle_single(TRAINER_THYMEGYM_GWEN,
 			format("Are you here to fight Teryn?"),
-			format("Well, just go easy on them, okay?"))
-	MSGBOX(format("He may be the leader here, but he's really quite sensitive.")
+			format("Well, just go easy on him, okay?"))
+	MSGBOX(format("He may be the leader here, but he's really quite a klutz.")
 		, MSGBOX_NPC)
 	END
 }
@@ -296,12 +296,12 @@ script ThymeGym_Leader_Teryn
 	trainerbattle_single(TRAINER_TERYN_1,
 		format("Hey, you made it! Hello again!\p"
 			"Say… don't I know you? Haha… just a joke! …I'm sorry.\p"
-			"I suppose I should introduce myself properly…\p"
+			"I suppose I should introduce myself properly.\p"
 			"{SPEAKER NAME_LEADER_1}My name is Teryn, and I'm the Gym Leader of Thyme Village!\p"
-			"Sorry about that little errand I ran you on. It was kind of a test…\land a way to vouch for you.\p"
-			"You might've noticed, we're not so keen on outsiders, but I could see you three were different…\p"
-			"Oh, and you might be wondering, what are those seeds you collected…?\p"
-			"Of course, of course, I can tell you that.\p"
+			"Sorry for leading you around like that. It was kind of a test…\land a way to vouch for you.\p"
+			"You might've noticed we're not so keen on outsiders, but I could see you three were different!\p"
+			"You must be wondering about those seeds you collected, right?\p"
+			"Of course, of course, I can tell you about that.\p"
 			"…If you can beat me!"),
 		format("Well, well, I knew you seemed\ndifferent…\p"
 			"But to defeat me just like that?\nSure showed me!"),
@@ -319,8 +319,8 @@ script ThymeGym_Leader_Defeat
 	call(Common_EventScript_PlayGymBadgeFanfare)
 	
 	msgbox(format("{SPEAKER NAME_LEADER_1}Congratulations! I knew you could do it!\p"
-		"Why did we need to battle, you ask?\nOh… we didn't.\p"
-		"I just wanted to see it myself… This new wind blowing into Sekien.\p"
+		"It's been a while since we had a new league challenger, you know.\p"
+		"The trees tell of a new wind blowing into Sekien, and now I'm certain it's you.\p"
 		"Now, about those seeds! Could you follow me outside?"))
 	
 	setflag(FLAG_BADGE01_GET)

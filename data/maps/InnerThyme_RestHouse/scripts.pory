@@ -46,46 +46,17 @@ script InnerThyme_Mart
 	faceplayer
 	msgbox(gText_HowMayIServeYou)
 	waitmessage
-	if (!flag(FLAG_BADGE01_GET))
-	{
-		pokemart(InnerThyme_Mart_Pokemart)
-	}
-	else
-	{
-		pokemart(InnerThyme_Mart_Expanded)
-	}
+	pokemart(Pokemart_InnerThyme)
 	msgbox(gText_PleaseComeAgain)
 	release
 	end
 }
-raw `
-InnerThyme_Mart_Pokemart:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_NONE
-	release
-	end
-
-InnerThyme_Mart_Expanded:
-	.2byte ITEM_TM_BULLET_SEED
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_NONE
-	release
-	end
-`
 
 script InnerThyme_RestHouse_Man
 {
 	msgbox(format("Even though Thyme is officially part of the Sekien League,\p"
-		"We don't have regular facilities like at a Pokémon center.\p"
-		"It's better that the town outside gets all the attention, anyway.")
+		"The idea of foot traffic through these woods was unheard of.\p"
+		"It's better that the outpost near the road gets all that attention.")
 		,MSGBOX_NPC)
 }
 
@@ -98,7 +69,8 @@ script InnerThyme_RestHouse_AromaLady
 
 script InnerThyme_RestHouse_Picknicker
 {
-	msgbox(format("Please don't compare this to the gift shop we have out front.\p"
-		"We supply it that way to keep the regular tourists happy.")
+	msgbox(format("Another tour group's passing through, huh?\p"
+		"One or two of you always figures out the way back here.\p"
+		"Sorry 'bout that nonsense gift shop out front, though.")
 		,MSGBOX_NPC)
 }

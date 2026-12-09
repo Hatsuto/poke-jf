@@ -1,6 +1,3 @@
-const TREV1_ID = 4
-const TREV2_ID = 5
-
 const Trevenant_Tree1_X = 18
 const Trevenant_Tree1_Y = 15
 
@@ -74,8 +71,8 @@ script InnerThyme_GymEvent
 	setobjectmovementtype(LOCALID_IT_TERYN, MOVEMENT_TYPE_FACE_DOWN)
 	
 	delay(32)
-	setobjectxy(TREV1_ID, Trevenant1_X, Trevenant1_Y)
-	setobjectxy(TREV2_ID, Trevenant2_X, Trevenant2_Y)
+	setobjectxy(LOCALID_TF_TOWN_TREVENANT_1, Trevenant1_X, Trevenant1_Y)
+	setobjectxy(LOCALID_TF_TOWN_TREVENANT_2, Trevenant2_X, Trevenant2_Y)
 	
 	setmetatile(Trevenant_Tree1_X, Trevenant_Tree1_Y, 0x1, 0)
 	setmetatile(Trevenant_Tree1_X + 1, Trevenant_Tree1_Y, 0x1, 0)
@@ -113,24 +110,24 @@ script InnerThyme_GymEvent
 	closemessage
 	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceDown)
 	waitmovement(0)
-	msgbox(format("{SPEAKER NAME_LEADER_1}Alright you two, you can clear the path again!"))
+	msgbox(format("{SPEAKER NAME_LEADER_1}Alright you two, you can clear the path!"))
 	closemessage
 	
 	playmoncry(SPECIES_TREVENANT, 0)
 	special(ShakeCamera)
 	waitstate
 	delay(16)
-	applymovement(TREV1_ID, InnerThyme_Trevenant_Exit)
-	applymovement(TREV2_ID, InnerThyme_Trevenant_Exit)
+	applymovement(LOCALID_TF_TOWN_TREVENANT_1, InnerThyme_Trevenant_Exit)
+	applymovement(LOCALID_TF_TOWN_TREVENANT_2, InnerThyme_Trevenant_Exit)
 	waitmovement(0)
 	applymovement(LOCALID_IT_TERYN, Common_Movement_WalkInPlaceUp)
 	waitmovement(0)
 	
-	msgbox(format("{SPEAKER NAME_LEADER_1}I suppose I owe you and yours an apology.\p"
-		"As you might've guessed, I was the one who had them block the path.\p"
-		"You see, a {COLOR BLUE}friend{COLOR DARK_GRAY} let me know that there'd be some strong trainers coming.\p"
-		"It's been such a while since anyone's wanted to challenge the League,\l"
-		"so I wanted to welcome you first!\p"
+	msgbox(format("{SPEAKER NAME_LEADER_1}\.I guess there's no more hiding it, huh?\p"
+		"You might've guessed, but I was the one who had them block the path.\p"
+		"I had a feeling someone interesting would be on this next tour group,\p"
+		"and I'm told things have honestly gotten a little stale for the league!\p"
+		"I just wanted to give you a proper welcome. I hope you had some fun.\p"
 		"…Of course, you know all about the {COLOR RED}Sekien Pokémon League{COLOR DARK_GRAY}, right?")
 		,MSGBOX_YESNO)
 	
@@ -151,7 +148,7 @@ script InnerThyme_GymEvent
 	
 	giveitem(ITEM_MIRACLE_SEED)
 	
-	msgbox(format("{SPEAKER NAME_LEADER_1}One of the seeds for Trevenant, though I think any Grass-type Pokémon you have might appreciate it more.\p"
+	msgbox(format("{SPEAKER NAME_LEADER_1}Yup, it's one of Trevenant's, though I think any Grass-type Pokémon you have might appreciate it too.\p"
 		"And also…"))
 	closemessage
 	
@@ -167,7 +164,7 @@ script InnerThyme_GymEvent
 	else
 	{
 		msgbox(format("{SPEAKER NAME_LEADER_1}Some TM09 to teach a Pokémon the move Bullet Seed!\p"
-			"If you caught one of the Seedot in the forest, I think both of these would suit it well!"))
+			"If you caught a Grass-type in the forest, I think both of these would suit it well!"))
 	}
 	
 	playse(SE_PIN)
@@ -325,7 +322,7 @@ script InnerThyme_Boy
 		}
 		else
 		{
-			msgbox(format("Actually I haven't ever seen a bad guy come here.\p"
+			msgbox(format("Actually I haven't ever seen a bad guy come through here.\p"
 				"I don't know what they look like, other than the opposite of you and our Leader.")
 				,MSGBOX_NPC)
 		}
@@ -376,15 +373,12 @@ script InnerThyme_GymBlock
 		lock
 		faceplayer
 		msgbox(format("Sorry, this place is private property. You should go back out to Thyme.\p"
-			"…Hm? You're looking for someone?\p"
-			"This isn't about that rumor of a so-called {COLOR BLUE}Forest Witch{COLOR DARK_GRAY} again, is it?\p"
+			"…You came all this way just to ask for help?\p"
 			"Well… the {COLOR BLUE}Leader{COLOR DARK_GRAY} mentioned"
 			"going deep into the forest, earlier.\p"
-			"If you can help them look for something,"
-			"I'm sure they'd help you out.\p"
-			"We need {COLOR BLUE}Three Magic Seeds{COLOR DARK_GRAY},"
-			"found below {COLOR BLUE}conifer trees{COLOR DARK_GRAY}.\p"
-			"If you wanna look, you can find them in the forest North of here!"))
+			"If you aren't another troublemaker,"
+			"I'm sure they'll figure something out.\p"
+			"If you wanna look, you might find them in the forest North of here!"))
 		closemessage
 		setvar(VAR_INNERTHYME_STATE, 0x10)
 		setflag(FLAG_THYME_GRUNT)
@@ -393,11 +387,10 @@ script InnerThyme_GymBlock
 	}
 	elif (var(VAR_INNERTHYME_STATE) < 0xC0)
 	{
-		msgbox(format("Once you find {COLOR BLUE}Three Magic Seeds{COLOR DARK_GRAY} for us,"
-			"our Leader will definitely help you out.\p"
-			"You can usually find them {COLOR BLUE}at the base of pointy conifer trees{COLOR DARK_GRAY}.\p"
-			"Be careful not to mix them up with Seedot!\p"
-			"And if you need a rest, you should head over to the Flower Shop before you go.")
+		msgbox(format("How do you prove yourself to them\.? Don't worry about that.\p"
+			"The moment you entered these woods, you were already being judged.\p"
+			""
+			"\.If you need a rest, you should head over to the Flower Shop before you go.")
 			,MSGBOX_NPC)
 	}
 	else

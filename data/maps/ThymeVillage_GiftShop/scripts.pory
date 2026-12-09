@@ -117,13 +117,13 @@ script Thyme_GiftShop_Clerk
 		{
 			msgbox(format("Welcome!\pWe are unfortunately low on stock right now, but here is what we have available."))
 			waitmessage
-			pokemart(Thyme_GiftShop_Basic)
+			pokemart(Pokemart_ThymeGiftShop)
 		}
 		else
 		{
 			msgbox(gText_HowMayIServeYou)
 			waitmessage
-			pokemart(Thyme_GiftShop_Expanded)
+			pokemart(Pokemart_ThymeGiftShop)
 		}
 		msgbox(gText_PleaseComeAgain)
 		release
@@ -150,31 +150,6 @@ script Thyme_GiftShop_Clerk
 		}
 	}
 }
-
-raw `
-	.align 2
-Thyme_GiftShop_Basic:
-	.2byte ITEM_BERRY_JUICE
-	.2byte ITEM_ENERGY_ROOT
-	.2byte ITEM_FLUFFY_TAIL
-	.2byte ITEM_NONE
-	release
-	end
-	
-	.align 2
-Thyme_GiftShop_Expanded:
-	.2byte ITEM_ROSE_INCENSE
-	.2byte ITEM_BERRY_JUICE
-	.2byte ITEM_ENERGY_ROOT
-	.2byte ITEM_RED_NECTAR
-	.2byte ITEM_YELLOW_NECTAR
-	.2byte ITEM_PINK_NECTAR
-	.2byte ITEM_PURPLE_NECTAR
-	.2byte ITEM_FLUFFY_TAIL
-	.2byte ITEM_NONE
-	release
-	end
-`
 
 //***
 // Event NPCs

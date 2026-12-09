@@ -12,7 +12,7 @@ script Thyme_Mart_Clerk
 	specialvar(VAR_POTION_BEFORE,CheckItemQuantity)
 	msgbox(gText_HowMayIServeYou)
 	waitmessage
-	pokemart(Thyme_Mart_Pokemart)
+	pokemart(Pokemart_StandardItemList)
 	msgbox(gText_PleaseComeAgain)
 	setvar(VAR_0x8000, ITEM_POTION)
 	specialvar(VAR_POTION_AFTER,CheckItemQuantity)
@@ -30,17 +30,6 @@ script Thyme_Mart_Clerk
 	end
 }
 
-raw `
-Thyme_Mart_Pokemart:
-	.2byte ITEM_POKE_BALL
-	.2byte ITEM_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_NONE
-	release
-	end
-`
 //***
 // End of Mart scripts
 //***

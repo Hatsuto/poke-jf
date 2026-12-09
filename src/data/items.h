@@ -82,6 +82,7 @@ const struct ItemInfo gItemsInfo[] =
         .secondaryId = BALL_GREAT,
         .iconPic = gItemIcon_GreatBall,
         .iconPalette = gItemIconPalette_GreatBall,
+        .shopCriteriaFunc = ShopCriteria_TwoBadge,
     },
 
     [ITEM_ULTRA_BALL] =
@@ -537,6 +538,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 30,
         .iconPic = gItemIcon_Potion,
         .iconPalette = gItemIconPalette_SuperPotion,
+        .shopCriteriaFunc = ShopCriteria_TwoBadge,
     },
 
     [ITEM_HYPER_POTION] =
@@ -619,6 +621,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 30,
         .iconPic = gItemIcon_Revive,
         .iconPalette = gItemIconPalette_Revive,
+        .shopCriteriaFunc = ShopCriteria_TwoBadge,
     },
 
     [ITEM_MAX_REVIVE] =
@@ -4746,6 +4749,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 10,
         .iconPic = gItemIcon_Nectar,
         .iconPalette = gItemIconPalette_RedNectar,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_YELLOW_NECTAR] =
@@ -4764,6 +4768,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 10,
         .iconPic = gItemIcon_Nectar,
         .iconPalette = gItemIconPalette_YellowNectar,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_PINK_NECTAR] =
@@ -4782,6 +4787,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 10,
         .iconPic = gItemIcon_Nectar,
         .iconPalette = gItemIconPalette_PinkNectar,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_PURPLE_NECTAR] =
@@ -4800,6 +4806,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 10,
         .iconPic = gItemIcon_Nectar,
         .iconPalette = gItemIconPalette_PurpleNectar,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
 // Plates
@@ -8686,6 +8693,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 10,
         .iconPic = gItemIcon_RoseIncense,
         .iconPalette = gItemIconPalette_RoseIncense,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_LUCK_INCENSE] =
@@ -12453,6 +12461,7 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_TM_HIDDEN_POWER] =
