@@ -1,4 +1,4 @@
-Common_EventScript_SetGymTrainers::
+Common_EventScript_SetGymTrainers_Vanilla::
 	switch VAR_0x8008
 	case 1, RustboroCity_Gym_SetGymTrainers
 	case 2, DewfordTown_Gym_SetGymTrainers
@@ -22,7 +22,7 @@ Common_EventScript_SetGymTrainers_Frlg::
 	case 8, EventScript_SetViridianGymTrainers
 	end
 
-Common_EventScript_SetGymTrainers_Jf::
+Common_EventScript_SetGymTrainers::
 	switch VAR_0x8008
 	case 1, EventScript_SetThymeGymTrainers
 	end

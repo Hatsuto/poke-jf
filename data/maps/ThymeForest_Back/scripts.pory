@@ -1296,13 +1296,12 @@ script(local) ThymeForest_Back_BattleGrunt_WithOlive
 		case SPECIES_WATER_STARTER_1:
 			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_WTR)
 	}
-
-	setvar(VAR_INNERTHYME_STATE, Event_Clear)
-	setflag(FLAG_THYME_GYM_BLOCKER)
 	goto(ThymeForest_Back_BattleGrunt_Post)
 }
 script(local) ThymeForest_Back_BattleGrunt_Post
 {
+	setvar(VAR_INNERTHYME_STATE, Event_Clear)
+	setflag(FLAG_THYME_GYM_BLOCKER)
 	msgbox(ThymeForest_Grunt_PostBattle,MSGBOX_AUTOCLOSE)
 	fadescreenswapbuffers(FADE_TO_BLACK)
 	playse(SE_M_TELEPORT)

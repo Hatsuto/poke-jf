@@ -218,11 +218,11 @@ InnerThyme_GymEvent_5:
 # 186 "data/maps/InnerThyme/scripts.pory"
 	delay 8
 # 188 "data/maps/InnerThyme/scripts.pory"
-	fadescreenspeed FADE_TO_BLACK, 4
+	fadescreenswapbuffers FADE_TO_BLACK
 # 189 "data/maps/InnerThyme/scripts.pory"
 	delay 16
 # 190 "data/maps/InnerThyme/scripts.pory"
-	fadescreenspeed FADE_FROM_BLACK, 4
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 192 "data/maps/InnerThyme/scripts.pory"
 	applymovement LOCALID_IT_LIAM, Common_Movement_WalkInPlaceUp
 # 193 "data/maps/InnerThyme/scripts.pory"

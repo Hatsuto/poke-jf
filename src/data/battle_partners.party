@@ -16,6 +16,8 @@ AI: Basic Trainer
 Sentret
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Scratch
+- Quick Attack
 
 Grass Starter 1
 Level: 10
@@ -32,6 +34,9 @@ AI: Basic Trainer
 Seedot
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Absorb
+- Astonish
 
 Fire Starter 1
 Level: 10
@@ -49,7 +54,6 @@ Fletchling
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
-- Growl
 - Peck
 
 Water Starter 1

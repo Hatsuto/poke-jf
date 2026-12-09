@@ -185,9 +185,9 @@ script InnerThyme_GymEvent
 	waitmovement(0)
 	delay(8)
 	
-	fadescreenspeed(FADE_TO_BLACK, 4)
+	fadescreenswapbuffers(FADE_TO_BLACK)
 	delay(16)
-	fadescreenspeed(FADE_FROM_BLACK, 4)
+	fadescreenswapbuffers(FADE_FROM_BLACK)
 	
 	applymovement(LOCALID_IT_LIAM, Common_Movement_WalkInPlaceUp)
 	waitmovement(0)
