@@ -104,7 +104,7 @@ script ThymeGym_Shears_1 //One use
 	lock
 	if (flag(FLAG_THYME_GYM_TREE))
 	{
-		msgbox(format("{COLOR LIGHT_BLUE}{SHADOW WHITE}I don't need the shears in this room anymore.")
+		msgbox(format("{COLOR LIGHT_BLUE}I don't need the shears in this room anymore.")
 			,MSGBOX_AUTOCLOSE)
 	}
 	elif (!flag(FLAG_SHEARS))

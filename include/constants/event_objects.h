@@ -620,13 +620,14 @@ enum
 // Not a real object - final tag used by base ROM, above
 #define OBJ_EVENT_PAL_TAG_FINAL                   0x116A
 // Custom
-#define OBJ_EVENT_PAL_TAG_OLIVE                   (OBJ_EVENT_PAL_TAG_FINAL + 1)
-#define OBJ_EVENT_PAL_TAG_LIAM                    (OBJ_EVENT_PAL_TAG_FINAL + 2)
+#define OBJ_EVENT_PAL_TAG_SEQUOIA                 (OBJ_EVENT_PAL_TAG_FINAL + 1)
+#define OBJ_EVENT_PAL_TAG_OLIVE                   (OBJ_EVENT_PAL_TAG_FINAL + 2)
+#define OBJ_EVENT_PAL_TAG_LIAM                    (OBJ_EVENT_PAL_TAG_FINAL + 3)
 
-#define OBJ_EVENT_PAL_TAG_TERYN                   (OBJ_EVENT_PAL_TAG_FINAL + 3)
-#define OBJ_EVENT_PAL_TAG_JONES                   (OBJ_EVENT_PAL_TAG_FINAL + 4)
-#define OBJ_EVENT_PAL_TAG_KALLISTA                (OBJ_EVENT_PAL_TAG_FINAL + 5)
-#define OBJ_EVENT_PAL_TAG_CADI                    (OBJ_EVENT_PAL_TAG_FINAL + 6)
+#define OBJ_EVENT_PAL_TAG_TERYN                   (OBJ_EVENT_PAL_TAG_FINAL + 4)
+#define OBJ_EVENT_PAL_TAG_JONES                   (OBJ_EVENT_PAL_TAG_FINAL + 5)
+#define OBJ_EVENT_PAL_TAG_KALLISTA                (OBJ_EVENT_PAL_TAG_FINAL + 6)
+#define OBJ_EVENT_PAL_TAG_CADI                    (OBJ_EVENT_PAL_TAG_FINAL + 7)
 
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

@@ -107,7 +107,7 @@ script VisCen_OnLoad
 script VisCen_ExitBlock
 {
 	lock
-	msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Can't leave Mom behind…")
+	msgbox(format("{COLOR LIGHT_BLUE}Can't leave Mom behind…")
 		,MSGBOX_AUTOCLOSE)
 	applymovement(LOCALID_PLAYER,Common_Movement_WalkRight)
 	waitmovement(0)

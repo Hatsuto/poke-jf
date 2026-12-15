@@ -1112,46 +1112,46 @@ script ThymeForest_Back_SheepBlock
 	switch(var(VAR_SHEEP))
 	{
 		case 0:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}It's fast asleep."))
+			msgbox(format("{COLOR LIGHT_BLUE}It's fast asleep."))
 			addvar(VAR_SHEEP,1)
 		case 1:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}It's a sleepy sheepy."))
+			msgbox(format("{COLOR LIGHT_BLUE}It's a sleepy sheepy."))
 			addvar(VAR_SHEEP,1)
 		case 2:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}It's a sheep, whom sleeps."))
+			msgbox(format("{COLOR LIGHT_BLUE}It's a sheep, whom sleeps."))
 			addvar(VAR_SHEEP,1)
 		case 3:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Sheep counting sheep."))
+			msgbox(format("{COLOR LIGHT_BLUE}Sheep counting sheep."))
 			addvar(VAR_SHEEP,1)
 		case 4:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}One,"))
+			msgbox(format("{COLOR LIGHT_BLUE}One,"))
 			addvar(VAR_SHEEP,1)
 		case 5:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Two,"))
+			msgbox(format("{COLOR LIGHT_BLUE}Two,"))
 			addvar(VAR_SHEEP,1)
 		case 6:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}There are only two sheep."))
+			msgbox(format("{COLOR LIGHT_BLUE}There are only two sheep."))
 			addvar(VAR_SHEEP,1)
 		case 7:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Two sheeps asleep."))
+			msgbox(format("{COLOR LIGHT_BLUE}Two sheeps asleep."))
 			addvar(VAR_SHEEP,1)
 		case 8:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Two sleeps asheep."))
+			msgbox(format("{COLOR LIGHT_BLUE}Two sleeps asheep."))
 			addvar(VAR_SHEEP,1)
 		case 9:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Sheesp sleesp"))
+			msgbox(format("{COLOR LIGHT_BLUE}Sheesp sleesp"))
 			addvar(VAR_SHEEP,1)
 		case 10:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}It's shleesp or be speep."))
+			msgbox(format("{COLOR LIGHT_BLUE}It's shleesp or be speep."))
 			addvar(VAR_SHEEP,1)
 		case 11:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}And buddy,"))
+			msgbox(format("{COLOR LIGHT_BLUE}And buddy,"))
 			addvar(VAR_SHEEP,1)
 		case 12:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}They's shpleesp"))
+			msgbox(format("{COLOR LIGHT_BLUE}They's shpleesp"))
 			addvar(VAR_SHEEP,1)
 		default:
-			msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}Didn't something happen over at the entrance?"))
+			msgbox(format("{COLOR LIGHT_BLUE}Didn't something happen over at the entrance?"))
 	}
 	release
 	end

@@ -28,7 +28,7 @@ Pokemart_StandardItemList::
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_REPEL
-	.2byte ITEM_ESCAPE_ROPE
+	pokemartlistend
 
 Pokemart_ThymeGiftShop:
 	.2byte ITEM_ROSE_INCENSE

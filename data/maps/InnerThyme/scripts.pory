@@ -273,7 +273,7 @@ movement InnerThyme_Rival_ToGym
 script InnerThyme_ExitBlock
 {
 	lock
-	msgbox(format("{COLOR LIGHT_GRAY}{SHADOW WHITE}I should look around a little, first."))
+	msgbox(format("{COLOR LIGHT_BLUE}I should look around a little, first."))
 	applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
 	waitmovement(0)
 	release
@@ -307,7 +307,7 @@ script InnerThyme_Boy
 		{
 			msgbox(format("I take my duty guarding the village seriously, so watch your step.\p"
 				"No one has ever escaped my wrath alive…\n"
-				"{COLOR LIGHT_GRAY}{SHADOW WHITE}I never get to use my wrath…")
+				"{FONT_SMALL}I never get to use my wrath…")
 				,MSGBOX_NPC)
 		}
 	}

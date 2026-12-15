@@ -287,7 +287,7 @@ script VisCen_In_PokeParents
 		applymovement(POKEMOM_ID, Common_Movement_WalkInPlaceFasterRight)
 		waitmovement(0)
 		msgbox(format("{SPEAKER NAME_WOMAN}And don't forget the\n"
-			"{COLOR BLUE}Hatenna in the forest{COLOR DARK_GRAY}!"))
+			"{COLOR BLUE}Morelull in the forest{COLOR DARK_GRAY}!"))
 		applymovement(POKEDAD_ID, Common_Movement_WalkInPlaceFasterLeft)
 		waitmovement(0)
 		msgbox(format("{SPEAKER NAME_MAN}Do you think some {COLOR BLUE}Phantump\n"
@@ -403,7 +403,7 @@ script VisCen_In_Otaku
 		faceplayer
 		msgbox(format("Hehe…{PAUSE 16} Hey kid…\p"
 			"Do you wanna…{PAUSE 16}\n"
-			"See something…{PAUSE 16} {SHADOW DARK_GRAY}amazing{SHADOW LIGHT_GRAY}?")
+			"See something…{PAUSE 16} {COLOR RED}amazing{COLOR DARK_GRAY}?")
 			,MSGBOX_YESNO)
 		goto_if_eq(VAR_RESULT, 1, VisCen_In_Otaku_Agree)
 	}

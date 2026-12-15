@@ -757,7 +757,7 @@ VisCen_In_PokeParents_Text_0:
 VisCen_In_PokeParents_Text_1:
 # 289 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	.string "{SPEAKER NAME_WOMAN}And don't forget the\n"
-	.string "{COLOR BLUE}Hatenna in the forest{COLOR DARK_GRAY}!$"
+	.string "{COLOR BLUE}Morelull in the forest{COLOR DARK_GRAY}!$"
 
 VisCen_In_PokeParents_Text_2:
 # 293 "data/maps/VisitorCenter_Indoors/scripts.pory"
@@ -823,7 +823,7 @@ VisCen_In_Otaku_Text_1:
 # 404 "data/maps/VisitorCenter_Indoors/scripts.pory"
 	.string "Hehe…{PAUSE 16} Hey kid…\p"
 	.string "Do you wanna…{PAUSE 16}\n"
-	.string "See something…{PAUSE 16} {SHADOW DARK_GRAY}amazing{SHADOW LIGHT_GRAY}?$"
+	.string "See something…{PAUSE 16} {COLOR RED}amazing{COLOR DARK_GRAY}?$"
 
 VisCen_In_Otaku_Text_2:
 # 410 "data/maps/VisitorCenter_Indoors/scripts.pory"

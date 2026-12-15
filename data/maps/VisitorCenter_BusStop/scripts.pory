@@ -2,24 +2,22 @@ const MOM_ID = 2
 
 mapscripts VisitorCenter_BusStop_MapScripts
 {
-//	MAP_SCRIPT_ON_TRANSITION: VisCen_Street_OnTransition
+	MAP_SCRIPT_ON_TRANSITION: VisCen_Street_OnTransition
 	MAP_SCRIPT_ON_FRAME_TABLE
 	[
 		VAR_VISCEN_STATE, 0: VisCen_Street_Opening
 	]
 }
 
-//Not actually needed because flag is NOT set to begin with
+script VisCen_Street_OnTransition
+{
+	goto_if_eq(VAR_VISCEN_STATE, 0, VisCen_Street_OpeningSetup)
+}
 
-//script VisCen_Street_OnTransition
-//{
-//	goto_if_eq(VAR_VISCEN_STATE, 0, VisCen_Street_OpeningSetup)
-//}
-
-//script(local) VisCen_Street_OpeningSetup
-//{
-//	clearflag(FLAG_SCENE_TEMP)
-//}
+script(local) VisCen_Street_OpeningSetup
+{
+	clearflag(FLAG_SCENE_TEMP)
+}
 
 script VisCen_Street_Opening
 {

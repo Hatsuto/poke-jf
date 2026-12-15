@@ -1710,7 +1710,7 @@ Prof_Center_2:
 
 VisCen_ExitBlock_Text_0:
 # 110 "data/maps/VisitorCenter/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Can't leave Mom behind…$"
+	.string "{COLOR LIGHT_BLUE}Can't leave Mom behind…$"
 
 VisCen_RaffleStart_Text_0:
 # 129 "data/maps/VisitorCenter/scripts.pory"

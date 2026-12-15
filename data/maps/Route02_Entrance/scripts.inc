@@ -550,5 +550,5 @@ Route2_Teryn_Text_1:
 
 Route2_Trevenant_Text_0:
 # 314 "data/maps/Route02_Entrance/scripts.pory"
-	.string "{COLOR LIGHT_BLUE}{SHADOW WHITE}It seems hard at work.\n"
+	.string "{COLOR LIGHT_BLUE}It seems hard at work.\n"
 	.string "Let's go around another way.$"

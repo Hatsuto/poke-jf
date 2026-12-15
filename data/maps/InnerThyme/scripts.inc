@@ -650,7 +650,7 @@ InnerThyme_GymEvent_Text_18:
 
 InnerThyme_ExitBlock_Text_0:
 # 276 "data/maps/InnerThyme/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}I should look around a little, first.$"
+	.string "{COLOR LIGHT_BLUE}I should look around a little, first.$"
 
 InnerThyme_Sign_Text_0:
 # 285 "data/maps/InnerThyme/scripts.pory"
@@ -674,7 +674,7 @@ InnerThyme_Boy_Text_1:
 	.string "I take my duty guarding the village\n"
 	.string "seriously, so watch your step.\p"
 	.string "No one has ever escaped my wrath alive…\n"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}I never get to use my wrath…$"
+	.string "{FONT_SMALL}I never get to use my wrath…$"
 
 InnerThyme_Boy_Text_2:
 # 319 "data/maps/InnerThyme/scripts.pory"

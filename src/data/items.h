@@ -1049,6 +1049,7 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 30,
         .iconPic = gItemIcon_BerryJuice,
         .iconPalette = gItemIconPalette_BerryJuice,
+        .shopCriteriaFunc = ShopCriteria_OneBadge,
     },
 
     [ITEM_SACRED_ASH] =

@@ -370,7 +370,7 @@ script Route1_Olive
 				default: //didn't battle yet
 					setvar(VAR_ROUTE_1_OLIVE, 0x10) //talked to
 					msgbox(format("{SPEAKER NAME_GIRL}Oh, hello! You're the one from the raffle, yes…?\p"
-						"I must not have introduced myself. My name is {COLOR BLUE}Olive{COLOR DARK_GRAY}!\p"
+						"{SPEAKER NAME_OLIVE}I must not have introduced myself. My name is {COLOR BLUE}Olive{COLOR DARK_GRAY}!\p"
 						"We watched your battle earlier… Yes, {STR_VAR_1} and I.\p"
 						"She was so excited after watching you that we went ahead right away!"))
 					

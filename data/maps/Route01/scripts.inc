@@ -896,7 +896,7 @@ Route1_Olive_Text_1:
 # 372 "data/maps/Route01/scripts.pory"
 	.string "{SPEAKER NAME_GIRL}Oh, hello! You're the one from the\n"
 	.string "raffle, yes…?\p"
-	.string "I must not have introduced myself. My\n"
+	.string "{SPEAKER NAME_OLIVE}I must not have introduced myself. My\n"
 	.string "name is {COLOR BLUE}Olive{COLOR DARK_GRAY}!\p"
 	.string "We watched your battle earlier… Yes,\n"
 	.string "{STR_VAR_1} and I.\p"

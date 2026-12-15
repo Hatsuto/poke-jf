@@ -311,7 +311,7 @@ script Route2_Trevenant
 	special(ShakeCamera)
 	waitstate
 	
-	msgbox(format("{COLOR LIGHT_BLUE}{SHADOW WHITE}It seems hard at work.\n"
+	msgbox(format("{COLOR LIGHT_BLUE}It seems hard at work.\n"
 		"Let's go around another way.")
 		, MSGBOX_AUTOCLOSE)
 }

@@ -400,7 +400,7 @@ ThymeGym_Sign_Text_0:
 
 ThymeGym_Shears_1_Text_0:
 # 107 "data/maps/InnerThyme_Gym/scripts.pory"
-	.string "{COLOR LIGHT_BLUE}{SHADOW WHITE}I don't need the shears in this room\n"
+	.string "{COLOR LIGHT_BLUE}I don't need the shears in this room\n"
 	.string "anymore.$"
 
 ThymeGym_Shears_1_Text_1:

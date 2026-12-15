@@ -2664,59 +2664,59 @@ ThymeForest_Back_Seed_Text_13:
 
 ThymeForest_Back_SheepBlock_Text_0:
 # 1115 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}It's fast asleep.$"
+	.string "{COLOR LIGHT_BLUE}It's fast asleep.$"
 
 ThymeForest_Back_SheepBlock_Text_1:
 # 1118 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}It's a sleepy sheepy.$"
+	.string "{COLOR LIGHT_BLUE}It's a sleepy sheepy.$"
 
 ThymeForest_Back_SheepBlock_Text_2:
 # 1121 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}It's a sheep, whom sleeps.$"
+	.string "{COLOR LIGHT_BLUE}It's a sheep, whom sleeps.$"
 
 ThymeForest_Back_SheepBlock_Text_3:
 # 1124 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Sheep counting sheep.$"
+	.string "{COLOR LIGHT_BLUE}Sheep counting sheep.$"
 
 ThymeForest_Back_SheepBlock_Text_4:
 # 1127 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}One,$"
+	.string "{COLOR LIGHT_BLUE}One,$"
 
 ThymeForest_Back_SheepBlock_Text_5:
 # 1130 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Two,$"
+	.string "{COLOR LIGHT_BLUE}Two,$"
 
 ThymeForest_Back_SheepBlock_Text_6:
 # 1133 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}There are only two sheep.$"
+	.string "{COLOR LIGHT_BLUE}There are only two sheep.$"
 
 ThymeForest_Back_SheepBlock_Text_7:
 # 1136 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Two sheeps asleep.$"
+	.string "{COLOR LIGHT_BLUE}Two sheeps asleep.$"
 
 ThymeForest_Back_SheepBlock_Text_8:
 # 1139 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Two sleeps asheep.$"
+	.string "{COLOR LIGHT_BLUE}Two sleeps asheep.$"
 
 ThymeForest_Back_SheepBlock_Text_9:
 # 1142 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Sheesp sleesp$"
+	.string "{COLOR LIGHT_BLUE}Sheesp sleesp$"
 
 ThymeForest_Back_SheepBlock_Text_10:
 # 1145 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}It's shleesp or be speep.$"
+	.string "{COLOR LIGHT_BLUE}It's shleesp or be speep.$"
 
 ThymeForest_Back_SheepBlock_Text_11:
 # 1148 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}And buddy,$"
+	.string "{COLOR LIGHT_BLUE}And buddy,$"
 
 ThymeForest_Back_SheepBlock_Text_12:
 # 1151 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}They's shpleesp$"
+	.string "{COLOR LIGHT_BLUE}They's shpleesp$"
 
 ThymeForest_Back_SheepBlock_Text_13:
 # 1154 "data/maps/ThymeForest_Back/scripts.pory"
-	.string "{COLOR LIGHT_GRAY}{SHADOW WHITE}Didn't something happen over at the\n"
+	.string "{COLOR LIGHT_BLUE}Didn't something happen over at the\n"
 	.string "entrance?$"
 
 ThymeForest_Back_Ambush_Text_0:

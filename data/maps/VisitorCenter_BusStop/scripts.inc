@@ -1,4 +1,6 @@
 VisitorCenter_BusStop_MapScripts::
+# 5 "data/maps/VisitorCenter_BusStop/scripts.pory"
+	map_script MAP_SCRIPT_ON_TRANSITION, VisCen_Street_OnTransition
 # 6 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, VisitorCenter_BusStop_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
@@ -9,106 +11,118 @@ VisitorCenter_BusStop_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 	.2byte 0
 
 
+VisCen_Street_OnTransition::
+# 14 "data/maps/VisitorCenter_BusStop/scripts.pory"
+	goto_if_eq VAR_VISCEN_STATE, 0, VisCen_Street_OpeningSetup
+	return
+
+
+VisCen_Street_OpeningSetup:
+# 19 "data/maps/VisitorCenter_BusStop/scripts.pory"
+	clearflag FLAG_SCENE_TEMP
+	return
+
+
 VisCen_Street_Opening::
-# 26 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 24 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	lock
-# 28 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 26 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	setrespawn HEAL_LOCATION_VISITOR_CENTER
-# 31 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 29 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay 15
-# 32 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 30 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	playse SE_LEDGE
-# 33 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 31 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement LOCALID_PLAYER, Player_ExitTruck
-# 34 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 32 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay 15
-# 35 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 33 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	playse SE_PIN
-# 36 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 34 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement 2, Common_Movement_ExclamationMark
-# 37 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 35 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	waitmovement LOCALID_PLAYER
-# 40 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 38 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
-# 41 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 39 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement 2, Mom_Approach
-# 42 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 40 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	waitmovement 0
-# 43 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 41 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	msgbox VisCen_Street_Opening_Text_0, MSGBOX_AUTOCLOSE
-# 52 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 50 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement 2, Mom_Deproach
-# 53 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 51 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	waitmovement 0
-# 54 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 52 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	playse SE_EXIT
-# 56 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 54 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	removeobject 2
-# 57 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 55 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
-# 58 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 56 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	setvar VAR_VISCEN_STATE, 1
-# 60 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 58 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay 12
-# 61 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 59 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
-# 62 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 60 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	release
 	end
 
 
 VisCen_Street_Truck::
-# 69 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 67 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	lock
-# 70 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 68 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	msgbox VisCen_Street_Truck_Text_0
-# 72 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 70 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	release
 	end
 
 
 VisCen_Street_Sign::
-# 78 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 76 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	lock
-# 79 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 77 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	msgbox VisCen_Street_Sign_Text_0, MSGBOX_SIGN
-# 82 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 80 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	release
 	end
 
 
-# 86 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 84 "data/maps/VisitorCenter_BusStop/scripts.pory"
 Player_ExitTruck:
-# 88 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 86 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	jump_right
-# 89 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 87 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	walk_up
-# 90 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 88 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay_16
-# 90 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 88 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	delay_16
 	step_end
 
-# 93 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 91 "data/maps/VisitorCenter_BusStop/scripts.pory"
 Mom_Approach:
-# 95 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 93 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	walk_down
-# 96 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 94 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	face_left
 	step_end
 
-# 99 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 97 "data/maps/VisitorCenter_BusStop/scripts.pory"
 Mom_Deproach:
-# 101 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 99 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	walk_up
-# 101 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 99 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	walk_up
-# 102 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 100 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	set_invisible
 	step_end
 
 VisCen_Street_Opening_Text_0:
-# 43 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 41 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	.string "{SPEAKER NAME_MOM}{PLAYER}, we're finally here!\n"
 	.string "Did you enjoy the ride?\p"
 	.string "I'm still not sure why you wanted to sit\n"
@@ -121,12 +135,12 @@ VisCen_Street_Opening_Text_0:
 	.string "Why don't you come meet them?$"
 
 VisCen_Street_Truck_Text_0:
-# 70 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 68 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	.string "It's a loading truck for the luggage.\p"
 	.string "It seemed a lot bigger from the inside.$"
 
 VisCen_Street_Sign_Text_0:
-# 79 "data/maps/VisitorCenter_BusStop/scripts.pory"
+# 77 "data/maps/VisitorCenter_BusStop/scripts.pory"
 	.string "It's a schedule for the bus route\n"
 	.string "around the Sekien region.\p"
 	.string "Looks like someone drew all over it,\n"
