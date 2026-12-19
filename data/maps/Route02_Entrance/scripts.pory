@@ -132,7 +132,8 @@ script Route2_MomEvent
 	applymovement(LOCALID_R2_MOM_CUTSCENE, Common_Movement_FaceRight)
 	waitmovement(0)
 	msgbox(format("…Just don't do anything too crazy, alright?\p"
-		"And be back before they get all this sorted out, or I'm leaving you here."))
+		"Maybe use some of that spending money on some Potions.\p"
+		"And be back before they get all this sorted out, or I'm leaving you here!"))
 	closemessage
 	applymovement(LOCALID_R2_MOM_CUTSCENE, Route2_Mom_Leave)
 	waitmovement(0)
@@ -145,7 +146,7 @@ script Route2_MomEvent
 }
 movement Route2_Player_ToMom
 {
-	walk_up
+	walk_up * 2
 	face_left
 }
 movement Route2_Mom_Arrive
@@ -280,7 +281,7 @@ script Route2_Teryn
 	closemessage
 	applymovement(LOCALID_R2_TERYN, Route2_Teryn_Aside)
 	waitmovement(0)
-	msgbox(format("And definitely don't follow me!\nI'll be back!"))
+	msgbox(format("And definitely don't follow me!\nI'll be back!"), MSGBOX_AUTOCLOSE)
 	applymovement(LOCALID_R2_TERYN, Route2_Teryn_Bookit)
 	waitmovement(0)
 	removeobject(LOCALID_R2_TERYN)

@@ -94,24 +94,23 @@ script VisCen_In_DoorBlock
 	if (flag(FLAG_PROF))
 	{
 		msgbox(format("You know, now that I get a good look at you…\p"
-			"Yeah, yeah… I can see it.\p"
-			"Hey, sorry for the rudeness earlier. Listen, you like raffles?\p"
-			"I-{PAUSE 8} We're holding one outside, a big Pokémon giveaway!\p"
+			"You like Pokémon, right? You're about the right size for it.\p"
+			"Hey, sorry for the rudeness earlier. Listen, you like free stuff?\p"
+			"We've got a raffle outside, a big Pokémon giveaway!\p"
 			"Why don't you hold onto this ticket and stop on by?"))
 	}
 	else
 	{
-		msgbox(format("You wouldn't wanna miss out on the Pokémon Raffle, would ya?\p"
-			"{FONT_SMALL}Yeah, yeah… looks about right…\p"
-			"{FONT_NORMAL}Why don't you take this ticket?"
-			"One free per tourist!"))
+		msgbox(format("You like Pokémon, right? There's a raffle outside for a free one!\p"
+			"Why don't you take this ticket?"
+			"Comes free with the tour!"))
 	}
 	setspeaker(SP_NAME_NONE)
 	
 	// Receive ticket
 	additem(ITEM_EON_TICKET,1)
 	playfanfare(MUS_RG_OBTAIN_KEY_ITEM)
-	msgbox(format("You received a Raffle Ticket from the"
+	msgbox(format("You received a Raffle Ticket 6 from the"
 		"{COLOR BLUE}strange professor{COLOR DARK_GRAY}!"))
 	waitfanfare
 	
@@ -184,17 +183,17 @@ script VisCen_In_Professor
 	if (!flag(FLAG_PROF))
 	{
 		lock
-		msgbox(format("No, these guys won't do…\p"
+		msgbox(format("Guess there's not a lot in this group…\p"
 			"Maybe someone with a little more…"))
 		call(Common_NPCNotice)
 		msgbox(format("Huh…? What's with the look, kid?\p"
-			"You never see a guy standin' around some plants before?"))
+			"A guy can't stand around some plants?"))
 		setflag(FLAG_PROF)
 	}
 	else
 	{
 		lock
-		msgbox(format("Surely one of these chumps have gotta be…"))
+		msgbox(format("Only made 6 of these, so I gotta make it count…"))
 		call(Common_NPCNotice)
 		msgbox(format("Yeah alright I get it, hey why don't you {COLOR RED}go outside{COLOR DARK_GRAY} to play, maybe?"))
 	}

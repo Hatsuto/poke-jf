@@ -136,21 +136,9 @@ script VisCen_RaffleStart
 		waitmovement(0)
 		
 		playbgm(MUS_GAME_CORNER, 1)
-		checkplayergender
-		if(var(VAR_RESULT) == 1)
-		{
-			msgbox(format("…This gal!!\n"
-				"{FONT_SMALL}What was your name, kid…?\p"
-				"{FONT_NORMAL}…{PLAYER}!\n"
-				"Please, step up and claim your prize!"))
-		}
-		else
-		{
-			msgbox(format("…This guy!!\n"
-				"{FONT_SMALL}What was your name, kid…?\p"
-				"{FONT_NORMAL}…{PLAYER}!\n"
-				"Please, step up and claim your prize!"))
-		}
+		msgbox(format("…Number {COLOR RED}6{COLOR DARK_GRAY}!!\p"
+			"Please, step up and claim your prize!"))
+		
 		setspeaker(SP_NAME_NONE)
 		applymovement(LOCALID_VC_PROF, Prof_WalkBehindBushes_2)
 		setflag(FLAG_EVENT_START)
@@ -158,32 +146,33 @@ script VisCen_RaffleStart
 	else // Event has started, player should not leave
 	{
 		call(Prof_Hop)
+		setspeaker(SP_NAME_UNKNOWN)
 		
 		if (!flag(FLAG_RIVAL_START)) // Starter has not yet been selected
 		{
 			switch(var(VAR_PROF_BEG))
 			{
 				case 0:
-					msgbox(format("{SPEAKER NAME_UNKNOWN}W-wait a moment! This is a once in a lifetime chance!")
+					msgbox(format("W-wait a moment! This is a once in a lifetime chance!")
 						,MSGBOX_AUTOCLOSE)
 					setvar(VAR_PROF_BEG,1)
 				case 1:
-					msgbox(format("{SPEAKER NAME_UNKNOWN}It's a free Pokémon!!\n"
+					msgbox(format("It's a free Pokémon!!\n"
 						"For free, kid!")
 						,MSGBOX_AUTOCLOSE)
 					setvar(VAR_PROF_BEG,2)
 				case 2:
-					msgbox(format("{SPEAKER NAME_UNKNOWN}You're old enough to start your own Pokémon Journey!\p"
+					msgbox(format("You're old enough to start your own Pokémon Journey!\p"
 						"Doesn't that sound exciting to you…?")
 						,MSGBOX_AUTOCLOSE)
 					setvar(VAR_PROF_BEG,3)
 				case 3:
-					msgbox(format("{SPEAKER NAME_UNKNOWN}N-Need to check with your mother first, maybe?\p"
-						"Don't worry, I'm sure she would be thrilled!")
+					msgbox(format("No need to check with your parents, alright?\p"
+						"Don't worry, I'm sure they'll be thrilled!")
 						,MSGBOX_AUTOCLOSE)
 					setvar(VAR_PROF_BEG,4)
 				default:
-					msgbox(format("{SPEAKER NAME_UNKNOWN}{FONT_SMALL}Kid, please, no one else in this crowd will cut it!\p"
+					msgbox(format("{FONT_SMALL}Kid, please. Just roll with it!\p"
 						"Even if it's just for show, I'm beggin' ya!")
 						,MSGBOX_AUTOCLOSE)
 			}
@@ -306,7 +295,7 @@ script VisCen_BallPick
 			playmoncry(VAR_STARTER,0)
 			waitmoncry
 			
-			msgbox(format("A cute kid, that one!\p"
+			msgbox(format("Yeah, that one's a real cutie!\p"
 				"What do you say? Wanna give that "
 				"{COLOR BLUE}Water type{COLOR DARK_GRAY}"
 				"Pokémon a good home?")
@@ -375,7 +364,7 @@ script VisCen_BallPick
 		applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceDown)
 		waitmovement(0)
 		msgbox(format("{SPEAKER NAME_UNKNOWN}Excellent choice by our big winner!\p"
-			"Now, will winners Number 2 and 3 step up as well?"))
+			"Now, will winners 2 and 3 step up as well?"))
 		closemessage
 		
 		// Liam steps up
@@ -437,12 +426,12 @@ script VisCen_BallPick
 		applymovement(LOCALID_VC_LIAM, Common_Movement_WalkInPlaceDown)
 		waitmovement(0)
 		setspeaker(SP_NAME_BOY)
-		msgbox(format("Partners, huh…? These Pokémon?"))
+		msgbox(format("Rare, huh…? Aren't these just the starters from\."))
 		closemessage
 		
 		applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceDown)
 		waitmovement(0)
-		msgbox(format("{SPEAKER NAME_UNKNOWN}That's right, your first Pokémon for a new journey!\p"
+		msgbox(format("{SPEAKER NAME_UNKNOWN}That's right, your RARE Pokémon for a new journey!\p"
 			"Much more exciting than some boring sightseeing, yeah?"))
 		closemessage
 		
@@ -455,7 +444,7 @@ script VisCen_BallPick
 		playse(SE_LEDGE)
 		applymovement(LOCALID_VC_PROF, Common_Movement_HopDown)
 		waitmovement(0)
-		msgbox(format("{SPEAKER NAME_UNKNOWN}…But I can already see the excitement in your child eyes!\p"
+		msgbox(format("{SPEAKER NAME_UNKNOWN}…Okay, well I can already see how excited you are!\p"
 			"You're itchin' to battle already, aren't ya {PLAYER}?")
 			,MSGBOX_YESNO)
 		
@@ -474,8 +463,7 @@ script VisCen_BallPick
 		{
 			applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceDown)
 			waitmovement(0)
-			msgbox(format("Hey, hey… just work with me a little, huh?\l"
-				"{FONT_SMALL}You just got a gift."))
+			msgbox(format("Come on, guys… just work with me a little, huh?"))
 			
 			random(2)
 			//Based on position, their movements change
@@ -534,7 +522,7 @@ script VisCen_BallPick
 				//Olive dialogue to battle transition
 				
 				msgbox(format("{SPEAKER NAME_GIRL}Well, it would be rude not to get to know each other, right?\p"
-					"I think {STR_VAR_3} wants to play…"))
+					"I think my new {STR_VAR_3} wants to play!"))
 				closemessage
 				applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceDown)
 				waitmovement(0)
@@ -631,7 +619,7 @@ script(local) Battle_Transition
 				format("{SPEAKER NAME_UNKNOWN}Alright, everyone watching? You're lookin' at the new Champ in the making!\p"
 					"{FONT_SMALL}Just put on a good show, kid."),
 				"Great, great. Good work.", //Loss (to player)
-				"Great, great. Good work.", //Victory (to player)
+				"Wow, um. I mean, good try.", //Victory (to player)
 				VisCen_Prof_PostBattle)
 	}
 }
@@ -648,7 +636,7 @@ text(local) VisCen_Olive_Intro
 }
 text(local) VisCen_Liam_Loss
 {
-	format("Man… and I was sure this was the one…")
+	format("Man… that's all they've got?")
 }
 text(local) VisCen_Olive_Loss
 {
@@ -771,7 +759,7 @@ script(local) VisCen_Prof_PostBattle
 	{
 		msgbox(format("{SPEAKER NAME_UNKNOWN}…Er. You alright, kid?\p"
 			"You gotta watch it, or your little guy's gonna hurt…\l"
-			"{FONT_SMALL}You only get one, alright?"))
+			"{FONT_SMALL}No replacements, you know?"))
 	}
 	closemessage
 	applymovement(LOCALID_VC_PROF, Common_Movement_WalkLeft)
@@ -808,16 +796,15 @@ script(local) VisCen_Closing_Event
 	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
 	waitmovement(0)
 	msgbox(format("{SPEAKER NAME_UNKNOWN}That's right, it's the latest and greatest in Pokémon Trainer Technology!\p"
-		"Well yeah, okay, maybe you've seen it before. Everyone's got one these days.\p"
-		"But I won't be hearing anything about those Pokétch apps or whatever!\l"
-		"This is complex technology, you know?"))
+		"Of course, it's my duty as a Professor to hand this junk out\.\p"
+		"I mean, this essential tool! Make sure you use it, okay?"))
 	applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceUp)
 	waitmovement(0)
 	msgbox(format("Now, just seeing Pokémon is fine, but you'll learn more by catching 'em.\p"
 		"The tour guides here probably have Pokéballs for you…"))
 	applymovement(LOCALID_VC_PROF, Common_Movement_WalkInPlaceLeft)
 	waitmovement(0)
-	msgbox(format("Hm? Why can't I give you some?\lYou're wringin' me dry here…"))
+	msgbox(format("Hm? No, I don't have any extra. What do I look like, a-"))
 	closemessage
 	
 	// intercom, set flags, rewarp to clear NPC's
@@ -920,7 +907,7 @@ script VisCen_Professor
 				msgbox(format("Come on… did you even try talking to the other two yet?\p"
 					"Competing with others your age is much more mentally stimulating.\p"
 					"Besides, I'm not really supposed to be involved in the{COLOR BLUE}"
-					"stud-{COLOR DARK_GRAY}\lin your Pokémon Journey.")
+					"experi-{COLOR DARK_GRAY}\lin your Pokémon Journey.")
 					,MSGBOX_AUTOCLOSE)
 				setflag(FLAG_PROF_REFUSE)
 			}
@@ -953,7 +940,7 @@ script VisCen_Liam
 	// Flavor text
 	if(!flag(FLAG_EVENT_START))
 	{
-		msgbox(format("He said I'm a winner, but it doesn't change my goals!\p"
+		msgbox(format("I won one apparently, but it doesn't change my goal!\p"
 			"I'll catch the strongest Pokémon out there!")
 			,MSGBOX_NPC)
 		applymovement(LOCALID_VC_LIAM, Common_Movement_FaceUp)
@@ -1121,7 +1108,7 @@ script VisCen_LassGramps
 		msgbox(format("{SPEAKER NAME_OLDMAN}Givin' away Pokémon for free… hah!"
 			"In my day, you had to wrangle your Pokémon with your own two hands!!"))
 		applymovement(LOCALID_VC_LASS,Common_Movement_WalkInPlaceDown)
-		msgbox(format("{SPEAKER NAME_GIRL}Is… that even remotely true?"))
+		msgbox(format("{SPEAKER NAME_GIRL}That's… Grandpa, how old are you again?"))
 	}
 	releaseall
 	end
