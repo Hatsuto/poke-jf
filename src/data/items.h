@@ -14369,8 +14369,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Raffle Ticket"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A ticket stub that's\n"
-            "been scribbled over.\n"
+            "A ticket stub that\n"
+            "was scribbled over.\n"
             "Unusable."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
