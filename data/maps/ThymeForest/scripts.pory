@@ -154,7 +154,6 @@ script(local) ThymeForest_Otaku_RateMyPokemon
 		msgbox(format("Wait… you're on the tour… just like me.\p"
 			"You walked by back at the Visitor Center… I saw you from the corner…"))
 	}
-	closemessage
 	msgbox(format("I didn't know you were a trainer. Then, maybe you can answer…\p"
 			"Morelull… do you think it was cute?")
 			,MSGBOX_YESNO)
@@ -252,8 +251,6 @@ script ThymeForest_TravelNurse
 			trainerbattle_single(TRAINER_THYMEFOREST_RENEE,
 				"Good, you are ready! Now, we battle!",
 				"Magnifique!", ThymeForest_PostNurseBattle)
-			release
-			end
 		}
 	}
 	else
@@ -264,7 +261,7 @@ script ThymeForest_TravelNurse
 		{
 			msgbox(format("Salut! Euh… Hello!\p"
 				"What is this? An amateur trainer, so deep in this forest?\p"
-				"And so little prepared! No Potions at all!!\p"
+				"And so little prepared! Where are your Potions??\p"
 				"Come, let this nurse rest your poor Pokémon!"))
 		}
 		else
@@ -276,12 +273,11 @@ script ThymeForest_TravelNurse
 		}
 		call(Common_EventScript_OutOfCenterPartyHeal)
 		
-		msgbox(format("I must depart! Take care of your Pokémon, for the sake of battling!"))
-		fadescreenswapbuffers(FADE_TO_BLACK)
-		removeobject(LOCALID_TF_RENEE)
-		fadescreenswapbuffers(FADE_FROM_BLACK)
-		release
-		end
+		msgbox("And now, of course\. \. \.")
+		
+		trainerbattle_single(TRAINER_THYMEFOREST_RENEE,
+			"A friendly battle!!",
+			"Magnifique!", ThymeForest_PostNurseBattle)
 	}
 }
 script(local) ThymeForest_PostNurseBattle
@@ -313,7 +309,7 @@ script ThymeForest_Boy
 script ThymeForest_LedgeBoy
 {
 	msgbox(format("Ow, ow… I fell down this ledge while trying to read that sign.\p"
-		"Now I have to go south through the village just to get back up…")
+		"Now I have to go through the village just to get back up…")
 		, MSGBOX_NPC)
 }
 

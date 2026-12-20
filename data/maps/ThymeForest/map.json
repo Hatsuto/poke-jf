@@ -327,31 +327,31 @@
     },
     {
       "type": "hidden_item",
-      "x": 20,
-      "y": 36,
+      "x": 16,
+      "y": 47,
       "elevation": 3,
       "item": "ITEM_TINY_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_THYME_FOREST_TINY_MUSHROOM_1"
     },
     {
       "type": "hidden_item",
-      "x": 41,
-      "y": 42,
+      "x": 35,
+      "y": 35,
       "elevation": 3,
       "item": "ITEM_TINY_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_THYME_FOREST_TINY_MUSHROOM_2"
     },
     {
       "type": "hidden_item",
-      "x": 35,
-      "y": 35,
+      "x": 50,
+      "y": 29,
       "elevation": 3,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_THYME_FOREST_POTION"
     },
     {
       "type": "hidden_item",
-      "x": 63,
+      "x": 64,
       "y": 39,
       "elevation": 3,
       "item": "ITEM_ZINC",

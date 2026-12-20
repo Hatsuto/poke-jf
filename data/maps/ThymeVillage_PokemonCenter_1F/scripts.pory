@@ -48,6 +48,7 @@ script Thyme_PokeCen_PC_Explainer
 	if (!flag(FLAG_PCTALK))
 	{
 		lock
+		faceplayer
 		msgbox(format("The Sekien PC network is for storing items and Pokémon with ease!\p"
 		"\.Er, sorry, force of habit. I used to work in marketing for the PSS.")
 			,MSGBOX_AUTOCLOSE)
@@ -58,6 +59,7 @@ script Thyme_PokeCen_PC_Explainer
 	else
 	{
 		lock
+		faceplayer
 		msgbox(format("Box tech has always been essential, so it's not a hard sell.\p"
 			"Even non-Centers might install a PC or two for convenience.")
 			,MSGBOX_AUTOCLOSE)
