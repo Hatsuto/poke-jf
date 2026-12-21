@@ -19,12 +19,10 @@ InnerThyme_HouseMan::
 # 21 "data/maps/InnerThyme_House1/scripts.pory"
 	goto_if_set FLAG_BADGE01_GET, InnerThyme_HouseMan_1
 # 27 "data/maps/InnerThyme_House1/scripts.pory"
-	compare VAR_INNERTHYME_STATE, 0xA0
-	goto_if_ge InnerThyme_HouseMan_2
-# 27 "data/maps/InnerThyme_House1/scripts.pory"
-	compare VAR_INNERTHYME_STATE, 0xC0
-	goto_if_lt InnerThyme_HouseMan_2
-# 37 "data/maps/InnerThyme_House1/scripts.pory"
+	compare VAR_INNERTHYME_STATE, 0x10
+	goto_if_ge InnerThyme_HouseMan_4
+InnerThyme_HouseMan_3:
+# 36 "data/maps/InnerThyme_House1/scripts.pory"
 	msgbox InnerThyme_HouseMan_Text_2, MSGBOX_NPC
 	return
 
@@ -37,6 +35,12 @@ InnerThyme_HouseMan_2:
 # 29 "data/maps/InnerThyme_House1/scripts.pory"
 	msgbox InnerThyme_HouseMan_Text_1, MSGBOX_NPC
 	return
+
+InnerThyme_HouseMan_4:
+# 27 "data/maps/InnerThyme_House1/scripts.pory"
+	compare VAR_INNERTHYME_STATE, 0xC0
+	goto_if_lt InnerThyme_HouseMan_2
+	goto InnerThyme_HouseMan_3
 
 
 InnerThyme_HouseLady_Text_0:
@@ -60,14 +64,14 @@ InnerThyme_HouseMan_Text_0:
 
 InnerThyme_HouseMan_Text_1:
 # 29 "data/maps/InnerThyme_House1/scripts.pory"
-	.string "What's that? Magic Seeds?\p"
-	.string "Hogwash… nothing magical about them,\n"
-	.string "to us folk, anyway.\p"
-	.string "{COLOR BLUE}Ask any of the Aroma Ladies{COLOR DARK_GRAY}, they'll tell\n"
-	.string "you all about 'em.$"
+	.string "What's that? Our leader?\p"
+	.string "What's an outsider like you askin'\n"
+	.string "around about him for?\p"
+	.string "Better not be one of those {COLOR RED}shady fellas{COLOR DARK_GRAY}\n"
+	.string "I seen skulkin' about the back woods.$"
 
 InnerThyme_HouseMan_Text_2:
-# 37 "data/maps/InnerThyme_House1/scripts.pory"
+# 36 "data/maps/InnerThyme_House1/scripts.pory"
 	.string "An outsider, are you?\p"
 	.string "I can tell, your type loves to just walk\n"
 	.string "in on private property.\p"

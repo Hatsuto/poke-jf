@@ -7,7 +7,7 @@ InnerThyme_Gym_MapScripts::
 
 InnerThyme_Gym_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
 # 13 "data/maps/InnerThyme_Gym/scripts.pory"
-	map_script_2 VAR_INNERTHYME_STATE, 0xA2, ThymeGym_ChampInTheMaking
+	map_script_2 VAR_INNERTHYME_STATE, 0x20, ThymeGym_ChampInTheMaking
 	.2byte 0
 
 
@@ -341,23 +341,25 @@ ThymeGym_Leader_Defeat::
 	waitmessage
 # 319 "data/maps/InnerThyme_Gym/scripts.pory"
 	call Common_EventScript_PlayGymBadgeFanfare
-# 321 "data/maps/InnerThyme_Gym/scripts.pory"
+# 320 "data/maps/InnerThyme_Gym/scripts.pory"
 	msgbox ThymeGym_Leader_Defeat_Text_1
-# 326 "data/maps/InnerThyme_Gym/scripts.pory"
-	setflag FLAG_BADGE01_GET
+# 322 "data/maps/InnerThyme_Gym/scripts.pory"
+	msgbox ThymeGym_Leader_Defeat_Text_2
 # 327 "data/maps/InnerThyme_Gym/scripts.pory"
-	clearflag FLAG_THYME_GYM_LEADER
+	setflag FLAG_BADGE01_GET
 # 328 "data/maps/InnerThyme_Gym/scripts.pory"
-	clearflag FLAG_THYME_GYM_TREVENANT
+	clearflag FLAG_THYME_GYM_LEADER
 # 329 "data/maps/InnerThyme_Gym/scripts.pory"
-	setvar VAR_0x8008, 1
+	clearflag FLAG_THYME_GYM_TREVENANT
 # 330 "data/maps/InnerThyme_Gym/scripts.pory"
-	setvar VAR_INNERTHYME_STATE, 0xB0
+	setvar VAR_0x8008, 1
 # 331 "data/maps/InnerThyme_Gym/scripts.pory"
+	setvar VAR_INNERTHYME_STATE, 0xB0
+# 332 "data/maps/InnerThyme_Gym/scripts.pory"
 	call Common_EventScript_SetGymTrainers
-# 333 "data/maps/InnerThyme_Gym/scripts.pory"
+# 334 "data/maps/InnerThyme_Gym/scripts.pory"
 	warp MAP_INNER_THYME, 4, 0, 0
-# 335 "data/maps/InnerThyme_Gym/scripts.pory"
+# 336 "data/maps/InnerThyme_Gym/scripts.pory"
 	release
 	end
 
@@ -581,7 +583,11 @@ ThymeGym_Leader_Defeat_Text_0:
 	.string "SANDALWOOD BADGE from Teryn.$"
 
 ThymeGym_Leader_Defeat_Text_1:
-# 321 "data/maps/InnerThyme_Gym/scripts.pory"
+# 320 "data/maps/InnerThyme_Gym/scripts.pory"
+	.string "{COLOR LIGHT_BLUE}Level cap increased to {COLOR RED}20{COLOR LIGHT_BLUE}!$"
+
+ThymeGym_Leader_Defeat_Text_2:
+# 322 "data/maps/InnerThyme_Gym/scripts.pory"
 	.string "{SPEAKER NAME_LEADER_1}Congratulations! I knew you could do\n"
 	.string "it!\p"
 	.string "It's been a while since we had a new\n"

@@ -1,5 +1,8 @@
 const LOCALID_NURSE = 2
 
+// Flags referenced:
+// 	FLAG_DAILY_MINT
+
 mapscripts InnerThyme_RestHouse_MapScripts
 {
 	MAP_SCRIPT_ON_TRANSITION: InnerThyme_RestHouse_OnTransition
@@ -55,16 +58,34 @@ script InnerThyme_Mart
 script InnerThyme_RestHouse_Man
 {
 	msgbox(format("Even though Thyme is officially part of the Sekien League,\p"
-		"The idea of foot traffic through these woods was unheard of.\p"
+		"The idea of foot traffic through these woods is unheard of.\p"
 		"It's better that the outpost near the road gets all that attention.")
 		,MSGBOX_NPC)
 }
 
 script InnerThyme_RestHouse_AromaLady
 {
+	lock
+	faceplayer
 	msgbox(format("Are you here to look at the flowers, too?\p"
-		"The sight is relaxing… and the smell is therapeutic, for Pokémon especially.")
-		,MSGBOX_NPC)
+		"The sight is relaxing… and the smell is therapeutic, for Pokémon especially."))
+
+	if (!flag(FLAG_DAILY_MINT))
+	{
+		msgbox(format("If you ever find them disagreeable\. let them have a sprig of this."))
+		
+		giveitem(ITEM_SERIOUS_MINT)
+		
+		msgbox(format("We always have extra, so check back tomorrow if you'd like another.")
+			, MSGBOX_AUTOCLOSE)
+		
+		setflag(FLAG_DAILY_MINT)
+		release
+		end
+	}
+	closemessage
+	release
+	end
 }
 
 script InnerThyme_RestHouse_Picknicker

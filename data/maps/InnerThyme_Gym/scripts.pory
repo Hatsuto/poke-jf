@@ -10,7 +10,7 @@ mapscripts InnerThyme_Gym_MapScripts
 	MAP_SCRIPT_ON_LOAD: ThymeGym_OnLoadTrees
 	MAP_SCRIPT_ON_FRAME_TABLE
 	[
-		VAR_INNERTHYME_STATE, 0xA2: ThymeGym_ChampInTheMaking
+		VAR_INNERTHYME_STATE, 0x20: ThymeGym_ChampInTheMaking
 	]
 }
 
@@ -317,6 +317,7 @@ script ThymeGym_Leader_Defeat
 	waitmessage
 	
 	call(Common_EventScript_PlayGymBadgeFanfare)
+	msgbox(format("{COLOR LIGHT_BLUE}Level cap increased to {COLOR RED}20{COLOR LIGHT_BLUE}!"))
 	
 	msgbox(format("{SPEAKER NAME_LEADER_1}Congratulations! I knew you could do it!\p"
 		"It's been a while since we had a new league challenger, you know.\p"
@@ -331,6 +332,7 @@ script ThymeGym_Leader_Defeat
 	call(Common_EventScript_SetGymTrainers)
 	
 	warp(MAP_INNER_THYME, 4, 0, 0)
+	waitstate
 	
 	release
 	end

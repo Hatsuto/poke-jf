@@ -24,12 +24,11 @@ script InnerThyme_HouseMan
 			"Besides, if we didn't welcome visitors, we'd just lock our doors!")
 			,MSGBOX_NPC)
 	}
-	elif (var(VAR_INNERTHYME_STATE) >= 0xA0 || var(VAR_INNERTHYME_STATE) < 0xC0)
+	elif (var(VAR_INNERTHYME_STATE) >= 0x10 && var(VAR_INNERTHYME_STATE) < 0xC0)
 	{
-		msgbox(format("What's that? Magic Seeds?\p"
-			"Hogwash… nothing magical about them, to us folk, anyway.\p"
-			"{COLOR BLUE}Ask any of the Aroma Ladies{COLOR DARK_GRAY},"
-			"they'll tell you all about 'em.")
+		msgbox(format("What's that? Our leader?\p"
+			"What's an outsider like you askin' around about him for?\p"
+			"Better not be one of those {COLOR RED}shady fellas{COLOR DARK_GRAY} I seen skulkin' about the back woods.")
 			,MSGBOX_NPC)
 	}
 	else

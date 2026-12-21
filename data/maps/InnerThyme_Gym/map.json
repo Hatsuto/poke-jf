@@ -55,7 +55,7 @@
     },
     {
       "local_id": "LOCALID_GYM1_HYPEMAN",
-      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
       "x": 4,
       "y": 17,
       "elevation": 3,

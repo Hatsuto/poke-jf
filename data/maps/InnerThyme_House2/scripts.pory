@@ -8,13 +8,12 @@ script InnerThyme_OldMan
 			"Lets outsiders in too often, but he cares for nature as much as any elder.")
 			,MSGBOX_NPC)
 	}
-	elif (var(VAR_INNERTHYME_STATE) >= 0xA0 || var(VAR_INNERTHYME_STATE) < 0xC0)
+	elif (var(VAR_INNERTHYME_STATE) >= 0x10 && var(VAR_INNERTHYME_STATE) < 0xC0)
 	{
-		msgbox(format("Young ones like you are always messing about the forest.\p"
-			"Trampling over {COLOR BLUE}grass that ain't grown tall yet,"
-			"bumping into trees,\p"
-			"{COLOR DARK_GRAY}Wouldn't be surprised if one of you"
-			"knocked something loose!")
+		msgbox("Young ones like you are always messing\n"
+			"about the forest.\p"
+			"Riling up the birds, shakin' down the\n"
+			"trees, like it's all some treasure hunt."
 			,MSGBOX_NPC)
 	}
 	else

@@ -135,17 +135,15 @@ ThymeForest_Otaku_RateMyPokemon:
 	msgbox ThymeForest_Otaku_RateMyPokemon_Text_1
 ThymeForest_Otaku_RateMyPokemon_1:
 # 157 "data/maps/ThymeForest/scripts.pory"
-	closemessage
-# 158 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_RateMyPokemon_Text_2, MSGBOX_YESNO
-# 162 "data/maps/ThymeForest/scripts.pory"
+# 161 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ThymeForest_Otaku_RateMyPokemon_6
-# 170 "data/maps/ThymeForest/scripts.pory"
+# 169 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_CUTE_BABY, 0
 	goto_if_gt ThymeForest_Otaku_RateMyPokemon_7
 ThymeForest_Otaku_RateMyPokemon_5:
-# 178 "data/maps/ThymeForest/scripts.pory"
+# 177 "data/maps/ThymeForest/scripts.pory"
 	goto ThymeForest_Otaku_Acceptance
 	return
 
@@ -157,215 +155,215 @@ ThymeForest_Otaku_RateMyPokemon_2:
 	goto ThymeForest_Otaku_RateMyPokemon_1
 
 ThymeForest_Otaku_RateMyPokemon_6:
-# 164 "data/maps/ThymeForest/scripts.pory"
+# 163 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_CUTE_BABY, 0
 	goto_if_eq ThymeForest_Otaku_RateMyPokemon_11
 ThymeForest_Otaku_RateMyPokemon_10:
-# 168 "data/maps/ThymeForest/scripts.pory"
+# 167 "data/maps/ThymeForest/scripts.pory"
 	goto ThymeForest_Otaku_Rejection
 	goto ThymeForest_Otaku_RateMyPokemon_5
 
 ThymeForest_Otaku_RateMyPokemon_7:
-# 172 "data/maps/ThymeForest/scripts.pory"
+# 171 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_RateMyPokemon_Text_3, MSGBOX_YESNO
-# 173 "data/maps/ThymeForest/scripts.pory"
+# 172 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ThymeForest_Otaku_RateMyPokemon_13
 	goto ThymeForest_Otaku_RateMyPokemon_5
 
 ThymeForest_Otaku_RateMyPokemon_11:
-# 166 "data/maps/ThymeForest/scripts.pory"
+# 165 "data/maps/ThymeForest/scripts.pory"
 	setvar VAR_CUTE_BABY, SPECIES_STUNFISK
 	goto ThymeForest_Otaku_RateMyPokemon_10
 
 ThymeForest_Otaku_RateMyPokemon_13:
-# 175 "data/maps/ThymeForest/scripts.pory"
+# 174 "data/maps/ThymeForest/scripts.pory"
 	goto ThymeForest_Otaku_Rejection
 	goto ThymeForest_Otaku_RateMyPokemon_5
 
 
 ThymeForest_Otaku_Rejection:
-# 182 "data/maps/ThymeForest/scripts.pory"
+# 181 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_Rejection_Text_0
-# 183 "data/maps/ThymeForest/scripts.pory"
+# 182 "data/maps/ThymeForest/scripts.pory"
 	goto ThymeForest_Otaku_PostScript
 	return
 
 
 ThymeForest_Otaku_Acceptance:
-# 187 "data/maps/ThymeForest/scripts.pory"
+# 186 "data/maps/ThymeForest/scripts.pory"
 	setvar VAR_CUTE_BABY, SPECIES_MORELULL
-# 188 "data/maps/ThymeForest/scripts.pory"
+# 187 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_Acceptance_Text_0
-# 189 "data/maps/ThymeForest/scripts.pory"
+# 188 "data/maps/ThymeForest/scripts.pory"
 	goto ThymeForest_Otaku_PostScript
 	return
 
 
 ThymeForest_Otaku_PostScript:
-# 193 "data/maps/ThymeForest/scripts.pory"
+# 192 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_PostScript_Text_0
-# 194 "data/maps/ThymeForest/scripts.pory"
+# 193 "data/maps/ThymeForest/scripts.pory"
 	closemessage
-# 195 "data/maps/ThymeForest/scripts.pory"
+# 194 "data/maps/ThymeForest/scripts.pory"
 	giveitem ITEM_FLUFFY_TAIL, 1
-# 196 "data/maps/ThymeForest/scripts.pory"
+# 195 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Otaku_PostScript_Text_1, MSGBOX_AUTOCLOSE
 	return
 
 
 ThymeForest_RiajuuF::
-# 202 "data/maps/ThymeForest/scripts.pory"
+# 201 "data/maps/ThymeForest/scripts.pory"
 	setspeaker SP_NAME_GIRL
-# 203 "data/maps/ThymeForest/scripts.pory"
+# 202 "data/maps/ThymeForest/scripts.pory"
 	goto_if_unset FLAG_TEMP_2, ThymeForest_RiajuuF_1
-# 213 "data/maps/ThymeForest/scripts.pory"
+# 212 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_RiajuuF_Text_1, MSGBOX_NPC
 	return
 
 ThymeForest_RiajuuF_1:
-# 205 "data/maps/ThymeForest/scripts.pory"
+# 204 "data/maps/ThymeForest/scripts.pory"
 	setflag FLAG_TEMP_2
-# 206 "data/maps/ThymeForest/scripts.pory"
+# 205 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_RiajuuF_Text_0, MSGBOX_NPC
 	return
 
 
 ThymeForest_TravelNurse::
-# 223 "data/maps/ThymeForest/scripts.pory"
+# 222 "data/maps/ThymeForest/scripts.pory"
 	lock
-# 224 "data/maps/ThymeForest/scripts.pory"
+# 223 "data/maps/ThymeForest/scripts.pory"
 	faceplayer
-# 225 "data/maps/ThymeForest/scripts.pory"
+# 224 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_ACTIVITY_TRACK, 5
 	goto_if_gt ThymeForest_TravelNurse_1
-# 235 "data/maps/ThymeForest/scripts.pory"
+# 234 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_ACTIVITY_TRACK, 0
 	goto_if_gt ThymeForest_TravelNurse_2
-# 259 "data/maps/ThymeForest/scripts.pory"
+# 258 "data/maps/ThymeForest/scripts.pory"
 	setvar VAR_ITEM_ID, ITEM_POTION
-# 260 "data/maps/ThymeForest/scripts.pory"
+# 259 "data/maps/ThymeForest/scripts.pory"
 	specialvar VAR_RESULT, CheckItemQuantity
-# 261 "data/maps/ThymeForest/scripts.pory"
+# 260 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ThymeForest_TravelNurse_10
-# 270 "data/maps/ThymeForest/scripts.pory"
+# 269 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_8
 ThymeForest_TravelNurse_9:
-# 275 "data/maps/ThymeForest/scripts.pory"
+# 274 "data/maps/ThymeForest/scripts.pory"
 	call Common_EventScript_OutOfCenterPartyHeal
-# 277 "data/maps/ThymeForest/scripts.pory"
+# 276 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_9
-# 279 "data/maps/ThymeForest/scripts.pory"
+# 278 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_RENEE, ThymeForest_TravelNurse_Text_10, ThymeForest_TravelNurse_Text_2, ThymeForest_PostNurseBattle
 	return
 
 ThymeForest_TravelNurse_1:
-# 227 "data/maps/ThymeForest/scripts.pory"
+# 226 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_0
-# 231 "data/maps/ThymeForest/scripts.pory"
+# 230 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_RENEE, ThymeForest_TravelNurse_Text_1, ThymeForest_TravelNurse_Text_2, ThymeForest_PostNurseBattle
 	return
 
 ThymeForest_TravelNurse_2:
-# 237 "data/maps/ThymeForest/scripts.pory"
+# 236 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_3, MSGBOX_YESNO
-# 242 "data/maps/ThymeForest/scripts.pory"
+# 241 "data/maps/ThymeForest/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ThymeForest_TravelNurse_6
-# 250 "data/maps/ThymeForest/scripts.pory"
+# 249 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_5, MSGBOX_AUTOCLOSE
-# 251 "data/maps/ThymeForest/scripts.pory"
+# 250 "data/maps/ThymeForest/scripts.pory"
 	call Common_EventScript_OutOfCenterPartyHeal
-# 252 "data/maps/ThymeForest/scripts.pory"
+# 251 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_RENEE, ThymeForest_TravelNurse_Text_6, ThymeForest_TravelNurse_Text_2, ThymeForest_PostNurseBattle
 	return
 
 ThymeForest_TravelNurse_6:
-# 244 "data/maps/ThymeForest/scripts.pory"
+# 243 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_RENEE, ThymeForest_TravelNurse_Text_4, ThymeForest_TravelNurse_Text_2, ThymeForest_PostNurseBattle
 	return
 
 ThymeForest_TravelNurse_10:
-# 263 "data/maps/ThymeForest/scripts.pory"
+# 262 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_TravelNurse_Text_7
 	goto ThymeForest_TravelNurse_9
 
 
 ThymeForest_PostNurseBattle:
-# 286 "data/maps/ThymeForest/scripts.pory"
+# 285 "data/maps/ThymeForest/scripts.pory"
 	lock
-# 287 "data/maps/ThymeForest/scripts.pory"
+# 286 "data/maps/ThymeForest/scripts.pory"
 	call Common_EventScript_OutOfCenterPartyHeal
-# 288 "data/maps/ThymeForest/scripts.pory"
+# 287 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_PostNurseBattle_Text_0, MSGBOX_AUTOCLOSE
-# 292 "data/maps/ThymeForest/scripts.pory"
+# 291 "data/maps/ThymeForest/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
-# 293 "data/maps/ThymeForest/scripts.pory"
+# 292 "data/maps/ThymeForest/scripts.pory"
 	removeobject LOCALID_TF_RENEE
-# 294 "data/maps/ThymeForest/scripts.pory"
+# 293 "data/maps/ThymeForest/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 295 "data/maps/ThymeForest/scripts.pory"
+# 294 "data/maps/ThymeForest/scripts.pory"
 	release
 	end
 
 
 ThymeForest_Boy::
-# 305 "data/maps/ThymeForest/scripts.pory"
+# 304 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Boy_Text_0, MSGBOX_NPC
 	return
 
 
 ThymeForest_LedgeBoy::
-# 312 "data/maps/ThymeForest/scripts.pory"
+# 311 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_LedgeBoy_Text_0, MSGBOX_NPC
 	return
 
 
 ThymeForest_BugCatcher_Andre::
-# 324 "data/maps/ThymeForest/scripts.pory"
+# 323 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_ANDRE, ThymeForest_BugCatcher_Andre_Text_0, ThymeForest_BugCatcher_Andre_Text_1
-# 328 "data/maps/ThymeForest/scripts.pory"
+# 327 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_BugCatcher_Andre_Text_2, MSGBOX_NPC
 	end
 
 
 ThymeForest_Youngster_Jacob::
-# 336 "data/maps/ThymeForest/scripts.pory"
+# 335 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_JACOB, ThymeForest_Youngster_Jacob_Text_0, ThymeForest_Youngster_Jacob_Text_1
-# 339 "data/maps/ThymeForest/scripts.pory"
+# 338 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Youngster_Jacob_Text_2, MSGBOX_NPC
 	end
 
 
 ThymeForest_Youngster_Cory::
-# 347 "data/maps/ThymeForest/scripts.pory"
+# 346 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_CORY, ThymeForest_Youngster_Cory_Text_0, ThymeForest_Youngster_Cory_Text_1
-# 350 "data/maps/ThymeForest/scripts.pory"
+# 349 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_Youngster_Cory_Text_2, MSGBOX_NPC
 	end
 
 
 ThymeForest_BugCatcher_Rove::
-# 358 "data/maps/ThymeForest/scripts.pory"
+# 357 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_ROVE, ThymeForest_BugCatcher_Rove_Text_0, ThymeForest_BugCatcher_Rove_Text_1
-# 361 "data/maps/ThymeForest/scripts.pory"
+# 360 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_BugCatcher_Rove_Text_2, MSGBOX_NPC
 	end
 
 
 ThymeForest_NinjaBoy_Cho::
-# 369 "data/maps/ThymeForest/scripts.pory"
+# 368 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_CHO, ThymeForest_NinjaBoy_Cho_Text_0, ThymeForest_NinjaBoy_Cho_Text_1
-# 372 "data/maps/ThymeForest/scripts.pory"
+# 371 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_NinjaBoy_Cho_Text_2, MSGBOX_NPC
 	end
 
 
 ThymeForest_AromaLady_Amanita::
-# 380 "data/maps/ThymeForest/scripts.pory"
+# 379 "data/maps/ThymeForest/scripts.pory"
 	trainerbattle_single TRAINER_THYMEFOREST_AMANITA, ThymeForest_AromaLady_Amanita_Text_0, ThymeForest_AromaLady_Amanita_Text_1
-# 384 "data/maps/ThymeForest/scripts.pory"
+# 383 "data/maps/ThymeForest/scripts.pory"
 	msgbox ThymeForest_AromaLady_Amanita_Text_2, MSGBOX_NPC
 	end
 
@@ -429,40 +427,40 @@ ThymeForest_Otaku_RateMyPokemon_Text_1:
 	.string "Center… I saw you from the corner…$"
 
 ThymeForest_Otaku_RateMyPokemon_Text_2:
-# 158 "data/maps/ThymeForest/scripts.pory"
+# 157 "data/maps/ThymeForest/scripts.pory"
 	.string "I didn't know you were a trainer. Then,\n"
 	.string "maybe you can answer…\p"
 	.string "Morelull… do you think it was cute?$"
 
 ThymeForest_Otaku_RateMyPokemon_Text_3:
-# 172 "data/maps/ThymeForest/scripts.pory"
+# 171 "data/maps/ThymeForest/scripts.pory"
 	.string "Really…? Even cuter than\n"
 	.string "{STR_VAR_1}…??$"
 
 ThymeForest_Otaku_Rejection_Text_0:
-# 182 "data/maps/ThymeForest/scripts.pory"
+# 181 "data/maps/ThymeForest/scripts.pory"
 	.string "Oh… I understand. Then… I need to keep\n"
 	.string "looking…$"
 
 ThymeForest_Otaku_Acceptance_Text_0:
-# 188 "data/maps/ThymeForest/scripts.pory"
+# 187 "data/maps/ThymeForest/scripts.pory"
 	.string "I see… so that is what a real trainer\n"
 	.string "thinks… hehe…$"
 
 ThymeForest_Otaku_PostScript_Text_0:
-# 193 "data/maps/ThymeForest/scripts.pory"
+# 192 "data/maps/ThymeForest/scripts.pory"
 	.string "Thank you for telling me. Why don't you\n"
 	.string "take this?$"
 
 ThymeForest_Otaku_PostScript_Text_1:
-# 196 "data/maps/ThymeForest/scripts.pory"
+# 195 "data/maps/ThymeForest/scripts.pory"
 	.string "{SPEAKER NAME_OTAKU}Pokémon like to play with these… even\n"
 	.string "wild ones.\p"
 	.string "I recommend using it if you don't want\n"
 	.string "to fight…$"
 
 ThymeForest_RiajuuF_Text_0:
-# 206 "data/maps/ThymeForest/scripts.pory"
+# 205 "data/maps/ThymeForest/scripts.pory"
 	.string "Hey, have you seen my boyfriend\n"
 	.string "around?\p"
 	.string "We're supposed to catch Pokémon\n"
@@ -471,7 +469,7 @@ ThymeForest_RiajuuF_Text_0:
 	.string "Maybe… no, I'm sure he'll be here soon.$"
 
 ThymeForest_RiajuuF_Text_1:
-# 213 "data/maps/ThymeForest/scripts.pory"
+# 212 "data/maps/ThymeForest/scripts.pory"
 	.string "We'll be fine. It's just a normal forest.\p"
 	.string "There's no such thing as ghosts, or\n"
 	.string "witches!\p"
@@ -479,7 +477,7 @@ ThymeForest_RiajuuF_Text_1:
 	.string "And witch-like Pokémon.$"
 
 ThymeForest_TravelNurse_Text_0:
-# 227 "data/maps/ThymeForest/scripts.pory"
+# 226 "data/maps/ThymeForest/scripts.pory"
 	.string "Salut! Euh… Hello!\p"
 	.string "What is this? An amateur trainer, so\n"
 	.string "deep in this forest?\p"
@@ -487,15 +485,15 @@ ThymeForest_TravelNurse_Text_0:
 	.string "with so many Potions!$"
 
 ThymeForest_TravelNurse_Text_1:
-# 232 "data/maps/ThymeForest/scripts.pory"
+# 231 "data/maps/ThymeForest/scripts.pory"
 	.string "Then surely, you are ready! We battle!$"
 
 ThymeForest_TravelNurse_Text_2:
-# 233 "data/maps/ThymeForest/scripts.pory"
+# 232 "data/maps/ThymeForest/scripts.pory"
 	.string "Magnifique!$"
 
 ThymeForest_TravelNurse_Text_3:
-# 237 "data/maps/ThymeForest/scripts.pory"
+# 236 "data/maps/ThymeForest/scripts.pory"
 	.string "Salut! Euh… Hello!\p"
 	.string "What is this? An amateur trainer, so\n"
 	.string "deep in this forest?\p"
@@ -503,20 +501,20 @@ ThymeForest_TravelNurse_Text_3:
 	.string "surely, you are already tired, no?$"
 
 ThymeForest_TravelNurse_Text_4:
-# 245 "data/maps/ThymeForest/scripts.pory"
+# 244 "data/maps/ThymeForest/scripts.pory"
 	.string "Truly, no…?\nThen, you are ready! We battle!$"
 
 ThymeForest_TravelNurse_Text_5:
-# 250 "data/maps/ThymeForest/scripts.pory"
+# 249 "data/maps/ThymeForest/scripts.pory"
 	.string "Then come, let this nurse rest your poor\n"
 	.string "Pokémon!$"
 
 ThymeForest_TravelNurse_Text_6:
-# 253 "data/maps/ThymeForest/scripts.pory"
+# 252 "data/maps/ThymeForest/scripts.pory"
 	.string "Good, you are ready! Now, we battle!$"
 
 ThymeForest_TravelNurse_Text_7:
-# 263 "data/maps/ThymeForest/scripts.pory"
+# 262 "data/maps/ThymeForest/scripts.pory"
 	.string "Salut! Euh… Hello!\p"
 	.string "What is this? An amateur trainer, so\n"
 	.string "deep in this forest?\p"
@@ -526,7 +524,7 @@ ThymeForest_TravelNurse_Text_7:
 	.string "Pokémon!$"
 
 ThymeForest_TravelNurse_Text_8:
-# 270 "data/maps/ThymeForest/scripts.pory"
+# 269 "data/maps/ThymeForest/scripts.pory"
 	.string "Salut! Euh… Hello!\p"
 	.string "What is this? An amateur trainer, so\n"
 	.string "deep in this forest?\p"
@@ -535,22 +533,22 @@ ThymeForest_TravelNurse_Text_8:
 	.string "Come, let this nurse rest your Pokémon!$"
 
 ThymeForest_TravelNurse_Text_9:
-# 277 "data/maps/ThymeForest/scripts.pory"
+# 276 "data/maps/ThymeForest/scripts.pory"
 	.string "And now, of course… … …$"
 
 ThymeForest_TravelNurse_Text_10:
-# 280 "data/maps/ThymeForest/scripts.pory"
+# 279 "data/maps/ThymeForest/scripts.pory"
 	.string "A friendly battle!!$"
 
 ThymeForest_PostNurseBattle_Text_0:
-# 288 "data/maps/ThymeForest/scripts.pory"
+# 287 "data/maps/ThymeForest/scripts.pory"
 	.string "Thank you for a wonderful battle.\p"
 	.string "I must depart, but you must continue to\n"
 	.string "grow strong!\p"
 	.string "The {COLOR RED}SBC{COLOR DARK_GRAY} will be waiting for you!$"
 
 ThymeForest_Boy_Text_0:
-# 305 "data/maps/ThymeForest/scripts.pory"
+# 304 "data/maps/ThymeForest/scripts.pory"
 	.string "I'll let you in on a Pokémon fact. Think\n"
 	.string "of it like a tip, for trainers!\p"
 	.string "In every habitat, there's usually one\n"
@@ -560,53 +558,53 @@ ThymeForest_Boy_Text_0:
 	.string "be lucky to find one.$"
 
 ThymeForest_LedgeBoy_Text_0:
-# 312 "data/maps/ThymeForest/scripts.pory"
+# 311 "data/maps/ThymeForest/scripts.pory"
 	.string "Ow, ow… I fell down this ledge while\n"
 	.string "trying to read that sign.\p"
 	.string "Now I have to go through the village\n"
 	.string "just to get back up…$"
 
 ThymeForest_BugCatcher_Andre_Text_0:
-# 325 "data/maps/ThymeForest/scripts.pory"
+# 324 "data/maps/ThymeForest/scripts.pory"
 	.string "Hey, I see you there!\n"
 	.string "You ain't sneaking past me!$"
 
 ThymeForest_BugCatcher_Andre_Text_1:
-# 327 "data/maps/ThymeForest/scripts.pory"
+# 326 "data/maps/ThymeForest/scripts.pory"
 	.string "…Not that I can stop you.$"
 
 ThymeForest_BugCatcher_Andre_Text_2:
-# 328 "data/maps/ThymeForest/scripts.pory"
+# 327 "data/maps/ThymeForest/scripts.pory"
 	.string "Trainers like me are always itchin' to\n"
 	.string "battle!\p"
 	.string "Or… maybe I just got some bug bites.$"
 
 ThymeForest_Youngster_Jacob_Text_0:
-# 337 "data/maps/ThymeForest/scripts.pory"
+# 336 "data/maps/ThymeForest/scripts.pory"
 	.string "You don't look familiar. Sneak off from\n"
 	.string "the tour?$"
 
 ThymeForest_Youngster_Jacob_Text_1:
-# 338 "data/maps/ThymeForest/scripts.pory"
+# 337 "data/maps/ThymeForest/scripts.pory"
 	.string "That any way to treat a local??$"
 
 ThymeForest_Youngster_Jacob_Text_2:
-# 339 "data/maps/ThymeForest/scripts.pory"
+# 338 "data/maps/ThymeForest/scripts.pory"
 	.string "Not many people come through here.\p"
 	.string "Too much wild Pokémon scares off you\n"
 	.string "city folk.$"
 
 ThymeForest_Youngster_Cory_Text_0:
-# 348 "data/maps/ThymeForest/scripts.pory"
+# 347 "data/maps/ThymeForest/scripts.pory"
 	.string "Whoa, wait! Watch where you're\n"
 	.string "stepping!$"
 
 ThymeForest_Youngster_Cory_Text_1:
-# 349 "data/maps/ThymeForest/scripts.pory"
+# 348 "data/maps/ThymeForest/scripts.pory"
 	.string "Gosh dangit.$"
 
 ThymeForest_Youngster_Cory_Text_2:
-# 350 "data/maps/ThymeForest/scripts.pory"
+# 349 "data/maps/ThymeForest/scripts.pory"
 	.string "I'm looking through the grass for\n"
 	.string "Items.\p"
 	.string "Suspicious spaces, out-of-place rocks\n"
@@ -614,47 +612,47 @@ ThymeForest_Youngster_Cory_Text_2:
 	.string "look.$"
 
 ThymeForest_BugCatcher_Rove_Text_0:
-# 359 "data/maps/ThymeForest/scripts.pory"
+# 358 "data/maps/ThymeForest/scripts.pory"
 	.string "Can you handle my newly evolved\n"
 	.string "Pokémon!?$"
 
 ThymeForest_BugCatcher_Rove_Text_1:
-# 360 "data/maps/ThymeForest/scripts.pory"
+# 359 "data/maps/ThymeForest/scripts.pory"
 	.string "I think I liked 'em better as Wurmple…$"
 
 ThymeForest_BugCatcher_Rove_Text_2:
-# 361 "data/maps/ThymeForest/scripts.pory"
+# 360 "data/maps/ThymeForest/scripts.pory"
 	.string "The cool thing about Bug Pokémon is how\n"
 	.string "fast they evolve.\p"
 	.string "'Course, that also means they're done\n"
 	.string "evolving pretty darn early.$"
 
 ThymeForest_NinjaBoy_Cho_Text_0:
-# 370 "data/maps/ThymeForest/scripts.pory"
+# 369 "data/maps/ThymeForest/scripts.pory"
 	.string "To come all the way back here… you fool!$"
 
 ThymeForest_NinjaBoy_Cho_Text_1:
-# 371 "data/maps/ThymeForest/scripts.pory"
+# 370 "data/maps/ThymeForest/scripts.pory"
 	.string "Ack… why did you even come this way…$"
 
 ThymeForest_NinjaBoy_Cho_Text_2:
-# 372 "data/maps/ThymeForest/scripts.pory"
+# 371 "data/maps/ThymeForest/scripts.pory"
 	.string "Did you think I was hiding an item here,\n"
 	.string "maybe?\p"
 	.string "No… this is just where I like to hang\n"
 	.string "out…$"
 
 ThymeForest_AromaLady_Amanita_Text_0:
-# 381 "data/maps/ThymeForest/scripts.pory"
+# 380 "data/maps/ThymeForest/scripts.pory"
 	.string "Oh my, you're not from the village…\p"
 	.string "Would you like me to show you the way\n"
 	.string "back?$"
 
 ThymeForest_AromaLady_Amanita_Text_1:
-# 383 "data/maps/ThymeForest/scripts.pory"
+# 382 "data/maps/ThymeForest/scripts.pory"
 	.string "Oh! Well, I suppose you'll do fine.$"
 
 ThymeForest_AromaLady_Amanita_Text_2:
-# 384 "data/maps/ThymeForest/scripts.pory"
+# 383 "data/maps/ThymeForest/scripts.pory"
 	.string "Tourists don't usually come this way.\n"
 	.string "You must be here for a good reason.$"

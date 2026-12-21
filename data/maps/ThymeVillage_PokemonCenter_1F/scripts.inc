@@ -41,11 +41,13 @@ Thyme_PokeCen_Woman::
 Thyme_PokeCen_PC_Explainer::
 # 48 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	goto_if_unset FLAG_TEMP_1, Thyme_PokeCen_PC_Explainer_1
-# 60 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
-	lock
 # 61 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+	lock
+# 62 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+	faceplayer
+# 63 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	msgbox Thyme_PokeCen_PC_Explainer_Text_1, MSGBOX_AUTOCLOSE
-# 64 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 66 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
@@ -53,22 +55,24 @@ Thyme_PokeCen_PC_Explainer_1:
 # 50 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	lock
 # 51 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+	faceplayer
+# 52 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	msgbox Thyme_PokeCen_PC_Explainer_Text_0, MSGBOX_AUTOCLOSE
-# 54 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
-	setflag FLAG_TEMP_1
 # 55 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+	setflag FLAG_TEMP_1
+# 56 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
 
 Thyme_PokeCen_Lass::
-# 71 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 73 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	msgbox Thyme_PokeCen_Lass_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_PokeCen_Gramps::
-# 80 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 82 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	msgbox Thyme_PokeCen_Gramps_Text_0, MSGBOX_NPC
 	return
 
@@ -88,21 +92,21 @@ Thyme_PokeCen_Woman_Text_0:
 	.string "an emergency.$"
 
 Thyme_PokeCen_PC_Explainer_Text_0:
-# 51 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 52 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	.string "The Sekien PC network is for storing\n"
 	.string "items and Pokémon with ease!\p"
 	.string "…Er, sorry, force of habit. I used to\n"
 	.string "work in marketing for the PSS.$"
 
 Thyme_PokeCen_PC_Explainer_Text_1:
-# 61 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 63 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	.string "Box tech has always been essential, so\n"
 	.string "it's not a hard sell.\p"
 	.string "Even non-Centers might install a PC or\n"
 	.string "two for convenience.$"
 
 Thyme_PokeCen_Lass_Text_0:
-# 71 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 73 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	.string "{SPEAKER NAME_GIRL}Lots of famous people are from Sekien,\n"
 	.string "so it gets a lot of visitors.\p"
 	.string "This is a first for me, but Thyme is\n"
@@ -113,7 +117,7 @@ Thyme_PokeCen_Lass_Text_0:
 	.string "stuff like that.$"
 
 Thyme_PokeCen_Gramps_Text_0:
-# 80 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
+# 82 "data/maps/ThymeVillage_PokemonCenter_1F/scripts.pory"
 	.string "{SPEAKER NAME_OLDMAN}So they say this is Thyme? Hogwash!\p"
 	.string "The real natives of Thyme would never\n"
 	.string "let 'em build a darned bus stop!$"

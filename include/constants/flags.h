@@ -64,7 +64,7 @@
 #define FLAG_THYME_TOUR_NPC             0x28 // Thyme tour group visibility
 #define FLAG_ROUTE_2_TERYN              0x29 // Teryn cameo visibility
 #define FLAG_THYME_GRUNT                0x2A // [!]
-#define FLAG_THYME_FOREST_TRIAL         0x2B // End of gym trial
+#define FLAG_THYME_FREE_MINT            0x2B // Rest house min
 #define FLAG_THYME_GYM_TREE             0x2C // First tree to prevent soft-locking
 #define FLAG_THYME_GYM_TREVENANT        0x2D // Trevenants outside gym
 #define FLAG_THYME_GYM_LEADER           0x2E // Leader outside gym
@@ -1602,7 +1602,7 @@
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
 #define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
-#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
+#define FLAG_DAILY_MINT                             (DAILY_FLAGS_START + 0x0)  // ** Thyme village free mint lady
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
 #define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag

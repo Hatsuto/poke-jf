@@ -66,7 +66,7 @@ script InnerThyme_GymEvent
 	msgbox("{SPEAKER NAME_LEADER_1}Now, just wait!")
 	closemessage
 	
-	fadescreen(FADE_TO_BLACK)
+	fadescreenswapbuffers(FADE_TO_BLACK)
 	setobjectxyperm(LOCALID_IT_TERYN, 21, 17)
 	setobjectmovementtype(LOCALID_IT_TERYN, MOVEMENT_TYPE_FACE_DOWN)
 	
@@ -91,7 +91,7 @@ script InnerThyme_GymEvent
 	playse(SE_M_ROCK_THROW)
 	waitse
 	delay(32)
-	fadescreen(FADE_FROM_BLACK)
+	fadescreenswapbuffers(FADE_FROM_BLACK)
 	delay(32)
 	playmoncry(SPECIES_TREVENANT, 0)
 	
@@ -230,6 +230,7 @@ script InnerThyme_GymEvent
 	setvar(VAR_THYME_STATE, 5)
 	
 	warp(MAP_INNER_THYME, 0xFF, PostGym_X, PostGym_Y)
+	waitstate
 	
 	release
 	end
