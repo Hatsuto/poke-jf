@@ -1,0 +1,1434 @@
+const DeepThymeTree_X = 62
+const DeepThymeTree_Y = 5
+
+const DeepThymeTrevenant_X = 53
+const DeepThymeTrevenant_Y = 7
+
+const ThankPos_X = 7
+const ThankPos_Y = 11
+
+const SentretPos_X = 56
+const SentretPos_Y = 8
+
+const Liam = 0
+const Olive = 1
+
+const SeedPos_X = 57
+const SeedPos_Y = 24
+
+const RivalPos_X = 33
+const RivalPos_Y = 23 //22 if mon in space
+
+//Known states
+const Event_0 = 0x11 // teryn -> swift
+const Event_1 = 0x12 // swift -> maple
+const Event_2 = 0x13 // maple -> sentret
+const Event_3 = 0x14 // sentret -> seed
+const Event_4 = 0x15 // seed -> ambush
+const Event_5 = 0x16 // ambush -> final
+const Event_Clear = 0x20
+
+const FLAG_PLAYER_POS = FLAG_TEMP_1
+const FLAG_SWIFT_POS = FLAG_TEMP_2
+const FLAG_MAPLE_TALK = FLAG_TEMP_3 //maybe unused
+const FLAG_TREVENANT_BATTLE = FLAG_TEMP_4
+const FLAG_RIVAL = FLAG_TEMP_5
+const FLAG_RIVAL_TALKED = FLAG_TEMP_6
+
+const VAR_PLAYER_X = VAR_TEMP_0
+const VAR_PLAYER_Y = VAR_TEMP_1
+const VAR_LAST_HINT = VAR_TEMP_2
+const VAR_RIVAL_ID = VAR_TEMP_3
+const VAR_SHEEP = VAR_TEMP_4
+const VAR_SPECIES = VAR_TEMP_5
+const VAR_SPECIES_PLAYERMON = VAR_TEMP_6
+const VAR_SPECIES_PLAYERMON_GFX = VAR_TEMP_7
+
+mapscripts ThymeForest_Back_MapScripts
+{
+	MAP_SCRIPT_ON_LOAD: ThymeForest_Back_TreeBlock
+	MAP_SCRIPT_ON_TRANSITION: ThymeForest_Back_TrialSetup
+	MAP_SCRIPT_ON_RESUME: ThymeForest_Back_FromBattle
+}
+
+script ThymeForest_Back_TreeBlock
+{ //For the thyme being, this is always true. Won't "unlock" until very lategame
+	setmetatile(DeepThymeTree_X, DeepThymeTree_Y, 0x1E, 0x1)
+	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y, 0x1F, 0x1)
+	setmetatile(DeepThymeTree_X, DeepThymeTree_Y + 1, 0x26, 0x1)
+	setmetatile(DeepThymeTree_X + 1, DeepThymeTree_Y + 1, 0x27, 0x1)
+
+	//Fake tree for trial only
+	if (var(VAR_INNERTHYME_STATE) < Event_2)
+	{
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x1E, 0x1)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x1F, 0x1)
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x26, 0x1)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x27, 0x1)
+	}
+}
+
+script ThymeForest_Back_TrialSetup
+{
+	if (var(VAR_INNERTHYME_STATE) < Event_1)
+	{
+		setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_UP)
+		setobjectxy(LOCALID_TF_WINGULL, 9, 12)
+		setobjectxyperm(LOCALID_TF_WINGULL, 9, 12)
+		setflag(FLAG_SWIFT_POS)
+	}
+	elif (flag(FLAG_THYME_TOUR_NPC))
+	{
+		setflag(FLAG_SWIFT_POS)
+	}
+}
+
+script ThymeForest_Back_FromBattle
+{
+	if (flag(FLAG_TREVENANT_BATTLE))
+	{
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y, 0x01, 0)
+		setmetatile(DeepThymeTrevenant_X, DeepThymeTrevenant_Y + 1, 0x04, 0)
+		setmetatile(DeepThymeTrevenant_X + 1, DeepThymeTrevenant_Y + 1, 0x04, 0)
+		clearflag(FLAG_TREVENANT_BATTLE)
+	}
+}
+
+//***************
+//TRIAL EVENTS
+//***************
+
+script ThymeForest_BackEntrance_Left
+{
+	setflag(FLAG_PLAYER_POS)
+	goto(ThymeForest_BackEntrance)
+}
+
+script ThymeForest_BackEntrance
+{
+	lock
+	//dialogue
+	msgbox(format("H-Hey now, hold on you two!!"), MSGBOX_AUTOCLOSE)
+	
+	//sentret runs off
+	playmoncry(SPECIES_SENTRET, 0)
+	applymovement(LOCALID_TF_SENTRET_1, ThymeForest_SentretRun_1)
+	waitmoncry
+	delay(16)
+	playmoncry(SPECIES_PHANTUMP, 0)
+	applymovement(LOCALID_TF_PHANTUMP_1, ThymeForest_PhantumpPursue_1)
+	waitmovement(0)
+	
+	msgbox(format("Hey! Wait, come back…! Aw, nuts…"), MSGBOX_AUTOCLOSE)
+	playse(SE_PIN)
+	if (flag(FLAG_PLAYER_POS))
+	{
+		applymovement(LOCALID_TF_TERYN, ThymeForest_Teryn_Move2)
+	}
+	else
+	{
+		applymovement(LOCALID_TF_TERYN, ThymeForest_Teryn_Move1)
+	}
+	waitmovement
+	delay(16)
+	
+	removeobject(LOCALID_TF_SENTRET_1)
+	removeobject(LOCALID_TF_PHANTUMP_1)
+	
+	msgbox(format("Oh… It's you! Have they figured out anything\.?\p"
+		"\.{PAUSE 8} \.{PAUSE 8} \.{PAUSE 8} No, huh? The villagers weren't much help either…\p"
+		"But, I was thinking, if we prove that we're friends of the forest, maybe they'd open up?\p"
+		"That's when I saw {COLOR BLUE}that Sentret{COLOR DARK_GRAY} stealing something from a Phantump!\p"
+		"You're\.a trainer, right? Do you think you could help?"),
+		MSGBOX_AUTOCLOSE)
+	
+	setvar(VAR_INNERTHYME_STATE, 0x11)
+	
+	release
+	end
+}
+movement ThymeForest_SentretRun_1
+{
+	jump_in_place_right
+	jump_in_place_right
+	delay_8
+	walk_faster_left * 10
+}
+movement ThymeForest_PhantumpPursue_1
+{
+	emote_exclamation_mark
+	delay_16
+	walk_fast_left * 10
+}
+movement ThymeForest_Teryn_Move1
+{
+	emote_exclamation_mark
+	delay_16
+	walk_in_place_down
+}
+movement ThymeForest_Teryn_Move2
+{
+	emote_exclamation_mark
+	delay_16 * 2
+	face_down
+	delay_16
+	walk_fast_left
+	walk_in_place_down
+}
+
+script ThymeForest_BackEntrance_Teryn
+{
+	lock
+	faceplayer
+	msgbox(format("Sorry to make you come all the way out here\.\p"
+		"If anyone else follows, I'll let them know you're on the case!"),
+		MSGBOX_NPC)
+	release
+	end
+}
+
+//*************
+// Regular NPCs
+//*************
+script ThymeForest_Lady
+{
+	lock
+	faceplayer
+	if (var(VAR_INNERTHYME_STATE) < Event_Clear && var(VAR_INNERTHYME_STATE) > VAR_LAST_HINT)
+	{
+		if (var(VAR_LAST_HINT) == 0)
+		{
+			msgbox(format("Oh, hello. Are you lost in these woods?\p"
+				"Hm? You're looking for a phantump\.?\nOh. I understand."))		
+		}
+		else
+		{
+			msgbox(format("Hello again. Have you not found what you're looking for?"))
+		}
+		
+		switch(var(VAR_INNERTHYME_STATE))
+		{
+			case Event_0:
+				msgbox(format("I believe I saw one of those children fly to the"
+					"{COLOR RED}west side{COLOR DARK_GRAY} of the wood."))
+			case Event_1:
+				msgbox(format("I believe I saw that child fly to the"
+					"{COLOR RED}east side{COLOR DARK_GRAY} of the wood."))
+			case Event_2:			
+				msgbox(format("They have not come back this way since I saw them flee {COLOR RED}east{COLOR DARK_GRAY}.\l"
+					"Perhaps you are nearing the end of your chase."))
+		}
+		
+		msgbox(format("Good luck on your trial!"), MSGBOX_AUTOCLOSE)
+		release
+		end
+	}
+	else
+	{
+		msgbox(format("Have you met our Leader yet?\nBecause I know they've met you.\p"
+			"They're always watching the forest, even when you don't think so.")
+			,MSGBOX_NPC)
+	}
+}
+
+//*************
+// Trainers
+//*************
+
+//lileep lv10
+script ThymeForest_NinjaBoy_Taneguchi
+{
+	trainerbattle_single(TRAINER_THYMEFOREST_TANEGUCHI,
+			format("Intruder! What are you doing in our forest?"),
+			format("Just wait 'til the Leader hears about this…"))
+	msgbox(format("I'm keeping watch over the Pokémon. Don't cause any trouble!")
+		, MSGBOX_NPC)
+	end
+}
+
+//AI: setup; foongus 8, phantump 8
+script ThymeForest_HexManiac_Ginger
+{
+	trainerbattle_single(TRAINER_THYMEFOREST_GINGER,
+			format("Looking for something…?"),
+			format("It wasn't me, was it?"))
+	msgbox(format("The forest is yet deeper than this.\p"
+		"But you… I don't think you should go there yet.")
+		, MSGBOX_NPC)
+	end
+}
+
+//*************
+// Tour NPCs
+//*************
+script ThymeForest_Birdman_Temp
+{
+	lock
+	faceplayer
+	msgbox(format("{SPEAKER NAME_MAN}Hey, trainer, could you give me a hand?")
+		, MSGBOX_NPC)
+	end
+}
+script ThymeForest_Birdman
+{
+	lock
+	faceplayer
+	msgbox(format("{SPEAKER NAME_BIRDMAN}Wingull and I thought we heard something out here…\p"
+		"But next we knew it, we'd gotten separated from the tour group.\p"
+		"One thing led to another, and Wingull got all riled up…\p"
+		"But there's nothing like a good battle to calm down, so thanks!\p"
+		"You're that kid from the tour group, right? Get separated from your Mom…?\p"
+		"Wingull and I can find our way back, so don't worry about us!"))
+	closemessage
+	release
+	end
+}
+
+script ThymeForest_Wingull
+{
+	lock
+	faceplayer
+	if(!flag(FLAG_THYME_FOREST_BIRDFIGHT))
+	{
+		setflag(FLAG_NO_CAPTURE)
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_ExclamationMark)
+		playmoncry(SPECIES_WINGULL, 0)
+		
+		goto(ThymeForest_BirdFight)
+	}
+	playmoncry(SPECIES_WINGULL, 0)
+	applymovement(LOCALID_TF_WINGULL, Common_Movement_QuestionMark)
+	waitmovement(0)
+	release
+	end
+}
+
+script ThymeForest_Fletchling
+{
+	lock
+	faceplayer
+	setflag(FLAG_NO_CAPTURE) //Trainer's mon involved
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	waitmovement
+	applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	playmoncry(SPECIES_FLETCHLING, 0)
+	
+	goto(ThymeForest_BirdFight)
+}
+script(local) ThymeForest_BirdFight
+{
+	waitmoncry
+	delay(30)
+	
+	//Birds turn based on player position since faceplayer is only for the active obj
+	if (var(VAR_PLAYER_X) < ThankPos_X + 2) //Behind or below Leftmost bird
+	{
+		if (var(VAR_LAST_TALKED) != LOCALID_TF_FLETCH_1)
+		{
+			if (var(VAR_PLAYER_X) == ThankPos_X)
+			{
+				applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceLeft)
+			}
+			else
+			{
+				applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceDown)
+			}
+			delay(6)
+		}
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceLeft)
+		delay(6)
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceLeft)
+	}
+	elif (var(VAR_PLAYER_X) > ThankPos_X + 3) //Behind or below Rightmost bird
+	{
+		if (var(VAR_LAST_TALKED) != LOCALID_TF_FLETCH_3)
+		{
+			if (var(VAR_PLAYER_X) == ThankPos_X)
+			{
+				applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceRight)
+			}
+			else
+			{
+				applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceDown)
+			}
+			delay(6)
+		}
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceRight)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceRight)
+	}
+	else //Below group
+	{
+		//Visibly only moves "the other" of the two bottom birds
+		applymovement(LOCALID_TF_WINGULL, Common_Movement_FaceDown)
+		applymovement(LOCALID_TF_FLETCH_2, Common_Movement_FaceDown)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_1, Common_Movement_FaceDown)
+		delay(6)
+		applymovement(LOCALID_TF_FLETCH_3, Common_Movement_FaceDown)
+	}
+	delay(30)
+	
+	//Double battle against wingull, fletchling. No capture permitted because it's a trainer's
+	setwildbattle(SPECIES_WINGULL, 9, ITEM_NONE, SPECIES_FLETCHLING, 8, ITEM_NONE)
+	dowildbattle
+	setvar(VAR_INNERTHYME_STATE, Event_1)
+	clearflag(FLAG_NO_CAPTURE)
+	clearflag(FLAG_SWIFT_POS)
+	addobject(LOCALID_TF_SWIFT)
+	removeobject(LOCALID_TF_SWIFT_TEMP)
+	
+	playmoncry(SPECIES_FLETCHLING, 0)
+	waitmoncry
+	
+	applymovement(LOCALID_TF_WINGULL, ThymeForest_WingullReturn)
+	applymovement(LOCALID_TF_FLETCH_3, ThymeForest_BirdFly)
+	delay(6)
+	applymovement(LOCALID_TF_FLETCH_1, ThymeForest_BirdFly)
+	delay(6)
+	if (var(VAR_PLAYER_X) > ThankPos_X + 3)
+	{
+		applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Down)
+	}
+	else
+	{
+		applymovement(LOCALID_TF_FLETCH_2, ThymeForest_BirdFly_Right)
+	}
+	waitmovement(0)
+	setobjectxyperm(LOCALID_TF_WINGULL, 6, 13)
+	setobjectmovementtype(LOCALID_TF_WINGULL, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT)
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	goto(ThymeForest_PhantumpThank)
+	
+	release
+	end
+}
+movement ThymeForest_BirdFly
+{
+	walk_faster_up * 7
+}
+movement ThymeForest_BirdFly_Down
+{
+	walk_faster_down * 7
+}
+movement ThymeForest_BirdFly_Right
+{
+	walk_faster_right * 8
+}
+movement ThymeForest_WingullReturn
+{
+	walk_fast_up * 2
+	walk_fast_left * 4
+	walk_fast_down * 3
+	walk_fast_right
+}
+script(local) ThymeForest_PhantumpThank
+{
+	if (var(VAR_PLAYER_X) < ThankPos_X + 2) //Left spot
+	{
+		applymovement(LOCALID_TF_BIRDS_PHANTUMP, ThymeForest_Phantump_Move)
+		waitmovement
+	}
+	elif (var(VAR_PLAYER_X) < ThankPos_X + 3) //Mid-left
+	{
+		applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkLeft)
+		waitmovement
+	}
+	elif (var(VAR_PLAYER_X) > ThankPos_X + 3) //Right
+	{
+		applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_WalkRight)
+		waitmovement
+	}
+	playmoncry(SPECIES_PHANTUMP, 0)
+	applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_FacePlayer)
+	waitmoncry
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	waitfanfare
+	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_BIRDS_PHANTUMP, Common_Movement_FadeOut)
+	waitmovement
+	removeobject(LOCALID_TF_BIRDS_PHANTUMP)
+	removeobject(LOCALID_TF_FLETCH_1)
+	removeobject(LOCALID_TF_FLETCH_2)
+	removeobject(LOCALID_TF_FLETCH_3)
+	delay(64)
+	
+	//walk to birdman
+	if (var(VAR_PLAYER_Y) < ThankPos_Y + 1)
+	{
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
+		waitmovement
+	}
+	elif (var(VAR_PLAYER_Y) > ThankPos_Y + 1)
+	{
+		applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+		waitmovement
+	}
+	
+	switch(var(VAR_PLAYER_X))
+	{
+		case ThankPos_X + 1:
+			applymovement(LOCALID_PLAYER, Common_Movement_WalkLeft)
+		case ThankPos_X + 2:
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_2)
+		case ThankPos_X + 3:
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_3)
+		case ThankPos_X + 4:
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_4)
+		case ThankPos_X + 5:
+			applymovement(LOCALID_PLAYER, ThymeForest_Player_Walk_5)
+		default:
+			applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+	}
+	waitmovement
+	
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_SENTRET_2)
+	addobject(LOCALID_TF_PHANTUMP_2)
+	
+	//Swift dialogue
+	msgbox(format("{SPEAKER NAME_MAN}Hey, sorry for the trouble!\p"
+		"Wingull can be excitable, couldn't help himself around other birds\.\p"
+		"{SPEAKER NAME_BIRDMAN}Say, you're from the tour, aren't you?\n"
+		"The name's Swift! I sort of\.\lgot a little lost on the way to Thyme.\p"
+		"What's that? You're asking if I've seen another Phantump\.?")
+		,MSGBOX_AUTOCLOSE)
+	
+	//Phantump spotted
+	playmoncry(SPECIES_PHANTUMP, 0)
+	waitmoncry
+	applymovement(LOCALID_TF_SWIFT, Common_Movement_FaceUp)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
+	waitmovement
+	delay(16)
+	
+	playse(SE_FLEE)
+	applymovement(LOCALID_TF_SENTRET_2, ThymeForest_SentretRun_2)
+	applymovement(LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2a)
+	waitmovement(LOCALID_TF_PHANTUMP_2)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_PHANTUMP_2, ThymeForest_PhantumpPursue_2b)
+	waitmovement
+	
+	removeobject(LOCALID_TF_SENTRET_2)
+	removeobject(LOCALID_TF_PHANTUMP_2)
+	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE_1)
+	
+	applymovement(LOCALID_TF_SWIFT,Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER,Common_Movement_FaceLeft)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_BIRDMAN}\.{PAUSE 8} \.{PAUSE 8} 'spose you got your answer, huh?\n"
+		"Better hustle!"),
+		MSGBOX_AUTOCLOSE)
+	release
+	end
+}
+movement ThymeForest_Phantump_Move
+{
+	walk_left * 2
+}
+movement ThymeForest_Player_Walk_2
+{
+	walk_left * 2
+}
+movement ThymeForest_Player_Walk_3
+{
+	walk_left * 3
+}
+movement ThymeForest_Player_Walk_4
+{
+	walk_left * 4
+}
+movement ThymeForest_Player_Walk_5
+{
+	walk_left * 5
+}
+movement ThymeForest_SentretRun_2
+{
+	walk_faster_down * 2
+	delay_8
+	walk_faster_right * 10
+}
+movement ThymeForest_PhantumpPursue_2a
+{
+	walk_down * 3
+}
+movement ThymeForest_PhantumpPursue_2b
+{
+	emote_exclamation_mark
+	delay_16 * 2
+	walk_fast_up
+	walk_fast_right * 10
+}
+
+script ThymeForest_Beauty
+{
+	if (var(VAR_INNERTHYME_STATE) < Event_2)
+	{
+		setspeaker(SP_NAME_LADY)
+		if (!flag(FLAG_MAPLE_TALK))
+		{
+			lock
+			faceplayer
+			setflag(FLAG_MAPLE_TALK)
+			msgbox(format("{SPEAKER NAME_LADY}Oh, it's you! From the raffle, right?\p"
+				"What are you doing all the way out here…?\p"
+				"Hm? Me? Well, I just thought those trees were a bit strange,\lso I came to investigate…\p"
+				"I-I mean, to like, take a walk, you know?\p"
+				"Totes, everyone loves- {PAUSE 8}uh,{PAUSE 8} a walk through a mushroom-filled forest…\p"
+				"But you know, some Grass Pokémon can control the forestry around us,\lso keep an eye out!"))
+			applymovement(LOCALID_TF_MAPLE, Common_Movement_FaceRight)
+			waitmovement(0)
+			release
+			end
+		}
+		else
+		{
+			lock
+			msgbox(format("{SPEAKER NAME_LADY}It's an old tree… dirt looks dug up, but the roots are firmly planted…\p"
+				"{SPEAKER NAME_NONE}{COLOR LIGHT_GRAY}{SHADOW WHITE}She's busy with her walk."))
+			release
+			end
+		}
+	}
+	else
+	{
+		msgbox(format("{SPEAKER NAME_BEAUTY}If this forest is home to Trevenant, it might explain the road block.\p"
+			"But why would they go so far\.?\nSomething still doesn't add up, don't you think?"), MSGBOX_NPC)
+	}
+}
+
+script ThymeForest_HiddenSentret
+{
+	lock
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_PHANTUMP_3)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_SENTRET_3, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	faceplayer
+	playmoncry(SPECIES_SENTRET, CRY_MODE_ENCOUNTER)
+	setspeaker("SENTRET")
+	msgbox("?!!")
+	waitmoncry
+	delay(16)
+	closemessage
+	
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3a)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceDown)
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3b)
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_Maple_Confused)
+	waitmovement
+	
+	playse(SE_BIKE_HOP)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_HopUp)
+	waitmovement
+	delay(8)
+	playse(SE_BIKE_HOP)
+	applymovement(LOCALID_TF_PHANTUMP_3, Common_Movement_HopUp)
+	waitmovement
+	
+	delay(16)
+	playmoncry(SPECIES_PHANTUMP, 0)
+	setspeaker("PHANTUMP")
+	msgbox("!!!")
+	waitmoncry
+	delay(32)
+	closemessage
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+	applymovement(LOCALID_TF_PHANTUMP_3, ThymeForest_PhantumpPursue_3c)
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_Maple_Scared)
+	if (var(VAR_PLAYER_X) <= SentretPos_X)
+	{
+		applymovement(LOCALID_TF_SENTRET_3, ThymeForest_SentretRun_3a)
+	}
+	else
+	{
+		applymovement(LOCALID_TF_SENTRET_3, ThymeForest_SentretRun_3b)
+	}
+	playmoncry(SPECIES_TREVENANT, CRY_MODE_ENCOUNTER)
+	setvar(VAR_0x8004, 0) //vertical pan
+	setvar(VAR_0x8005, 3) //horizontal pan
+	setvar(VAR_0x8006, 10) //num shakes
+	setvar(VAR_0x8007, 3) //shake delay
+	special(ShakeCamera)
+	waitstate
+	waitmovement
+	
+	delay(64)
+	
+	//FLAG_SCENE_TEMP re-set
+	removeobject(LOCALID_TF_PHANTUMP_3)
+	removeobject(LOCALID_TF_SENTRET_3)
+	
+	applymovement(LOCALID_TF_MAPLE, Common_Movement_WalkInPlaceRight)
+	waitmovement
+	msgbox(format("{SPEAKER NAME_LADY}{PLAYER}!! It's a Trevenant!!\p"
+		"Be careful! {COLOR RED}Ghosts are immune to normal-type attacks!"), MSGBOX_AUTOCLOSE)
+	
+	setflag(FLAG_TREVENANT_BATTLE) //unsets after battle
+	setflag(FLAG_NO_CAPTURE) //"Boss" encounter
+	setwilddoubleflag
+	createmon(1,0,SPECIES_TREVENANT,10)
+	//setwildbattle(SPECIES_TREVENANT, 10, ITEM_NONE)
+	dowildbattle
+	setvar(VAR_INNERTHYME_STATE, Event_2)
+	clearflag(FLAG_THYME_FOREST_SENTRET_HIDE_2)
+	addobject(LOCALID_TF_SENTRET_4)
+	
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	waitfanfare
+	msgbox(format("{PLAYER} put the Magic Seed in the PANTS POCKET."), MSGBOX_AUTOCLOSE)
+	
+	if (var(VAR_PLAYER_Y) < SentretPos_Y)
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToMaple_Above)
+	}
+	elif (var(VAR_PLAYER_X) > SentretPos_X)
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToMaple_Right)
+	}
+	else
+	{
+		applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+	}
+	waitmovement
+	applymovement(LOCALID_TF_MAPLE, Common_Movement_WalkRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LADY}Phew\.good, you chased it off."
+		"It must have thought we were after its young!\p"
+		"\.I mean\. whoa, that was totally crazy!\p"
+		"That could've ruined our whole vacation, for reals!\p"
+		"{SPEAKER NAME_BEAUTY}I'm Maple, by the way. Just Maple.\n\.I overheard your name from your mother, to be honest.\p"
+		"But hey, I seriously owe you, so maybe you could take these and call it even?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_MAPLE, ThymeForest_MapleToPlayer)
+	waitmovement
+	
+	giveitem(ITEM_GREAT_BALL,5)
+	
+	msgbox(format("{SPEAKER NAME_BEAUTY}Different Pokéballs have different efficacies\.\p"
+		"Ahem. They all work a little different, so keep it up!\p"
+		"And hey, I won't tell anyone you wandered out this far if you do the same, okay?"), MSGBOX_AUTOCLOSE)
+	
+	release
+	end
+}
+movement ThymeForest_PhantumpPursue_3a
+{
+	walk_fast_up * 4
+}
+movement ThymeForest_PhantumpPursue_3b
+{
+	walk_faster_up * 2
+}
+movement ThymeForest_PhantumpPursue_3c
+{
+	lock_facing_direction
+	walk_slow_down * 2
+	delay_16
+	unlock_facing_direction
+	walk_faster_down * 4
+}
+movement ThymeForest_Maple_Confused
+{
+	delay_8
+	face_down
+	emote_question_mark
+}
+movement ThymeForest_Maple_Scared
+{
+	face_right
+	emote_exclamation_mark
+	delay_8
+	lock_facing_direction
+	walk_slow_left
+	unlock_facing_direction
+}
+movement ThymeForest_SentretRun_3a
+{
+	face_left
+	lock_facing_direction
+	jump_right
+	unlock_facing_direction
+	delay_16
+	walk_faster_down * 6
+}
+movement ThymeForest_SentretRun_3b
+{
+	face_left
+	lock_facing_direction
+	jump_up
+	unlock_facing_direction
+	delay_16
+	walk_faster_right * 2
+	walk_faster_down * 7
+}
+movement ThymeForest_PlayerToMaple_Above
+{
+	walk_down
+	walk_left
+}
+movement ThymeForest_PlayerToMaple_Right
+{
+	walk_left * 2
+}
+movement ThymeForest_MapleToPlayer
+{
+	walk_right * 2
+}
+
+script ThymeForest_Back_SentretFound
+{
+	lock
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	playmoncry(SPECIES_SENTRET, 0)
+	applymovement(LOCALID_TF_SENTRET_4, Common_Movement_ExclamationMark)
+	delay(32)
+	
+	if (var(VAR_PLAYER_Y) == 21) // Top two
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_1a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_1b)
+	}
+	elif (var(VAR_PLAYER_X) == 54) // Left side
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_2a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_2b)
+	}
+	elif (var(VAR_PLAYER_Y) == 26) // Bottom two
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_3a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_3b)
+	}
+	else // Right side
+	{
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_4a)
+		waitmovement
+		call(ThymeForest_Back_SeedAppear)
+		applymovement(LOCALID_TF_SENTRET_4, ThymeForest_SentretFound_4b)
+	}
+	waitmovement
+	removeobject(LOCALID_TF_SENTRET_4)
+	setvar(VAR_INNERTHYME_STATE,Event_3)
+	
+	release
+	end
+}
+script(local) ThymeForest_Back_SeedAppear
+{
+	clearflag(FLAG_THYME_FOREST_SEED)
+	addobject(LOCALID_TF_SEED)
+	return
+}
+movement ThymeForest_SentretFound_1a //Player is N
+{
+	face_up
+	delay_16 * 2
+	face_down
+	delay_16
+}
+movement ThymeForest_SentretFound_1b
+{
+	delay_16
+	face_up
+	delay_16 * 3
+	walk_fast_right
+	walk_fast_down * 4
+}
+movement ThymeForest_SentretFound_2a //Player is W
+{
+	face_left
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_2b
+{
+	delay_16
+	face_left
+	delay_16 * 3
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right * 4
+}
+movement ThymeForest_SentretFound_3a //Player is S
+{
+	face_down
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_3b
+{
+	delay_16 * 3
+	walk_fast_left
+	walk_fast_up * 3
+}
+movement ThymeForest_SentretFound_4a //Player is E
+{
+	face_right
+	delay_16 * 2
+	face_up
+	delay_16
+	face_down
+}
+movement ThymeForest_SentretFound_4b
+{
+	delay_16
+	face_right
+	delay_16 * 3
+	walk_fast_left * 6
+}
+
+script ThymeForest_Back_Seed
+{
+	lock
+	removeobject(LOCALID_TF_SEED)
+	playfanfare(MUS_OBTAIN_ITEM)
+	msgbox("{PLAYER} received a Magic Seed!")
+	fadeoutbgm(1)
+	//move grunt to 3 below player and start dialogue
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	clearflag(FLAG_SCENE_TEMP)
+	addobject(LOCALID_TF_GRUNT_1)
+	waitfanfare
+	closemessage
+	
+	//nothin personnel kid
+	if (var(VAR_PLAYER_X) == SeedPos_X - 1) //Left
+	{
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X - 1,SeedPos_Y + 3)
+	}
+	elif (var(VAR_PLAYER_X) == SeedPos_X + 1) //Right
+	{
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X + 1,SeedPos_Y + 3)
+	}
+	elif (var(VAR_PLAYER_Y) == SeedPos_Y - 1) //Above
+	{
+		setobjectxy(LOCALID_TF_GRUNT_1,SeedPos_X,SeedPos_Y + 3)
+	}
+	
+	waitfanfare
+	call(RivalLink_Check_IsOliveBetter) //0=Liam, 1=Olive
+	
+	delay(32)
+	applymovement(LOCALID_PLAYER,Common_Movement_ExclamationMark)
+	waitmovement
+	applymovement(LOCALID_PLAYER,Common_Movement_WalkInPlaceDown)
+	if (var(VAR_RESULT) == RIVAL_LINK_YES)
+	{
+		setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLIVE)
+		setflag(FLAG_RIVAL)
+		addobject(LOCALID_TF_RIVAL_1)
+		msgbox("{SPEAKER NAME_OLIVE}{PLAYER}, is that you out there?")
+	}
+	else
+	{
+		setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LIAM)
+		setvar(VAR_RIVAL_ID, Liam)
+		addobject(LOCALID_TF_RIVAL_1)
+		msgbox("{SPEAKER NAME_LIAM}Hey, {PLAYER}!!")
+	}
+	setobjectxy(LOCALID_TF_GRUNT_1,99,99)
+	waitbuttonpress
+	closemessage
+	
+	if (flag(FLAG_RIVAL))
+	{
+		playbgm(MUS_ENCOUNTER_MAY,0)
+	}
+	else
+	{
+		playbgm(MUS_ENCOUNTER_BRENDAN,0)
+	}
+	applymovement(LOCALID_TF_RIVAL_1, ThymeForest_Back_RivalApproach)
+	waitmovement
+	
+	if (var(VAR_PLAYER_X) == SeedPos_X - 1) //Left
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_L)
+	}
+	elif (var(VAR_PLAYER_X) == SeedPos_X + 1) //Right
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_R)
+	}
+	elif (var(VAR_PLAYER_Y) == SeedPos_Y - 1) //Above
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_U)
+	}
+	else //Below
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerFace_D)
+	}
+	waitmovement
+	
+	if (flag(FLAG_RIVAL))
+	{
+		msgbox(format("{SPEAKER NAME_OLIVE}I heard them say someone ran off into the forest\.\p"
+			"It seems that was you, {PLAYER}.\nAre you having fun out here?")
+			,MSGBOX_YESNO)
+		
+		switch (var(VAR_RESULT))
+		{
+			case 1:
+				msgbox(format("{SPEAKER NAME_OLIVE}Well, I'm happy to hear that!"))
+			default:
+				msgbox(format("{SPEAKER NAME_OLIVE}Oh\.well, you are hard at work."))
+		}
+		msgbox(format("{SPEAKER NAME_OLIVE}The {COLOR BLUE}Thyme Gym Leader{COLOR DARK_GRAY} told me you were trying to find a way through.\p"
+			"He told me to let you know\. if you've found"
+			"the {COLOR BLUE}seeds{COLOR DARK_GRAY}, he can help us out!\p"
+			"Why don't we all go back take a look?"
+			"{COLOR GREEN}Liam{COLOR DARK_GRAY} is waiting for us, too."),
+			MSGBOX_AUTOCLOSE)
+		
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerHesitate)
+		applymovement(LOCALID_TF_RIVAL_1, ThymeForest_Back_RivalDeproach_1)
+		waitmovement
+		
+		msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}? Is something the matter?"
+			"Let's hurry!"), MSGBOX_AUTOCLOSE)
+	}
+	else
+	{
+		msgbox(format("{SPEAKER NAME_LIAM}So it really was you!\p"
+			"They said you ran all the way out here once the road was blocked,\p"
+			"And here you are havin' all the fun without us!\p"
+			"When I told the townsfolk I was with you, they suddenly got all\. friendly.\p"
+			"Did you do something\.?"))
+		
+		dynmultichoice(22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE,
+			"Found seeds",
+			"Not really")
+		
+		switch (var(VAR_RESULT))
+		{
+			case 0:
+				msgbox("{SPEAKER NAME_LIAM}\. \. What?\n"
+					"What's that got to do with it?")
+			default:
+				msgbox(format("{SPEAKER NAME_LIAM}Weird. It sounded like they"
+					"already knew all about you."))
+		}
+		msgbox(format("{SPEAKER NAME_LIAM}I don't really get it, but I heard they've got a Pokemon Gym out here!\p"
+			"I told {COLOR GREEN}Olive{COLOR DARK_GRAY} I'd come get you,"
+			"so let's go check it out!"),
+			MSGBOX_AUTOCLOSE)
+		
+		applymovement(LOCALID_PLAYER, ThymeForest_Back_PlayerHesitate)
+		applymovement(LOCALID_TF_RIVAL_1, ThymeForest_Back_RivalDeproach_1)
+		waitmovement
+		
+		msgbox("{SPEAKER NAME_LIAM}You comin' or what?", MSGBOX_AUTOCLOSE)
+	}
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
+	applymovement(LOCALID_TF_RIVAL_1, ThymeForest_Back_RivalDeproach_2)
+	waitmovement
+	
+	//Unset cutscene flag
+	removeobject(LOCALID_TF_RIVAL_1)
+	fadedefaultbgm
+	setvar(VAR_INNERTHYME_STATE, Event_4)
+
+	release
+	end
+}
+movement ThymeForest_Back_RivalApproach
+{
+	walk_down * 4
+}
+movement ThymeForest_Back_RivalApproach_O
+{
+	walk_up
+	face_down
+}
+movement ThymeForest_Back_RivalDeproach_1
+{
+	walk_up
+	walk_left * 4
+	delay_16 * 2
+	walk_in_place_right
+}
+movement ThymeForest_Back_RivalDeproach_2
+{
+	walk_left * 5
+}
+movement ThymeForest_Back_PlayerFace_L
+{
+	face_up
+	delay_16
+	walk_up
+}
+movement ThymeForest_Back_PlayerFace_R
+{
+	face_up
+	delay_16
+	walk_up
+	walk_left * 2
+	face_up
+}
+movement ThymeForest_Back_PlayerFace_U
+{
+	face_up
+	delay_16
+	walk_left
+	face_up
+}
+movement ThymeForest_Back_PlayerFace_D
+{
+	face_up
+	delay_16
+	walk_left
+	walk_up * 2
+}
+movement ThymeForest_Back_PlayerHesitate
+{
+	delay_16
+	face_down
+}
+
+script ThymeForest_Back_SheepBlock
+{
+	lock
+	switch(var(VAR_SHEEP))
+	{
+		case 0:
+			msgbox(format("{COLOR LIGHT_BLUE}It's fast asleep."))
+			addvar(VAR_SHEEP,1)
+		case 1:
+			msgbox(format("{COLOR LIGHT_BLUE}It's a sleepy sheepy."))
+			addvar(VAR_SHEEP,1)
+		case 2:
+			msgbox(format("{COLOR LIGHT_BLUE}It's a sheep, whom sleeps."))
+			addvar(VAR_SHEEP,1)
+		case 3:
+			msgbox(format("{COLOR LIGHT_BLUE}Sheep counting sheep."))
+			addvar(VAR_SHEEP,1)
+		case 4:
+			msgbox(format("{COLOR LIGHT_BLUE}One,"))
+			addvar(VAR_SHEEP,1)
+		case 5:
+			msgbox(format("{COLOR LIGHT_BLUE}Two,"))
+			addvar(VAR_SHEEP,1)
+		case 6:
+			msgbox(format("{COLOR LIGHT_BLUE}There are only two sheep."))
+			addvar(VAR_SHEEP,1)
+		case 7:
+			msgbox(format("{COLOR LIGHT_BLUE}Two sheeps asleep."))
+			addvar(VAR_SHEEP,1)
+		case 8:
+			msgbox(format("{COLOR LIGHT_BLUE}Two sleeps asheep."))
+			addvar(VAR_SHEEP,1)
+		case 9:
+			msgbox(format("{COLOR LIGHT_BLUE}Sheesp sleesp"))
+			addvar(VAR_SHEEP,1)
+		case 10:
+			msgbox(format("{COLOR LIGHT_BLUE}It's shleesp or be speep."))
+			addvar(VAR_SHEEP,1)
+		case 11:
+			msgbox(format("{COLOR LIGHT_BLUE}And buddy,"))
+			addvar(VAR_SHEEP,1)
+		case 12:
+			msgbox(format("{COLOR LIGHT_BLUE}They's shpleesp"))
+			addvar(VAR_SHEEP,1)
+		default:
+			msgbox(format("{COLOR LIGHT_BLUE}Didn't something happen over at the entrance?"))
+	}
+	release
+	end
+}
+
+script ThymeForest_Back_Ambush
+{
+	lock
+	
+	clearflag(FLAG_THYME_GRUNT)
+	addobject(LOCALID_TF_RIVAL_2)
+	if (flag(FLAG_RIVAL))
+	{
+		call(RivalLink_Gfx_SetOliveAndStarter)
+		msgbox(format("{SPEAKER NAME_OLIVE}\. \. \.\nAnd who might you be?"),MSGBOX_AUTOCLOSE)
+	}
+	else
+	{
+		call(RivalLink_Gfx_SetLiamAndStarter)
+		msgbox(format("{SPEAKER NAME_LIAM}What the\.\nWho the heck are you?"),MSGBOX_AUTOCLOSE)
+	}
+	
+	setvar(VAR_INNERTHYME_STATE, Event_5)
+	release
+	end
+}
+
+script ThymeForest_Back_BattleCry
+{
+	lock
+	faceplayer
+	getoverworldwildencounterspecies(VAR_SPECIES)
+	playmoncry(VAR_SPECIES,0)
+	release
+	end
+}
+
+script ThymeForest_Back_Rival
+{
+	lock
+	faceplayer
+	
+	if (!flag(FLAG_RIVAL_TALKED))
+	{
+		if (flag(FLAG_RIVAL))
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}{PLAYER}, do you know this person?\p"
+				"I heard them quietly saying your name\.{PAUSE 8} Like they were trying to memorize it.\p"
+				"When I tried to walk past, they sent these two out, and they're quite protective."),
+				MSGBOX_AUTOCLOSE)
+			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
+			waitmovement
+			msgbox(format("{SPEAKER NAME_OLIVE}I'm afraid they want to battle, and won't take 'no' for an answer."))
+		}
+		else
+		{
+			msgbox(format("{SPEAKER NAME_LIAM}Hey {PLAYER}, you know this person?\p"
+				"They were muttering your name\.{PAUSE 8} \.{PAUSE 8}\nIt's really freaking me out.\p"
+				"But when I tried to walk past, they sent out these Pokémon!"),
+				MSGBOX_AUTOCLOSE)
+			applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceDown)
+			waitmovement
+			msgbox(format("{SPEAKER NAME_LIAM}Don't know what they're about, but I think they wanna battle."))
+		}
+	}
+	if (flag(FLAG_RIVAL))
+	{
+		msgbox("{SPEAKER NAME_OLIVE}Are you ready?")
+		dynmultichoice(22, 8, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE,
+			"YES",
+			"NOT YES")
+		if(var(VAR_RESULT) == 1)
+		{
+			msgbox(format("{SPEAKER NAME_OLIVE}Hehe\. Well, don't keep me waiting for too long, okay?"), MSGBOX_AUTOCLOSE)
+			setflag(FLAG_RIVAL_TALKED)
+			release
+			end
+		}
+		closemessage
+		goto(ThymeForest_Back_MovePlayerToPartner)
+	}
+	else
+	{
+		msgbox("{SPEAKER NAME_LIAM}You in?", MSGBOX_YESNO)
+		if(!var(VAR_RESULT))
+		{
+			msgbox(format("{SPEAKER NAME_LIAM}No\.? Waddya mean no??\p"
+				"Come on\. don't leave me hanging here!"), MSGBOX_AUTOCLOSE)
+			setflag(FLAG_RIVAL_TALKED)
+			release
+			end
+		}
+		closemessage
+		goto(ThymeForest_Back_MovePlayerToPartner)
+	}
+}
+
+script(local) ThymeForest_Back_MovePlayerToPartner
+{
+	getplayerxy(VAR_PLAYER_X, VAR_PLAYER_Y)
+	if (var(VAR_PLAYER_X) == RivalPos_X) // Above
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToBattle_1)
+	}
+	if (var(VAR_PLAYER_X) == RivalPos_X + 1) // Right
+	{
+		applymovement(LOCALID_PLAYER, ThymeForest_PlayerToBattle_2)
+	}
+	waitmovement
+	
+	applymovement(LOCALID_PLAYER, ThymeForest_PlayerRival_Go)
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_PlayerRival_Go)
+	waitmovement
+	
+	goto_if_set(FLAG_RIVAL,ThymeForest_Back_BattleGrunt_WithOlive)
+	goto(ThymeForest_Back_BattleGrunt_WithLiam)
+}
+script(local) ThymeForest_Back_BattleGrunt_WithLiam
+{
+	call(RivalLink_Get_LiamStarter)
+	switch (var(VAR_RESULT))
+	{
+		case SPECIES_GRASS_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_GRS)
+		case SPECIES_FIRE_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_FIR)
+		case SPECIES_WATER_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_LIAM_WTR)
+	}
+
+	goto(ThymeForest_Back_BattleGrunt_Post)
+}
+script(local) ThymeForest_Back_BattleGrunt_WithOlive
+{
+	call(RivalLink_Get_OliveStarter)
+	switch (var(VAR_RESULT))
+	{
+		case SPECIES_GRASS_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_GRS)
+		case SPECIES_FIRE_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_FIR)
+		case SPECIES_WATER_STARTER_1:
+			multi_fixed_2_vs_1(TRAINER_THYMEFOREST_GRUNT,ThymeForest_Grunt_Defeat,PARTNER_THYMEFOREST_OLIVE_WTR)
+	}
+	goto(ThymeForest_Back_BattleGrunt_Post)
+}
+script(local) ThymeForest_Back_BattleGrunt_Post
+{
+	setvar(VAR_INNERTHYME_STATE, Event_Clear)
+	setflag(FLAG_THYME_GYM_BLOCKER)
+	msgbox(ThymeForest_Grunt_PostBattle,MSGBOX_AUTOCLOSE)
+	fadescreenswapbuffers(FADE_TO_BLACK)
+	playse(SE_M_TELEPORT)
+	waitse
+	removeobject(LOCALID_TF_GRUNT_2)
+	removeobject(LOCALID_TF_GRUNT_MON_1)
+	removeobject(LOCALID_TF_GRUNT_MON_2)
+	fadescreenswapbuffers(FADE_FROM_BLACK)
+	
+	goto_if_set(FLAG_RIVAL,ThymeForest_Back_Olive_PostBattle)
+	goto(ThymeForest_Back_Liam_PostBattle)
+}
+script(local) ThymeForest_Back_Liam_PostBattle
+{
+	playse(SE_PIN)
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Liam_PostBattle_1)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LIAM}What the\.? They disappeared?"),MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_WalkInPlaceLeft)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LIAM}Hmph. Must've been scared off by how strong we were, huh?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_LIAM}With a warmup like that, the first gym of the region should be a cakewalk!\p"
+		"Come on, let's go already!"), MSGBOX_AUTOCLOSE)
+	
+	goto(ThymeForest_Back_EventEnd)
+}
+script(local) ThymeForest_Back_Olive_PostBattle
+{
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Olive_PostBattle_1)
+	waitmovement
+	applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceRight)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_OLIVE}\.I think they're gone?\p"
+		"How strange\. leaving just like that, after trying so hard to stop us.\p"
+		"Maybe\. they already got what they wanted?"), MSGBOX_AUTOCLOSE)
+	
+	applymovement(LOCALID_TF_RIVAL_2, ThymeForest_Rival_PostBattle_2)
+	waitmovement
+	
+	msgbox(format("{SPEAKER NAME_OLIVE}I'll go let Liam know he missed out!\p"
+		"Whenever you're ready, let's meet at the Thyme Gym, okay?")
+		,MSGBOX_AUTOCLOSE)
+	
+	goto(ThymeForest_Back_EventEnd)
+}
+script(local) ThymeForest_Back_EventEnd
+{
+	applymovement(LOCALID_TF_RIVAL_2, Common_Movement_FaceDown)
+	delay(32)
+	
+	playse(SE_EXIT)
+	removeobject(LOCALID_TF_RIVAL_2)
+	waitmovement
+	
+	release
+	end
+}
+text ThymeForest_Grunt_Defeat
+{
+	"\. \. \."
+}
+text ThymeForest_Grunt_PostBattle
+{
+	"\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8} {PLAYER}{PAUSE 8}\.{PAUSE 8}\nSo it's true\.{PAUSE 8} I must tell them\."
+}
+movement ThymeForest_PlayerToBattle_1
+{
+	walk_left
+	walk_down
+}
+movement ThymeForest_PlayerToBattle_2
+{
+	walk_up
+	walk_left * 2
+	walk_down
+}
+movement ThymeForest_PlayerRival_Go
+{
+	walk_in_place_down
+	delay_16
+	walk_down
+}
+movement ThymeForest_Liam_PostBattle_1
+{
+	emote_exclamation_mark
+	delay_8
+	walk_fast_right
+	face_up
+	delay_16
+	face_down
+	delay_16
+	walk_fast_up
+	face_right
+	delay_16
+	face_left
+	delay_16
+	walk_left
+	walk_down
+}
+movement ThymeForest_Rival_PostBattle_2
+{
+	walk_down * 2
+	walk_in_place_up
+}
+movement ThymeForest_Olive_PostBattle_1
+{
+	delay_16 * 2
+	walk_in_place_right
+	delay_16 * 2
+	walk_in_place_up
+	delay_16 * 2
+	walk_in_place_left
+	delay_16
+}

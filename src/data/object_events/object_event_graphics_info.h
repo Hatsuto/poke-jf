@@ -7285,7 +7285,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Liam = {
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sequoia = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_WHITE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SEQUOIA,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,

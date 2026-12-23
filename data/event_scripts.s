@@ -1061,9 +1061,11 @@ gStdScripts_End::
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/rival_link.inc"
+	.include "data/scripts/event_reset.inc"
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
+	call EventScript_EventReset
 	goto EventScript_ResetMrBriney
 	end
 
@@ -1765,3 +1767,19 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ThymeVillage_House2/scripts.inc"
 
 	.include "data/maps/ThymeVillage_House1/scripts.inc"
+
+	.include "data/maps/Route02_Entrance/scripts.inc"
+
+	.include "data/maps/ThymeForest/scripts.inc"
+
+	.include "data/maps/ThymeForest_Back/scripts.inc"
+
+	.include "data/maps/InnerThyme/scripts.inc"
+
+	.include "data/maps/InnerThyme_RestHouse/scripts.inc"
+
+	.include "data/maps/InnerThyme_House1/scripts.inc"
+
+	.include "data/maps/InnerThyme_House2/scripts.inc"
+
+	.include "data/maps/InnerThyme_Gym/scripts.inc"

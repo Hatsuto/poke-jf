@@ -2,24 +2,22 @@ const MOM_ID = 2
 
 mapscripts VisitorCenter_BusStop_MapScripts
 {
-//	MAP_SCRIPT_ON_TRANSITION: VisCen_Street_OnTransition
+	MAP_SCRIPT_ON_TRANSITION: VisCen_Street_OnTransition
 	MAP_SCRIPT_ON_FRAME_TABLE
 	[
 		VAR_VISCEN_STATE, 0: VisCen_Street_Opening
 	]
 }
 
-//Not actually needed because flag is NOT set to begin with
+script VisCen_Street_OnTransition
+{
+	goto_if_eq(VAR_VISCEN_STATE, 0, VisCen_Street_OpeningSetup)
+}
 
-//script VisCen_Street_OnTransition
-//{
-//	goto_if_eq(VAR_VISCEN_STATE, 0, VisCen_Street_OpeningSetup)
-//}
-
-//script(local) VisCen_Street_OpeningSetup
-//{
-//	clearflag(FLAG_SCENE_TEMP)
-//}
+script(local) VisCen_Street_OpeningSetup
+{
+	clearflag(FLAG_SCENE_TEMP)
+}
 
 script VisCen_Street_Opening
 {
@@ -30,14 +28,14 @@ script VisCen_Street_Opening
 	// Player hops off and Mom !s
 	delay(15)
 	playse(SE_LEDGE)
-	applymovement(OBJ_EVENT_ID_PLAYER,Player_ExitTruck)
+	applymovement(LOCALID_PLAYER,Player_ExitTruck)
 	delay(15)
 	playse(SE_PIN)
 	applymovement(MOM_ID,Common_Movement_ExclamationMark)
-	waitmovement(OBJ_EVENT_ID_PLAYER)
+	waitmovement(LOCALID_PLAYER)
 	
 	// Mom approaches while respecting your personal space and then leaves again
-	applymovement(OBJ_EVENT_ID_PLAYER,Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER,Common_Movement_FaceRight)
 	applymovement(MOM_ID,Mom_Approach)
 	waitmovement(0)
 	msgbox(format("{SPEAKER NAME_MOM}{PLAYER}, we're finally here!\n"
@@ -58,7 +56,7 @@ script VisCen_Street_Opening
 	setvar(VAR_VISCEN_STATE,1)
 	
 	delay(12)
-	applymovement(OBJ_EVENT_ID_PLAYER,Common_Movement_FaceUp)
+	applymovement(LOCALID_PLAYER,Common_Movement_FaceUp)
 	release
 	end
 }

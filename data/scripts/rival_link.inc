@@ -76,3 +76,42 @@ RivalLink_Starter_Evo2:
 	addvar VAR_0x8000, RIVAL_LINK_EVO2_OFFSET
 	copyvar VAR_RESULT, VAR_0x8000
 	return
+
+RivalLink_Gfx_SetLiam::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LIAM
+	return
+	
+RivalLink_Gfx_SetOlive::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLIVE
+	return
+
+RivalLink_Gfx_SetBoth::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LIAM
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_OLIVE
+	return
+
+RivalLink_Gfx_SetLiamAndStarter::
+	call RivalLink_Gfx_SetLiam
+	call RivalLink_Get_LiamStarter
+	addvar VAR_RESULT, OBJ_EVENT_MON
+	copyvar VAR_OBJ_GFX_ID_1, VAR_RESULT
+	return
+	
+RivalLink_Gfx_SetOliveAndStarter::
+	call RivalLink_Gfx_SetOlive
+	call RivalLink_Get_OliveStarter
+	addvar VAR_RESULT, OBJ_EVENT_MON
+	copyvar VAR_OBJ_GFX_ID_1, VAR_RESULT
+	return
+
+RivalLink_Gfx_SetBothAndStarters::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LIAM
+	call RivalLink_Get_LiamStarter
+	addvar VAR_RESULT, OBJ_EVENT_MON
+	copyvar VAR_OBJ_GFX_ID_1, VAR_RESULT
+	setvar VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_OLIVE
+	call RivalLink_Get_OliveStarter
+	addvar VAR_RESULT, OBJ_EVENT_MON
+	copyvar VAR_OBJ_GFX_ID_3, VAR_RESULT
+	return	
+
