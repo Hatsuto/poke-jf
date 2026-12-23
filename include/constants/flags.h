@@ -66,8 +66,8 @@
 #define FLAG_THYME_GRUNT                0x2A // [!]
 #define FLAG_THYME_FREE_MINT            0x2B // Rest house min
 #define FLAG_THYME_GYM_TREE             0x2C // First tree to prevent soft-locking
-#define FLAG_THYME_GYM_TREVENANT        0x2D // Trevenants outside gym
-#define FLAG_THYME_GYM_LEADER           0x2E // Leader outside gym
+#define FLAG_UNUSED_0x02D               0x2D // ***Trevenants outside gym (Unused)
+#define FLAG_UNUSED_0x02E               0x2E // ***Leader outside gym (Unused)
 #define FLAG_THYME_GYM_BLOCKER          0x2F // hex maniac in front of gym
 #define FLAG_ROUTE_2_TREVENANT          0x30 // [!] Trevenants appear after gym only
 #define FLAG_ROUTE_2_MOM                0x31 // [!] Mom blocking pass specifically

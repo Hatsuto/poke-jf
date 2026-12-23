@@ -180,6 +180,8 @@ Thyme_GiftShop_Clerk_5:
 	goto Thyme_GiftShop_Clerk_4
 
 Thyme_GiftShop_Clerk_8:
+# 139 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	warp MAP_INNER_THYME, 7
 # 140 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	release
 	end

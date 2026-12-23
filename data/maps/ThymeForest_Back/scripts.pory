@@ -77,6 +77,10 @@ script ThymeForest_Back_TrialSetup
 		setobjectxyperm(LOCALID_TF_WINGULL, 9, 12)
 		setflag(FLAG_SWIFT_POS)
 	}
+	elif (flag(FLAG_THYME_TOUR_NPC))
+	{
+		setflag(FLAG_SWIFT_POS)
+	}
 }
 
 script ThymeForest_Back_FromBattle

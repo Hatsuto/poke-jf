@@ -326,7 +326,7 @@ ThymeGym_Leader_Teryn::
 # 295 "data/maps/InnerThyme_Gym/scripts.pory"
 	closemessage
 # 296 "data/maps/InnerThyme_Gym/scripts.pory"
-	trainerbattle_single TRAINER_TERYN_1, ThymeGym_Leader_Teryn_Text_0, ThymeGym_Leader_Teryn_Text_1, ThymeGym_Leader_Defeat
+	trainerbattle_single TRAINER_TERYN_1, ThymeGym_Leader_Teryn_Text_0, ThymeGym_Leader_Teryn_Text_1, ThymeGym_Leader_Defeat, 0
 # 310 "data/maps/InnerThyme_Gym/scripts.pory"
 	msgbox ThymeGym_Leader_Teryn_Text_2, MSGBOX_NPC
 	return
@@ -348,18 +348,16 @@ ThymeGym_Leader_Defeat::
 # 327 "data/maps/InnerThyme_Gym/scripts.pory"
 	setflag FLAG_BADGE01_GET
 # 328 "data/maps/InnerThyme_Gym/scripts.pory"
-	clearflag FLAG_THYME_GYM_LEADER
-# 329 "data/maps/InnerThyme_Gym/scripts.pory"
-	clearflag FLAG_THYME_GYM_TREVENANT
-# 330 "data/maps/InnerThyme_Gym/scripts.pory"
 	setvar VAR_0x8008, 1
-# 331 "data/maps/InnerThyme_Gym/scripts.pory"
+# 329 "data/maps/InnerThyme_Gym/scripts.pory"
 	setvar VAR_INNERTHYME_STATE, 0xB0
-# 332 "data/maps/InnerThyme_Gym/scripts.pory"
+# 330 "data/maps/InnerThyme_Gym/scripts.pory"
 	call Common_EventScript_SetGymTrainers
-# 334 "data/maps/InnerThyme_Gym/scripts.pory"
+# 332 "data/maps/InnerThyme_Gym/scripts.pory"
 	warp MAP_INNER_THYME, 4, 0, 0
-# 336 "data/maps/InnerThyme_Gym/scripts.pory"
+# 333 "data/maps/InnerThyme_Gym/scripts.pory"
+	waitstate
+# 335 "data/maps/InnerThyme_Gym/scripts.pory"
 	release
 	end
 

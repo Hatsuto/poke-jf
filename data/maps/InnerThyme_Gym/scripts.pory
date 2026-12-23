@@ -305,7 +305,7 @@ script ThymeGym_Leader_Teryn
 			"…If you can beat me!"),
 		format("Well, well, I knew you seemed\ndifferent…\p"
 			"But to defeat me just like that?\nSure showed me!"),
-		ThymeGym_Leader_Defeat)
+		ThymeGym_Leader_Defeat, 0)
 	
 	msgbox("get out", MSGBOX_NPC) //Technically can't see this until way later
 }
@@ -325,8 +325,6 @@ script ThymeGym_Leader_Defeat
 		"Now, about those seeds! Could you follow me outside?"))
 	
 	setflag(FLAG_BADGE01_GET)
-	clearflag(FLAG_THYME_GYM_LEADER)
-	clearflag(FLAG_THYME_GYM_TREVENANT)
 	setvar(VAR_0x8008, 1)
 	setvar(VAR_INNERTHYME_STATE, 0xB0)
 	call(Common_EventScript_SetGymTrainers)

@@ -50,8 +50,6 @@ script(local) InnerThyme_PreGym
 
 script InnerThyme_GymEvent_Setup
 {
-	//setflag(FLAG_THYME_GYM_TREVENANT)
-	//setflag(FLAG_THYME_GYM_LEADER)
 	clearflag(FLAG_SCENE_TEMP)
 }
 

@@ -692,6 +692,8 @@ Music: Male
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer / HP Aware / Ace Pokemon / Smart Switching
+Mugshot: Purple
+Mugshot Pic: Leader Teryn Mug
 
 Phantump
 Level: 12
@@ -706,7 +708,6 @@ Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ball: Friend
 - Bullet Seed
-- Ancient Power
 - Poison Powder
 - Leech Seed
 
@@ -717,7 +718,7 @@ Ability: Poison Point
 Ball: Friend
 - Leafage
 - Poison Sting
-- Cut
+- Mud Slap
 
 === TRAINER_ROSE_2 ===
 Name: ROSE
