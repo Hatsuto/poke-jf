@@ -27695,7 +27695,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Grember[] = INCGFX_U16("graphics/pokemon/grember/normal.pal", ".gbapal");
     const u32 gMonBackPic_Grember[] = INCGFX_U32("graphics/pokemon/grember/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Grember[] = INCGFX_U16("graphics/pokemon/grember/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Grember[] = INCGFX_U8("graphics/pokemon/grember/icon.png", ".4bpp");
+    const u8 gMonIcon_Grember[] = INCGFX_U8("graphics/pokemon/grember/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
 	const u8 gMonFootprint_Grember[] = INCGFX_U8("graphics/pokemon/grember/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -27711,7 +27711,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Charbold[] = INCGFX_U16("graphics/pokemon/charbold/normal.pal", ".gbapal");
     const u32 gMonBackPic_Charbold[] = INCGFX_U32("graphics/pokemon/charbold/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Charbold[] = INCGFX_U16("graphics/pokemon/charbold/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Charbold[] = INCGFX_U8("graphics/pokemon/charbold/icon.png", ".4bpp");
+    const u8 gMonIcon_Charbold[] = INCGFX_U8("graphics/pokemon/charbold/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
 	const u8 gMonFootprint_Charbold[] = INCGFX_U8("graphics/pokemon/charbold/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -27727,7 +27727,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Shampyre[] = INCGFX_U16("graphics/pokemon/shampyre/normal.pal", ".gbapal");
     const u32 gMonBackPic_Shampyre[] = INCGFX_U32("graphics/pokemon/shampyre/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Shampyre[] = INCGFX_U16("graphics/pokemon/shampyre/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Shampyre[] = INCGFX_U8("graphics/pokemon/shampyre/icon.png", ".4bpp");
+    const u8 gMonIcon_Shampyre[] = INCGFX_U8("graphics/pokemon/shampyre/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
 	const u8 gMonFootprint_Shampyre[] = INCGFX_U8("graphics/pokemon/shampyre/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -27745,7 +27745,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Cuddlefish[] = INCGFX_U16("graphics/pokemon/cuddlefish/normal.pal", ".gbapal");
     const u32 gMonBackPic_Cuddlefish[] = INCGFX_U32("graphics/pokemon/cuddlefish/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Cuddlefish[] = INCGFX_U16("graphics/pokemon/cuddlefish/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Cuddlefish[] = INCGFX_U8("graphics/pokemon/cuddlefish/icon.png", ".4bpp");
+    const u8 gMonIcon_Cuddlefish[] = INCGFX_U8("graphics/pokemon/cuddlefish/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
 	const u8 gMonFootprint_Cuddlefish[] = INCGFX_U8("graphics/pokemon/cuddlefish/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
@@ -27761,7 +27761,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Cuddlefist[] = INCGFX_U16("graphics/pokemon/cuddlefist/normal.pal", ".gbapal");
     const u32 gMonBackPic_Cuddlefist[] = INCGFX_U32("graphics/pokemon/cuddlefist/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Cuddlefist[] = INCGFX_U16("graphics/pokemon/cuddlefist/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Cuddlefist[] = INCGFX_U8("graphics/pokemon/cuddlefist/icon.png", ".4bpp");
+    const u8 gMonIcon_Cuddlefist[] = INCGFX_U8("graphics/pokemon/cuddlefist/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
 	const u8 gMonFootprint_Cuddlefist[] = INCGFX_U8("graphics/pokemon/cuddlefist/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS

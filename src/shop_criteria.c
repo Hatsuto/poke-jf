@@ -45,8 +45,17 @@ void TryFreeDynamicShopItemList(const u16 **ogItemList)
 }
 
 // Add new Criterias below!
+bool32 ShopCriteria_OneBadge(enum Item item)
+{
+    return ShopCriteriaByBadgeCount(1);
+}
+bool32 ShopCriteria_TwoBadge(enum Item item)
+{
+    return ShopCriteriaByBadgeCount(2);
+}
 
-static UNUSED bool32 ShopCriteriaByBadgeCount(u32 count)
+
+static bool32 ShopCriteriaByBadgeCount(u32 count)
 {
     u32 badgeCount = 0;
 
