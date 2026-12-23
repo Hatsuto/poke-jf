@@ -586,6 +586,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
 	
 	// Custom OW below here
+    {gObjectEventPal_Sequoia,               OBJ_EVENT_PAL_TAG_SEQUOIA},
     {gObjectEventPal_Olive,                 OBJ_EVENT_PAL_TAG_OLIVE},
     {gObjectEventPal_Liam,                  OBJ_EVENT_PAL_TAG_LIAM},
     {gObjectEventPal_Teryn,                 OBJ_EVENT_PAL_TAG_TERYN},
