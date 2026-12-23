@@ -148,9 +148,9 @@ Thyme_GiftShop_Clerk::
 # 137 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq Thyme_GiftShop_Clerk_8
-# 145 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 146 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Clerk_Text_2, MSGBOX_AUTOCLOSE
-# 148 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 149 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	release
 	end
 
@@ -183,202 +183,204 @@ Thyme_GiftShop_Clerk_8:
 # 139 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	warp MAP_INNER_THYME, 7
 # 140 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	waitstate
+# 141 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	release
 	end
 
 
 Thyme_GiftShop_Mom::
-# 159 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	setspeaker SP_NAME_MOM
 # 160 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	setspeaker SP_NAME_MOM
+# 161 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	compare VAR_THYME_STATE, 3
 	goto_if_lt Thyme_GiftShop_Mom_1
-# 166 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 167 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_TEMP_2, Thyme_GiftShop_Mom_2
-# 176 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 177 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Mom_Text_2, MSGBOX_NPC
 	return
 
 Thyme_GiftShop_Mom_1:
-# 162 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 163 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Mom_Text_0, MSGBOX_NPC
 	return
 
 Thyme_GiftShop_Mom_2:
-# 168 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	setflag FLAG_TEMP_2
 # 169 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	setflag FLAG_TEMP_2
+# 170 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Mom_Text_1, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_Mother::
-# 183 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	setspeaker SP_NAME_WOMAN
 # 184 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	setspeaker SP_NAME_WOMAN
+# 185 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_TEMP_3, Thyme_GiftShop_Mother_1
-# 200 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 201 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Mother_Text_1, MSGBOX_AUTOCLOSE
 	return
 
 Thyme_GiftShop_Mother_1:
-# 186 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	lock
 # 187 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	faceplayer
+	lock
 # 188 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	setflag FLAG_TEMP_3
+	faceplayer
 # 189 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	setflag FLAG_TEMP_3
+# 190 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Mother_Text_0
-# 193 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	closemessage
 # 194 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 14, Common_Movement_FaceLeft
+	closemessage
 # 195 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	applymovement 14, Common_Movement_FaceLeft
+# 196 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
 	end
 
 
 Thyme_GiftShop_PokeFans::
-# 206 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 207 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_TEMP_4, Thyme_GiftShop_PokeFans_1
-# 242 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	lock
 # 243 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_5
+	lock
 # 244 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_5
+# 245 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	release
 	end
 
 Thyme_GiftShop_PokeFans_1:
-# 208 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 209 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	lockall
-# 210 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 13, Common_Movement_WalkInPlaceUp
 # 211 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	waitmovement 0
+	applymovement 13, Common_Movement_WalkInPlaceUp
 # 212 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_0
+	waitmovement 0
 # 213 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_0
+# 214 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
-# 215 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 12, Common_Movement_WalkInPlaceUp
 # 216 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	waitmovement 0
-# 217 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_1
-# 219 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	closemessage
-# 221 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 13, Common_Movement_WalkInPlaceUp
-# 222 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	waitmovement 0
-# 223 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_2
-# 224 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	closemessage
-# 226 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	applymovement 12, Common_Movement_WalkInPlaceUp
-# 227 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 217 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
-# 228 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_3
-# 229 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 218 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_1
+# 220 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
-# 231 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 222 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	applymovement 13, Common_Movement_WalkInPlaceUp
-# 232 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 223 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
-# 233 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_PokeFans_Text_4
-# 234 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 224 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_2
+# 225 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
-# 236 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	setflag FLAG_TEMP_4
+# 227 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	applymovement 12, Common_Movement_WalkInPlaceUp
+# 228 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	waitmovement 0
+# 229 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_3
+# 230 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	closemessage
+# 232 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	applymovement 13, Common_Movement_WalkInPlaceUp
+# 233 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	waitmovement 0
+# 234 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_PokeFans_Text_4
+# 235 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	closemessage
 # 237 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	setflag FLAG_TEMP_4
+# 238 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	releaseall
 	end
 
 
 Thyme_GiftShop_Parasol::
-# 251 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 252 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_Parasol_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_DollBlock::
-# 258 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 259 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_TEMP_1, Thyme_GiftShop_DollBlock_1
-# 276 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 277 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_DollBlock_Text_2, MSGBOX_NPC
 	return
 
 Thyme_GiftShop_DollBlock_1:
-# 260 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	lock
 # 261 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_DollBlock_Text_0
+	lock
 # 262 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_DollBlock_Text_0
+# 263 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	closemessage
-# 264 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 1, Common_Movement_WalkInPlaceDown
 # 265 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	waitmovement 0
+	applymovement 1, Common_Movement_WalkInPlaceDown
 # 266 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	msgbox Thyme_GiftShop_DollBlock_Text_1
-# 267 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	closemessage
-# 269 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
-# 270 "data/maps/ThymeVillage_GiftShop/scripts.pory"
-	applymovement 1, Common_Movement_WalkInPlaceLeft
-# 271 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	waitmovement 0
+# 267 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	msgbox Thyme_GiftShop_DollBlock_Text_1
+# 268 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	closemessage
+# 270 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceDown
+# 271 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	applymovement 1, Common_Movement_WalkInPlaceLeft
 # 272 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+	waitmovement 0
+# 273 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	setflag FLAG_TEMP_1
 	return
 
 
 Thyme_GiftShop_FridgeLady::
-# 286 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 287 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_FridgeLady_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_ShelfLady::
-# 292 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 293 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_ShelfLady_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_ShelfMan::
-# 299 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 300 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_ShelfMan_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_NormalDolls::
-# 307 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 308 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_THYME_TOUR_NPC, Thyme_GiftShop_NormalDolls_1
-# 314 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 315 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_NormalDolls_Text_1, MSGBOX_NPC
 	return
 
 Thyme_GiftShop_NormalDolls_1:
-# 309 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 310 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_NormalDolls_Text_0, MSGBOX_NPC
 	return
 
 
 Thyme_GiftShop_WaterDolls::
-# 320 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 321 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	goto_if_unset FLAG_THYME_TOUR_NPC, Thyme_GiftShop_WaterDolls_1
-# 327 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 328 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_WaterDolls_Text_1, MSGBOX_NPC
 	return
 
 Thyme_GiftShop_WaterDolls_1:
-# 322 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 323 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	msgbox Thyme_GiftShop_WaterDolls_Text_0, MSGBOX_NPC
 	return
 
@@ -435,20 +437,20 @@ Thyme_GiftShop_Clerk_Text_1:
 	.string "Would you like an escort to our village?$"
 
 Thyme_GiftShop_Clerk_Text_2:
-# 145 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 146 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "Don't hesitate to ask. It's on the\n"
 	.string "house!\p"
 	.string "But, if you wanted to buy something,\n"
 	.string "please go across the counter first.$"
 
 Thyme_GiftShop_Mom_Text_0:
-# 162 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 163 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "Hmm? What'd you follow me for, hun?\p"
 	.string "Nothing but Poké Dolls to catch here.\n"
 	.string "The tall grass is outside.$"
 
 Thyme_GiftShop_Mom_Text_1:
-# 169 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 170 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "Oh honey, don't worry about me.\p"
 	.string "I knew it as soon as you showed me your\n"
 	.string "Pokédex.\p"
@@ -456,14 +458,14 @@ Thyme_GiftShop_Mom_Text_1:
 	.string "while we were on vacation…$"
 
 Thyme_GiftShop_Mom_Text_2:
-# 176 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 177 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "I'm okay with you going slightly off the\n"
 	.string "path.\p"
 	.string "Just no going on ahead of the group,\n"
 	.string "okay?$"
 
 Thyme_GiftShop_Mother_Text_0:
-# 189 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 190 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "That girl of mine has not once stopped\n"
 	.string "talking about Pokémon…\p"
 	.string "Not since that greasy man put on that\n"
@@ -474,68 +476,68 @@ Thyme_GiftShop_Mother_Text_0:
 	.string "buy her a doll…$"
 
 Thyme_GiftShop_Mother_Text_1:
-# 200 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 201 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "…But which Pokémon does she even\n"
 	.string "like…?\n"
 	.string "Can she even tell the difference?$"
 
 Thyme_GiftShop_PokeFans_Text_0:
-# 212 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 213 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_MAN}Kyaaa!! Look how big and fluffy he is!!$"
 
 Thyme_GiftShop_PokeFans_Text_1:
-# 217 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 218 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_WOMAN}And the little guys in the back!!\p"
 	.string "You think our little boy would like that\n"
 	.string "cool-looking one?$"
 
 Thyme_GiftShop_PokeFans_Text_2:
-# 223 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 224 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_MAN}Oh I just know he'd love it! He's got so\n"
 	.string "many just like it in his room!$"
 
 Thyme_GiftShop_PokeFans_Text_3:
-# 228 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 229 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_WOMAN}That's so true! How many have we bought\n"
 	.string "him over the years…?$"
 
 Thyme_GiftShop_PokeFans_Text_4:
-# 233 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 234 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_MAN}Hahaha, I don't remember anymore!$"
 
 Thyme_GiftShop_PokeFans_Text_5:
-# 243 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 244 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}{SHADOW WHITE}They're loud enough to hear from the\n"
 	.string "entrance.$"
 
 Thyme_GiftShop_Parasol_Text_0:
-# 251 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 252 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{SPEAKER NAME_GIRL}I was all excited to take in the sights…\n"
 	.string "but…\p"
 	.string "M-maybe after I look around here a\n"
 	.string "little longer first.$"
 
 Thyme_GiftShop_DollBlock_Text_0:
-# 261 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 262 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}It's a Clefairy doll. Mom collects these.$"
 
 Thyme_GiftShop_DollBlock_Text_1:
-# 266 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 267 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "Just a reminder of store policy:\n"
 	.string "You touch it, you buy it!$"
 
 Thyme_GiftShop_DollBlock_Text_2:
-# 276 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 277 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}It's too expensive to touch.$"
 
 Thyme_GiftShop_FridgeLady_Text_0:
-# 286 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 287 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "They may not have a very conventional\n"
 	.string "stock, but it sure is unique.\p"
 	.string "That counts for something, right?$"
 
 Thyme_GiftShop_ShelfLady_Text_0:
-# 292 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 293 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "I prefer shopping here instead of at\n"
 	.string "the {COLOR BLUE}Pokémart{COLOR DARK_GRAY}.\p"
 	.string "I don't really know what's in Potions\n"
@@ -544,7 +546,7 @@ Thyme_GiftShop_ShelfLady_Text_0:
 	.string "when I see one.$"
 
 Thyme_GiftShop_ShelfMan_Text_0:
-# 299 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 300 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "I tell ya, the herbal medicine they sell\n"
 	.string "works wonders!\p"
 	.string "…If your Pokémon can stand the taste.\p"
@@ -552,19 +554,19 @@ Thyme_GiftShop_ShelfMan_Text_0:
 	.string "nothing beats good health.$"
 
 Thyme_GiftShop_NormalDolls_Text_0:
-# 309 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 310 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}A cadre of Poké Dolls holds would-be\n"
 	.string "shoppers at bay.$"
 
 Thyme_GiftShop_NormalDolls_Text_1:
-# 314 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 315 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}A lone guardian keeps this corner of\n"
 	.string "the shop safe.$"
 
 Thyme_GiftShop_WaterDolls_Text_0:
-# 322 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 323 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}It feels like a beach party.$"
 
 Thyme_GiftShop_WaterDolls_Text_1:
-# 327 "data/maps/ThymeVillage_GiftShop/scripts.pory"
+# 328 "data/maps/ThymeVillage_GiftShop/scripts.pory"
 	.string "{COLOR LIGHT_BLUE}It feels like a pool party.$"
