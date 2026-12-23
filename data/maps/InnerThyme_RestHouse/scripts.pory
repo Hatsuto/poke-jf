@@ -1,0 +1,97 @@
+const LOCALID_NURSE = 2
+
+// Flags referenced:
+// 	FLAG_DAILY_MINT
+
+mapscripts InnerThyme_RestHouse_MapScripts
+{
+	MAP_SCRIPT_ON_TRANSITION: InnerThyme_RestHouse_OnTransition
+}
+
+script InnerThyme_RestHouse_OnTransition
+{
+	setrespawn(HEAL_LOCATION_INNER_THYME)
+	end
+}
+
+script InnerThyme_Nurse
+{
+	lock
+		msgbox(format("Hello, and welcome to our humble home.\p"
+			"Your Pokémon must be tired. Why don't you rest a while?")
+			,MSGBOX_YESNO)
+		if (var(VAR_RESULT) == 1)
+		{
+			msgbox(format("Of course. Take all the time you need!"))
+			closemessage
+			
+			// Fade to black, heal pokemon
+			fadescreen(FADE_TO_BLACK)
+			playse(SE_M_ABSORB_2)
+			waitse
+			special(HealPlayerParty)
+			fadescreen(FADE_FROM_BLACK)
+			
+			msgbox(format("Your Pokémon look like they enjoyed the flowers. Stay safe out there.")
+				,MSGBOX_AUTOCLOSE)
+		}
+		else
+		{
+			msgbox(format("It's good to stop and smell the flowers,"
+				"but I understand you must be busy.")
+				,MSGBOX_AUTOCLOSE)
+		}
+}
+
+script InnerThyme_Mart
+{
+	lock
+	faceplayer
+	msgbox(gText_HowMayIServeYou)
+	waitmessage
+	pokemart(Pokemart_InnerThyme)
+	msgbox(gText_PleaseComeAgain)
+	release
+	end
+}
+
+script InnerThyme_RestHouse_Man
+{
+	msgbox(format("Even though Thyme is officially part of the Sekien League,\p"
+		"The idea of foot traffic through these woods is unheard of.\p"
+		"It's better that the outpost near the road gets all that attention.")
+		,MSGBOX_NPC)
+}
+
+script InnerThyme_RestHouse_AromaLady
+{
+	lock
+	faceplayer
+	msgbox(format("Are you here to look at the flowers, too?\p"
+		"The sight is relaxing… and the smell is therapeutic, for Pokémon especially."))
+
+	if (!flag(FLAG_DAILY_MINT))
+	{
+		msgbox(format("If you ever find them disagreeable\. let them have a sprig of this."))
+		
+		giveitem(ITEM_SERIOUS_MINT)
+		
+		msgbox(format("We always have extra, so check back tomorrow if you'd like another.")
+			, MSGBOX_AUTOCLOSE)
+		
+		setflag(FLAG_DAILY_MINT)
+		release
+		end
+	}
+	closemessage
+	release
+	end
+}
+
+script InnerThyme_RestHouse_Picknicker
+{
+	msgbox(format("Another tour group's passing through, huh?\p"
+		"One or two of you always figures out the way back here.\p"
+		"Sorry 'bout that nonsense gift shop out front, though.")
+		,MSGBOX_NPC)
+}

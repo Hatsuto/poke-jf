@@ -1,0 +1,41 @@
+mapscripts InnerThyme_House1_MapScripts{}
+
+script InnerThyme_HouseLady
+{
+	if (flag(FLAG_BADGE01_GET))
+	{
+		msgbox(format("Not many your age come this deep into the forest by themselves.\p"
+			"You must really love nature!")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("It may be best for you to run along, hun.\p"
+			"Please mind the forest paths.")
+			,MSGBOX_NPC)
+	}
+}
+
+script InnerThyme_HouseMan
+{
+	if (flag(FLAG_BADGE01_GET))
+	{
+		msgbox(format("If Leader Teryn has no issue with you, neither do I.\p"
+			"Besides, if we didn't welcome visitors, we'd just lock our doors!")
+			,MSGBOX_NPC)
+	}
+	elif (var(VAR_INNERTHYME_STATE) >= 0x10 && var(VAR_INNERTHYME_STATE) < 0xC0)
+	{
+		msgbox(format("What's that? Our leader?\p"
+			"What's an outsider like you askin' around about him for?\p"
+			"Better not be one of those {COLOR RED}shady fellas{COLOR DARK_GRAY} I seen skulkin' about the back woods.")
+			,MSGBOX_NPC)
+	}
+	else
+	{
+		msgbox(format("An outsider, are you?\p"
+			"I can tell, your type loves to just walk in on private property.\p"
+			"I suppose you have no ill intent, but one your age best watch themselves.")
+			,MSGBOX_NPC)
+	}
+}

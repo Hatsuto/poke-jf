@@ -63,11 +63,11 @@
 #define FLAG_THYME_MOM_NPC              0x27 // Thyme mom visibility
 #define FLAG_THYME_TOUR_NPC             0x28 // Thyme tour group visibility
 #define FLAG_ROUTE_2_TERYN              0x29 // Teryn cameo visibility
-#define FLAG_THYME_GRUNT                0x2A // Should be set once gym trial starts
-#define FLAG_THYME_FOREST_TRIAL         0x2B // End of gym trial
+#define FLAG_THYME_GRUNT                0x2A // [!]
+#define FLAG_THYME_FREE_MINT            0x2B // Rest house min
 #define FLAG_THYME_GYM_TREE             0x2C // First tree to prevent soft-locking
-#define FLAG_THYME_GYM_TREVENANT        0x2D // Trevenants outside gym
-#define FLAG_THYME_GYM_LEADER           0x2E // Leader outside gym
+#define FLAG_UNUSED_0x02D               0x2D // ***Trevenants outside gym (Unused)
+#define FLAG_UNUSED_0x02E               0x2E // ***Leader outside gym (Unused)
 #define FLAG_THYME_GYM_BLOCKER          0x2F // hex maniac in front of gym
 #define FLAG_ROUTE_2_TREVENANT          0x30 // [!] Trevenants appear after gym only
 #define FLAG_ROUTE_2_MOM                0x31 // [!] Mom blocking pass specifically
@@ -97,10 +97,14 @@
 #define FLAG_FREEBIRD_HANS_AND_MONTERO  0x49 // [!]
 #define FLAG_FREEBIRD_LIAM_OUTSIDE      0x4A // Liam before Cadi's "quest" accepted
 #define FLAG_FREEBIRD_CADI_OUTSIDE      0x4B // Cadi at her perch
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_THYME_FOREST_RENEE         0x4C // Renee encountered in Thyme
+#define FLAG_THYME_FOREST_TRIALSTART    0x4D // Visibility for sentret and phantump at start of scene
+#define FLAG_THYME_FOREST_BIRDFIGHT     0x4E // Bird part of the trial completed
+#define FLAG_THYME_FOREST_SENTRET_HIDE_1  0x4F // [!]
+
+// From here, pulling vanilla flags up
+#define FLAG_THYME_FOREST_SENTRET_HIDE_2  0x54 // [!]
+#define FLAG_THYME_FOREST_SEED            0x55 // [!]
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -553,6 +557,19 @@
 
 // Hidden Items
 #define FLAG_HIDDEN_ITEMS_START                                                         0x1F4
+
+// Custom
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_TINY_MUSHROOM_1       (FLAG_HIDDEN_ITEMS_START + 0x00)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_TINY_MUSHROOM_2       (FLAG_HIDDEN_ITEMS_START + 0x01)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_POTION                (FLAG_HIDDEN_ITEMS_START + 0x02)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_ZINC                  (FLAG_HIDDEN_ITEMS_START + 0x03)
+#define FLAG_HIDDEN_ITEM_INNER_THYME_PURE_INCENSE           (FLAG_HIDDEN_ITEMS_START + 0x04)
+#define FLAG_HIDDEN_ITEM_INNER_THYME_WHITE_HERB              (FLAG_HIDDEN_ITEMS_START + 0x05)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_AWAKENING             (FLAG_HIDDEN_ITEMS_START + 0x06)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_GREAT_BALL            (FLAG_HIDDEN_ITEMS_START + 0x07)
+#define FLAG_HIDDEN_ITEM_THYME_FOREST_CALCIUM               (FLAG_HIDDEN_ITEMS_START + 0x08)
+
+// Vanilla below
 #define FLAG_HIDDEN_ITEM_LAVARIDGE_TOWN_ICE_HEAL             (FLAG_HIDDEN_ITEMS_START + 0x00)
 #define FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET                  (FLAG_HIDDEN_ITEMS_START + 0x01)
 #define FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST                  (FLAG_HIDDEN_ITEMS_START + 0x02)
@@ -1051,8 +1068,15 @@
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
 #define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7
 
+#define FLAG_ITEM_START                                             0x3E7 //Should equal last event flag
+
 // Item Ball Flags
-#define FLAG_ITEM_ROUTE_1_POTION                                    0x3E8
+#define FLAG_ITEM_ROUTE_1_POTION                                    (FLAG_ITEM_START + 1)
+#define FLAG_ITEM_ROUTE_2_REVIVE                                    (FLAG_ITEM_START + 2)
+#define FLAG_ITEM_THYME_FOREST_GREAT_BALL                           (FLAG_ITEM_START + 3)
+#define FLAG_ITEM_THYME_FOREST_TM_09                                (FLAG_ITEM_START + 4)
+#define FLAG_ITEM_THYME_FOREST_ETHER                                (FLAG_ITEM_START + 5)
+#define FLAG_ITEM_THYME_FOREST_REVIVE                               (FLAG_ITEM_START + 6)
 
 // Vanilla below
 #define FLAG_ITEM_ROUTE_102_POTION                                  0x3E8
@@ -1512,7 +1536,9 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
+#define FLAG_NO_CAPTURE                             (SYSTEM_FLAGS + 0x85)
+
+#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag *
 #define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
 #define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
@@ -1576,7 +1602,7 @@
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
 #define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
-#define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
+#define FLAG_DAILY_MINT                             (DAILY_FLAGS_START + 0x0)  // ** Thyme village free mint lady
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)
 #define FLAG_UNUSED_0x923                           (DAILY_FLAGS_START + 0x3)  // Unused Flag
